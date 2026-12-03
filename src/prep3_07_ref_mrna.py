@@ -14,9 +14,12 @@ from nilearn.image import resample_img, resample_to_img
 wd = Path(__file__).parent.parent
 print(f"Working dir: {wd}")
 
-# Abagen
+# Abagen (0.1.3 from PyPI + compatibility patches; abagen_compat must be imported first)
+sys.path.insert(0, str(Path(__file__).parent))
+import abagen_compat
 import abagen
 from abagen import get_expression_data, keep_stable_genes
+abagen_compat.apply()
 
 # Nispace
 from nispace.io import load_labels, write_json, read_msigdb_json
@@ -91,15 +94,12 @@ def build_stability_atlas(wd, voxel_size=stab_voxel_size):
 # Function to extract mRNA data for a given parcellation
 def par_fun(parc):
     
-    # Monkey patch pandas append for abagen compatibility
-    import pandas._libs.lib as lib
-    if not hasattr(pd.DataFrame, 'append'):
-        def _append(self, other, axis=0, **kwargs):
-            return pd.concat([self, other], axis=axis, **kwargs)
-        pd.DataFrame.append = _append
-        # Also patch the C-extension module
-        if hasattr(lib, 'DataFrame'):
-            lib.DataFrame.append = _append
+    # abagen compatibility patches: loky workers do not inherit the parent's patches, and
+    # abagen must be imported here, after the patches (a reference to the global
+    # get_expression_data would import abagen while unpickling this function, before them)
+    import abagen_compat
+    abagen_compat.apply()
+    from abagen import get_expression_data
 
     # all parcellations are available in MNI152NLin6Asym
     space = "MNI152NLin6Asym"
