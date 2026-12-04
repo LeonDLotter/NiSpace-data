@@ -137,7 +137,7 @@ for parc_name in PARCS:
 # n_subs = 50
 
 # nsp = NiSpace(
-#     x=fetch_reference("pet", collection="UniqueTracers", parcellation=parc_name),
+#     x=fetch_reference("pet", collection="OnePerTarget", parcellation=parc_name),
 #     y=fetch_example("anorexianervosa", parcellation=parc_name, check_file_hash=False),
 #     parcellation=parc_name,
 #     n_proc=8,

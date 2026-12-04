@@ -9,8 +9,8 @@ description: The NiSpace "PET" dataset contains a growing collection of nuclear 
   the Harvard-Oxford atlas and scaled from 1e-6 to 1. The accompanying metadata table contains detailed information about 
   tracers, source samples, original publications and data sources, as well as the publication licenses.
   Every map should be cited when used. The responsibility for this lies with the user!
-default_collection: UniqueTracers
-default_set_collection: UniqueTracers
+default_collection: OnePerTarget
+default_set_collection: OnePerTarget-Sets
 cortex_only: false
 citations:
 - ref: Markello et al., 2022
@@ -32,7 +32,7 @@ collections:
   All:
     description: All PET receptor/transporter density maps.
   OnePerTarget:
-    description: One map per molecular target (29 maps), without sets; the same maps as the legacy UniqueTracers.
+    description: One map per molecular target (29 maps), without sets.
       Selection order - maps processed in volume space over fsaverage-processed ones, tracer suitability, sample
       size - with exceptions - Savli et al. 2012 maps for homogeneity across serotonin targets; [11C]FLB457 for
       D2/3 (strongest cortical signal; striatal values compressed); [11C]MRB from Hesse et al. 2017 for NET. For
@@ -54,16 +54,6 @@ collections:
   All-Sets:
     description: All maps in the same 13 overlapping sets as OnePerTarget-Sets, for set enrichment. Weighted
       like OnePerTracer-Sets, so every target counts once.
-  AllTargetSets:
-    description: Legacy, to be removed at the first non-dev release - all maps grouped by molecular target,
-      weighted by sample size. Use fetch_reference(..., set_by="target") instead.
-  UniqueTracers:
-    description: Legacy, to be removed at the first non-dev release - one map per molecular target in 9 system
-      sets. Use OnePerTarget or OnePerTarget-Sets instead.
-  UniqueTracerSets:
-    description: Legacy, to be removed at the first non-dev release - all maps of the UniqueTracers tracers
-      (replicates included), grouped by molecular target and weighted by sample size. Use OnePerTracer or
-      fetch_reference(..., set_by="target") instead.
 tabs: auto
 maps:
   target-5HT1a_tracer-cumi101_n-8_dx-hc_pub-beliveau2017:

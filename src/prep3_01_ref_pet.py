@@ -16,7 +16,7 @@ print(f"Working dir: {wd}")
 
 # import NiSpace functions
 from nispace.datasets import fetch_reference, reference_lib
-from nispace.io import load_img, write_json
+from nispace.io import load_img
 
 # nispace data path 
 nispace_source_data_path = wd
@@ -107,114 +107,10 @@ maps = [m for m in reference_lib["pet"]["map"]
 
 pd.Series(maps, name="map").to_csv(ref_dir / "collection-All.collect", index=False)
 
-pd.DataFrame({
-    "set":    [m.split("_")[0].split("-")[1] for m in maps],
-    "x":      maps,
-    "weight": [m.split("_")[2].split("-")[1] for m in maps],
-}).to_csv(ref_dir / "collection-AllTargetSets.collect", index=False)
-
-unique_tracers = {
-    "General": [
-        "target-CMRglu_tracer-fdg_n-20_dx-hc_pub-castrillon2023",
-        "target-rCPS_tracer-leucine_n-42_dx-hc_pub-smith2023",
-        "target-SV2A_tracer-ucbj_n-76_dx-hc_pub-finnema2016",
-        "target-HDAC_tracer-martinostat_n-8_dx-hc_pub-wey2016",
-        "target-VMAT2_tracer-dtbz_n-76_dx-hc_pub-larsen2020",
-    ],
-    "Immunity": [
-        "target-TSPO_tracer-pbr28_n-6_dx-hc_pub-lois2018",
-        "target-COX1_tracer-ps13_n-11_dx-hc_pub-kim2020",
-    ],
-    "Glutamate": [
-        "target-mGluR5_tracer-abp688_n-73_dx-hc_pub-smart2019",
-        "target-NMDA_tracer-ge179_n-29_dx-hc_pub-galovic2021",
-    ],
-    "GABA": [
-        "target-GABAa5_tracer-ro154513_n-10_dx-hc_pub-lukow2022",
-        "target-GABAa_tracer-flumazenil_n-6_dx-hc_pub-dukart2018",
-    ],
-    "Dopamine": [
-        "target-FDOPA_tracer-fluorodopa_n-12_dx-hc_pub-garciagomez2018",
-        "target-D1_tracer-sch23390_n-13_dx-hc_pub-kaller2017",
-        "target-D23_tracer-flb457_n-55_dx-hc_pub-sandiego2015",
-        "target-DAT_tracer-fpcit_n-174_dx-hc_pub-dukart2018",
-    ],
-    "Serotonin": [
-        "target-5HT1a_tracer-way100635_n-35_dx-hc_pub-savli2012",
-        "target-5HT1b_tracer-p943_n-23_dx-hc_pub-savli2012",
-        "target-5HT2a_tracer-altanserin_n-19_dx-hc_pub-savli2012",
-        "target-5HT4_tracer-sb207145_n-59_dx-hc_pub-beliveau2017",
-        "target-5HT6_tracer-gsk215083_n-30_dx-hc_pub-radhakrishnan2018",
-        "target-5HTT_tracer-dasb_n-18_dx-hc_pub-savli2012",
-    ],
-    "Noradrenaline/Acetylcholine": [
-        "target-NET_tracer-mrb_n-10_dx-hc_pub-hesse2017",
-        "target-A4B2_tracer-flubatine_n-30_dx-hc_pub-hillmer2016",
-        "target-M1_tracer-lsn3172176_n-24_dx-hc_pub-naganawa2020",
-        "target-VAChT_tracer-feobv_n-18_dx-hc_pub-aghourian2017",
-    ],
-    "Opioids/Endocannabinoids": [
-        "target-MOR_tracer-carfentanil_n-204_dx-hc_pub-kantonen2020",
-        "target-KOR_tracer-ly2795050_n-28_dx-hc_pub-vijay2018",
-        "target-CB1_tracer-omar_n-77_dx-hc_pub-normandin2015",
-    ],
-    "Histamine": [
-        "target-H3_tracer-gsk189254_n-8_dx-hc_pub-gallezot2017",
-    ],
-}
-write_json(unique_tracers, ref_dir / "collection-UniqueTracers.collect")
-
-unique_tracer_sets = [
-    "target-5HT1a_tracer-way100635_n-35_dx-hc_pub-savli2012",
-    "target-5HT1b_tracer-p943_n-23_dx-hc_pub-savli2012",
-    "target-5HT1b_tracer-p943_n-65_dx-hc_pub-gallezot2010",
-    "target-5HT2a_tracer-altanserin_n-19_dx-hc_pub-savli2012",
-    "target-5HT4_tracer-sb207145_n-59_dx-hc_pub-beliveau2017",
-    "target-5HT6_tracer-gsk215083_n-30_dx-hc_pub-radhakrishnan2018",
-    "target-5HTT_tracer-dasb_n-100_dx-hc_pub-beliveau2017",
-    "target-5HTT_tracer-dasb_n-18_dx-hc_pub-savli2012",
-    "target-A4B2_tracer-flubatine_n-30_dx-hc_pub-hillmer2016",
-    "target-CB1_tracer-omar_n-77_dx-hc_pub-normandin2015",
-    "target-CMRglu_tracer-fdg_n-20_dx-hc_pub-castrillon2023",
-    "target-COX1_tracer-ps13_n-11_dx-hc_pub-kim2020",
-    "target-D1_tracer-sch23390_n-13_dx-hc_pub-kaller2017",
-    "target-D23_tracer-flb457_n-37_dx-hc_pub-smith2017",
-    "target-D23_tracer-flb457_n-55_dx-hc_pub-sandiego2015",
-    "target-DAT_tracer-fpcit_n-174_dx-hc_pub-dukart2018",
-    "target-DAT_tracer-fpcit_n-30_dx-hc_pub-garciagomez2013",
-    "target-FDOPA_tracer-fluorodopa_n-12_dx-hc_pub-garciagomez2018",
-    "target-GABAa_tracer-flumazenil_n-16_dx-hc_pub-norgaard2021",
-    "target-GABAa_tracer-flumazenil_n-6_dx-hc_pub-dukart2018",
-    "target-GABAa5_tracer-ro154513_n-10_dx-hc_pub-lukow2022",
-    "target-H3_tracer-gsk189254_n-8_dx-hc_pub-gallezot2017",
-    "target-HDAC_tracer-martinostat_n-8_dx-hc_pub-wey2016",
-    "target-KOR_tracer-ly2795050_n-28_dx-hc_pub-vijay2018",
-    "target-M1_tracer-lsn3172176_n-24_dx-hc_pub-naganawa2020",
-    "target-mGluR5_tracer-abp688_n-22_dx-hc_pub-rosaneto",
-    "target-mGluR5_tracer-abp688_n-28_dx-hc_pub-dubois2015",
-    "target-mGluR5_tracer-abp688_n-73_dx-hc_pub-smart2019",
-    "target-MOR_tracer-carfentanil_n-204_dx-hc_pub-kantonen2020",
-    "target-MOR_tracer-carfentanil_n-39_dx-hc_pub-turtonen2021",
-    "target-NET_tracer-mrb_n-10_dx-hc_pub-hesse2017",
-    "target-NET_tracer-mrb_n-77_dx-hc_pub-ding2010",
-    "target-rCPS_tracer-leucine_n-42_dx-hc_pub-smith2023",
-    "target-SV2A_tracer-ucbj_n-76_dx-hc_pub-finnema2016",
-    "target-TSPO_tracer-pbr28_n-6_dx-hc_pub-lois2018",
-    "target-VAChT_tracer-feobv_n-18_dx-hc_pub-aghourian2017",
-    "target-VAChT_tracer-feobv_n-4_dx-hc_pub-tuominen",
-    "target-VAChT_tracer-feobv_n-5_dx-hc_pub-bedard2019",
-    "target-VMAT2_tracer-dtbz_n-76_dx-hc_pub-larsen2020",
-]
-pd.DataFrame({
-    "set":    [m.split("_")[0].split("-")[1] for m in unique_tracer_sets],
-    "x":      unique_tracer_sets,
-    "weight": [m.split("_")[2].split("-")[1] for m in unique_tracer_sets],
-}).to_csv(ref_dir / "collection-UniqueTracerSets.collect", index=False)
-
-# The collections above (AllTargetSets, UniqueTracers, UniqueTracerSets) are legacy: kept unchanged
-# until the first non-dev release. New scheme: flat map selections (All, OnePerTarget, OnePerTracer)
-# and "<selection>-Sets" groupings into overlapping system/function sets for set enrichment.
-# Per-target sets are built on the fly with fetch_reference(set_by="target").
+# Flat map selections (All, OnePerTarget, OnePerTracer) and "<selection>-Sets" groupings into
+# overlapping system/function sets for set enrichment. Per-target sets are built on the fly with
+# fetch_reference(set_by="target"). The legacy collections AllTargetSets, UniqueTracers and
+# UniqueTracerSets were removed for NiSpace 0.1.0 (OnePerTarget = the former UniqueTracers maps).
 
 def entity(m, key):
     return dict(tok.split("-", 1) for tok in m.split("_"))[key]
@@ -222,8 +118,38 @@ def entity(m, key):
 map_info = pd.read_csv(ref_dir / "map_info.csv").set_index("atlas")
 surface_processed = set(map_info.index[map_info["note"].fillna("").str.contains("fsaverage")])
 
-# OnePerTarget: one map per target, identical to the UniqueTracers maps
-one_per_target = sorted(m for set_maps in unique_tracers.values() for m in set_maps)
+# OnePerTarget: one map per target (selection rule and exceptions: ref.yaml description)
+one_per_target = [
+    "target-5HT1a_tracer-way100635_n-35_dx-hc_pub-savli2012",
+    "target-5HT1b_tracer-p943_n-23_dx-hc_pub-savli2012",
+    "target-5HT2a_tracer-altanserin_n-19_dx-hc_pub-savli2012",
+    "target-5HT4_tracer-sb207145_n-59_dx-hc_pub-beliveau2017",
+    "target-5HT6_tracer-gsk215083_n-30_dx-hc_pub-radhakrishnan2018",
+    "target-5HTT_tracer-dasb_n-18_dx-hc_pub-savli2012",
+    "target-A4B2_tracer-flubatine_n-30_dx-hc_pub-hillmer2016",
+    "target-CB1_tracer-omar_n-77_dx-hc_pub-normandin2015",
+    "target-CMRglu_tracer-fdg_n-20_dx-hc_pub-castrillon2023",
+    "target-COX1_tracer-ps13_n-11_dx-hc_pub-kim2020",
+    "target-D1_tracer-sch23390_n-13_dx-hc_pub-kaller2017",
+    "target-D23_tracer-flb457_n-55_dx-hc_pub-sandiego2015",
+    "target-DAT_tracer-fpcit_n-174_dx-hc_pub-dukart2018",
+    "target-FDOPA_tracer-fluorodopa_n-12_dx-hc_pub-garciagomez2018",
+    "target-GABAa5_tracer-ro154513_n-10_dx-hc_pub-lukow2022",
+    "target-GABAa_tracer-flumazenil_n-6_dx-hc_pub-dukart2018",
+    "target-H3_tracer-gsk189254_n-8_dx-hc_pub-gallezot2017",
+    "target-HDAC_tracer-martinostat_n-8_dx-hc_pub-wey2016",
+    "target-KOR_tracer-ly2795050_n-28_dx-hc_pub-vijay2018",
+    "target-M1_tracer-lsn3172176_n-24_dx-hc_pub-naganawa2020",
+    "target-MOR_tracer-carfentanil_n-204_dx-hc_pub-kantonen2020",
+    "target-NET_tracer-mrb_n-10_dx-hc_pub-hesse2017",
+    "target-NMDA_tracer-ge179_n-29_dx-hc_pub-galovic2021",
+    "target-SV2A_tracer-ucbj_n-76_dx-hc_pub-finnema2016",
+    "target-TSPO_tracer-pbr28_n-6_dx-hc_pub-lois2018",
+    "target-VAChT_tracer-feobv_n-18_dx-hc_pub-aghourian2017",
+    "target-VMAT2_tracer-dtbz_n-76_dx-hc_pub-larsen2020",
+    "target-mGluR5_tracer-abp688_n-73_dx-hc_pub-smart2019",
+    "target-rCPS_tracer-leucine_n-42_dx-hc_pub-smith2023",
+]
 
 # OnePerTracer: OnePerTarget plus, for every other target x tracer, the map with the largest n,
 # preferring maps processed in volume space over fsaverage-processed ones
