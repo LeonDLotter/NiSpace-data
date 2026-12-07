@@ -47,14 +47,14 @@
    "parcellation/Schaefer200Parcels7Networks/fsLR/parc-Schaefer200Parcels7Networks_space-fsLR_hemi-L.label.gii.gz": "f2edef6231b76f32f6ed084378c2513c258cca8a3635e04fbe7e33e7767aa4b9",
    "parcellation/Schaefer200Parcels7Networks/fsLR/parc-Schaefer200Parcels7Networks_space-fsLR_hemi-R.label.gii.gz": "b897117c536a16d9bffb931fd9e16b3212d4ebfbf42e8536527d33d0fae08118"
   },
-  "key": "1c878d099ae741f4f0ddd9b696aa0f57e05babdea3e25ac2ce4597577d487336",
+  "key": "f85eccdfdf68a7a55a59b1c652fc31986f7e82ea5da06ad3a83d03d21eff5a63",
   "params": {
    "batch_size": 100,
-   "dtype": "float16",
+   "dtype": "float32",
+   "format": "csr",
    "n_perm": 10000,
-   "normalize": true,
    "seed": 42,
-   "version": 1
+   "version": 3
   },
   "script": "prep1_2_parc_spinmat.py"
  },
@@ -78,14 +78,14 @@
    "parcellation/Schaefer200Parcels7Networks/fsaverage/parc-Schaefer200Parcels7Networks_space-fsaverage_hemi-L.label.gii.gz": "7114581e68744c735630e24aaa72c1c96d85cce68d0e7af80a133108ad098b35",
    "parcellation/Schaefer200Parcels7Networks/fsaverage/parc-Schaefer200Parcels7Networks_space-fsaverage_hemi-R.label.gii.gz": "5e3349b8dfd264ef6a12e471176a303a4b15706d08d68b493e28832ad6fd63e9"
   },
-  "key": "9ca398104e8a0bbcbbfaa2e7a1f533c548587c09b8c82f48dc6e67e7d2cce390",
+  "key": "5d1b7f38bcaf00d70aabdde390de0d3abcad7d160d5d5c4557b4e9dbdfd4fb73",
   "params": {
    "batch_size": 100,
-   "dtype": "float16",
+   "dtype": "float32",
+   "format": "csr",
    "n_perm": 10000,
-   "normalize": true,
    "seed": 42,
-   "version": 1
+   "version": 3
   },
   "script": "prep1_2_parc_spinmat.py"
  }

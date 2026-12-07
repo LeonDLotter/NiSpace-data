@@ -59,6 +59,7 @@ for vocab in ["terms", "LDA50", "LDA100", "LDA200"]:
         data_dir=neurosynth_data_path,
         version="7",
         overwrite=False,
+        return_type="files",  # nimare >= 0.10 converts to a Studyset by default
         source="abstract",
         vocab=vocab,
     )

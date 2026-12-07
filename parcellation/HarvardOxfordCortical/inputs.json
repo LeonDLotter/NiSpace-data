@@ -47,14 +47,14 @@
    "parcellation/HarvardOxfordCortical/fsLR/parc-HarvardOxfordCortical_space-fsLR_hemi-L.label.gii.gz": "1ef2f8c1d11f7585d439a3b4536c09f55ec5639a7e2396204ba9da7204fd83a2",
    "parcellation/HarvardOxfordCortical/fsLR/parc-HarvardOxfordCortical_space-fsLR_hemi-R.label.gii.gz": "86d755877c8bfb1c855dd1c5dbd137c561a7003052ed3ead31a113b390d6d85d"
   },
-  "key": "91b8bdd74279d25e92004b174fbe996c1073f43be79f1600f8f0e22335a8380f",
+  "key": "97736fb23e4f24ae0c703ee1fbc27c473930c3d9448b6c39bbdde1492024d207",
   "params": {
    "batch_size": 100,
-   "dtype": "float16",
+   "dtype": "float32",
+   "format": "csr",
    "n_perm": 10000,
-   "normalize": true,
    "seed": 42,
-   "version": 1
+   "version": 3
   },
   "script": "prep1_2_parc_spinmat.py"
  },
@@ -78,14 +78,14 @@
    "parcellation/HarvardOxfordCortical/fsaverage/parc-HarvardOxfordCortical_space-fsaverage_hemi-L.label.gii.gz": "88fe9933fadec0083001bf4c408f5d23b24e0ffbcac6812316bfab5f5a8dfe9b",
    "parcellation/HarvardOxfordCortical/fsaverage/parc-HarvardOxfordCortical_space-fsaverage_hemi-R.label.gii.gz": "193baeba24effc65b550e5eca6fc679ce61e72dd62c163c8c89f5503fdc547fe"
   },
-  "key": "98de99608806f292dc91138c9f82f73a9c5b1dce49dacf8708d97656c58cff26",
+  "key": "e951787d62a6057ddedce062b8ddf432b31d7da58370854883ebd5197c839bc9",
   "params": {
    "batch_size": 100,
-   "dtype": "float16",
+   "dtype": "float32",
+   "format": "csr",
    "n_perm": 10000,
-   "normalize": true,
    "seed": 42,
-   "version": 1
+   "version": 3
   },
   "script": "prep1_2_parc_spinmat.py"
  }

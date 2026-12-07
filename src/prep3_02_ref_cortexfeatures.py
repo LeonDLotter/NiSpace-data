@@ -11,7 +11,6 @@ print(f"Working dir: {wd}")
 # import NiSpace functions
 from nispace.datasets import fetch_reference, reference_lib
 from nispace.io import load_img
-from nispace.stats.misc import residuals
 from nispace.transform import surf_to_surf
 
 # nispace data path 
@@ -38,8 +37,16 @@ cmrglc_agg = np.concatenate([cmrglc[0].agg_data(), cmrglc[1].agg_data()])
 cmro2_agg = np.concatenate([cmro2[0].agg_data(), cmro2[1].agg_data()])
 print("Concatenated shape: ", cmrglc_agg.shape)
 
-# calculate GI
-gi_agg = residuals(y=cmrglc_agg, x=cmro2_agg) * 1000
+# calculate GI: OLS with intercept on cortical vertices only (medial wall = 0 in both inputs is
+# not data and would pull the fit), in float64 (inputs are float32; a float32 fit was off by up
+# to ~700 at SD ~360k). Medial wall stays 0 in the output (background).
+cortex = (cmrglc_agg != 0) | (cmro2_agg != 0)
+print(f"Cortical vertices: {cortex.sum()} of {len(cortex)}")
+X = np.column_stack([np.ones(cortex.sum()), cmro2_agg[cortex].astype(np.float64)])
+y = cmrglc_agg[cortex].astype(np.float64)
+beta = np.linalg.lstsq(X, y, rcond=None)[0]
+gi_agg = np.zeros(len(cortex), dtype=np.float32)
+gi_agg[cortex] = ((y - X @ beta) * 1000).astype(np.float32)
 
 # separate in hemispheres
 gi_agg_L = gi_agg[:n_vertices]
@@ -94,6 +101,9 @@ for m, fn in HCP_MAPS.items():
 
 # %% Convert neuromaps maps to NiSpace-format surface maps
 
+import yaml
+REF_YAML_MAPS = yaml.safe_load((wd / "reference" / "cortexfeatures" / "ref.yaml").read_text())["maps"]
+
 for m in reference_lib["cortexfeatures"]["map"]:
     if m in HCP_MAPS:
         continue
@@ -107,11 +117,19 @@ for m in reference_lib["cortexfeatures"]["map"]:
     else:
         raise ValueError(f"Neither fsaverageOriginal nor fsLROriginal found for map {m}")
     
-    # get original map
-    fp = fetch_reference("cortexfeatures", maps=m, space=source_space, verbose=False)
-    if len(fp) == 0 or len(fp) > 1:
-        raise ValueError(f"No or multiple files found for {m} in fsLR: {fp}")
-    fp = fp[0]
+    # get original map. Maps generated in this repo (ref.yaml entry "auto", i.e. the glycolytic
+    # index above) are read directly: fetch_reference would return the toolbox-cached / GitHub
+    # version at the toolbox's DATA_REPO_COMMIT, not the file this script just wrote
+    if REF_YAML_MAPS[m].get(source_space) == "auto":
+        fp = sorted((nispace_source_data_path / "reference" / "cortexfeatures" / "map" / m)
+                    .glob(f"{m}_space-{source_space}_hemi-*.surf.gii.gz"))
+        if not fp:
+            raise FileNotFoundError(f"No local {source_space} files for {m}")
+    else:
+        fp = fetch_reference("cortexfeatures", maps=m, space=source_space, verbose=False)
+        if len(fp) == 0 or len(fp) > 1:
+            raise ValueError(f"No or multiple files found for {m} in fsLR: {fp}")
+        fp = fp[0]
     if len(fp) == 1:
         print(f"Only one hemisphere found for {m}: {fp}")
     if len(fp) > 2:

@@ -127,6 +127,31 @@ def save_csv_gz(df, path, **kwargs):
 CIFTI_CORTEX = {"CIFTI_STRUCTURE_CORTEX_LEFT": "L", "CIFTI_STRUCTURE_CORTEX_RIGHT": "R"}
 
 
+def _load_cifti(path):
+    """nib.load for CIFTI-2 files, tolerating zero pixdim entries.
+
+    Older wb_command versions wrote pixdim = 0 for the CIFTI dimensions (e.g. the HCP S1200
+    group-average dscalars: pixdim[4:8] = 0). nibabel >= 5.5 rejects zero zooms on load
+    ("zooms must be positive"). pixdim carries no information in CIFTI, so zero entries are
+    set to 1 in an in-memory copy of the header; the data are untouched.
+    """
+    import io
+    import nibabel as nib
+    from nibabel.spatialimages import HeaderDataError
+
+    try:
+        return nib.load(path)
+    except HeaderDataError:
+        raw = bytearray(Path(path).read_bytes())
+        hdr = nib.Nifti2Header.from_fileobj(io.BytesIO(raw), check=False)
+        pixdim = hdr["pixdim"]
+        pixdim[pixdim == 0] = 1
+        hdr["pixdim"] = pixdim
+        block = hdr.binaryblock
+        raw[: len(block)] = block
+        return nib.Cifti2Image.from_bytes(bytes(raw))
+
+
 def split_cifti(cifti, maps=None):
     """Split a dense CIFTI-2 file into NiSpace-format surface and volume images.
 
@@ -149,7 +174,7 @@ def split_cifti(cifti, maps=None):
     """
     import nibabel as nib
 
-    img = nib.load(cifti) if not isinstance(cifti, nib.Cifti2Image) else cifti
+    img = _load_cifti(cifti) if not isinstance(cifti, nib.Cifti2Image) else cifti
     ax_maps, ax_bm = img.header.get_axis(0), img.header.get_axis(1)
     if not isinstance(ax_bm, nib.cifti2.BrainModelAxis):
         raise ValueError(f"CIFTI axis 1 is {type(ax_bm).__name__}, expected BrainModelAxis (dense CIFTI)")

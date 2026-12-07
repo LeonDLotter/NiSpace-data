@@ -47,14 +47,14 @@
    "parcellation/DesikanKillianyTourville/fsLR/parc-DesikanKillianyTourville_space-fsLR_hemi-L.label.gii.gz": "31cee50a8bbc51a934ba7401cfb2e425d7beaf8ec23d2315669b247af4609e98",
    "parcellation/DesikanKillianyTourville/fsLR/parc-DesikanKillianyTourville_space-fsLR_hemi-R.label.gii.gz": "1d4238d81afdfe493d1c7dca2c1f994797af6dfcc84a05ab9cf8aa22944bedba"
   },
-  "key": "d6289163dde92668475ce54cfd52d8102acf28a155cf4e49e9d8b18ed30393f3",
+  "key": "2d21206bcfa4c7b5ab5f747f5b3870d2409d25d556467aaadefc5e4ca171d545",
   "params": {
    "batch_size": 100,
-   "dtype": "float16",
+   "dtype": "float32",
+   "format": "csr",
    "n_perm": 10000,
-   "normalize": true,
    "seed": 42,
-   "version": 1
+   "version": 3
   },
   "script": "prep1_2_parc_spinmat.py"
  },
@@ -78,14 +78,14 @@
    "parcellation/DesikanKillianyTourville/fsaverage/parc-DesikanKillianyTourville_space-fsaverage_hemi-L.label.gii.gz": "3b32f4bf8d76f9a2b923d5d6e0f242a58f0af1b38621e3820d61eb4c5ae52cea",
    "parcellation/DesikanKillianyTourville/fsaverage/parc-DesikanKillianyTourville_space-fsaverage_hemi-R.label.gii.gz": "90215885dfe7168dc0833ff949a43c150533befb1e34f13617cb37bdac8e58b5"
   },
-  "key": "34b19401789964623f4c7139f35aa3591e51f621b50f66d156dcdd28ee4e66a5",
+  "key": "25f61cb4ade09e75bf9f67511ebb6d18eb124643213a9282f5ae8d87461741c9",
   "params": {
    "batch_size": 100,
-   "dtype": "float16",
+   "dtype": "float32",
+   "format": "csr",
    "n_perm": 10000,
-   "normalize": true,
    "seed": 42,
-   "version": 1
+   "version": 3
   },
   "script": "prep1_2_parc_spinmat.py"
  }

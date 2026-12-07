@@ -370,21 +370,23 @@ write_json(
     ref_dir / "collection-CorticalLayers.collect",
 )
 
-# Protein Atlas — brain expression categories (HPA v25.1, fetched 2026-08-14; no immutable version
-# pin available - v25.proteinatlas.org still redirects to the live site since v25 hasn't been
-# superseded yet, unlike e.g. v24.proteinatlas.org which is a frozen prior-version snapshot)
+# Protein Atlas — brain expression categories (HPA v25.1, first fetched 2026-08-14 from the live
+# site). Pinned to the frozen v25 snapshot host since HPA v26.0 replaced v25 on the live site
+# (checked 2026-12-04: v25.proteinatlas.org reproduces the 2026-08-14 sets; the live v26 categories
+# differ by up to ~1,450 genes per set)
+HPA_SEARCH = "https://v25.proteinatlas.org/search/"
 collection_pa = {}
-for s, url in [
+for s, query in [
     # order is ordinal by brain-relevance - used below to resolve the handful of gene symbols
     # that HPA's search-export returns in two adjacent categories at once (duplicate Ensembl-level
     # records sharing one HGNC symbol, with differing category calls)
-    ("ElevatedInBrain",       "https://www.proteinatlas.org/search/tissue_category_rna%3Abrain%3BTissue+enriched%2CGroup+enriched%2CTissue+enhanced+AND+sort_by%3Atissue+specific+score?format=tsv&download=yes"),
-    ("NotElevatedInBrain",    "https://www.proteinatlas.org/search/tissue_category_rna%3AAny%3BTissue+enriched%2CGroup+enriched%2CTissue+enhanced+NOT+tissue_category_rna%3Abrain%3BTissue+enriched%2CGroup+enriched%2CTissue+enhanced+NOT+tissue_category_rna%3Abrain%3BNot+detected+AND+sort_by%3Atissue+specific+score?format=tsv&download=yes"),
-    ("LowSpecificityInBrain", "https://www.proteinatlas.org/search/tissue_category_rna%3AAny%3BLow+tissue+specificity+AND+NOT+tissue_category_rna%3Abrain%3BNot+detected?format=tsv&download=yes"),
-    ("NotInBrain",            "https://www.proteinatlas.org/search/tissue_category_rna%3Abrain%3BNot+detected+AND+NOT+tissue_category_rna%3AAny%3BNot+detected?format=tsv&download=yes"),
-    ("NotInTissue",           "https://www.proteinatlas.org/search/tissue_category_rna%3AAny%3BNot+detected?format=tsv&download=yes"),
+    ("ElevatedInBrain",       "tissue_category_rna%3Abrain%3BTissue+enriched%2CGroup+enriched%2CTissue+enhanced+AND+sort_by%3Atissue+specific+score?format=tsv&download=yes"),
+    ("NotElevatedInBrain",    "tissue_category_rna%3AAny%3BTissue+enriched%2CGroup+enriched%2CTissue+enhanced+NOT+tissue_category_rna%3Abrain%3BTissue+enriched%2CGroup+enriched%2CTissue+enhanced+NOT+tissue_category_rna%3Abrain%3BNot+detected+AND+sort_by%3Atissue+specific+score?format=tsv&download=yes"),
+    ("LowSpecificityInBrain", "tissue_category_rna%3AAny%3BLow+tissue+specificity+AND+NOT+tissue_category_rna%3Abrain%3BNot+detected?format=tsv&download=yes"),
+    ("NotInBrain",            "tissue_category_rna%3Abrain%3BNot+detected+AND+NOT+tissue_category_rna%3AAny%3BNot+detected?format=tsv&download=yes"),
+    ("NotInTissue",           "tissue_category_rna%3AAny%3BNot+detected?format=tsv&download=yes"),
 ]:
-    collection_pa[s] = set(pd.read_table(url)["Gene"].unique().tolist())
+    collection_pa[s] = set(pd.read_table(HPA_SEARCH + query)["Gene"].unique().tolist())
 seen_pa = set()
 for s in collection_pa:
     collection_pa[s] -= seen_pa

@@ -47,14 +47,14 @@
    "parcellation/BrainnetomeCortical/fsLR/parc-BrainnetomeCortical_space-fsLR_hemi-L.label.gii.gz": "71a6f9081386dfb11c9ea111e5aa7fc21bb7799245384c6d01cf144acabcb627",
    "parcellation/BrainnetomeCortical/fsLR/parc-BrainnetomeCortical_space-fsLR_hemi-R.label.gii.gz": "be29482bd437f87aeb28dd75c1ecb27cf000162cc39f454586819e91826b99d2"
   },
-  "key": "44f2a99fd1a03c65802423f7386a413f16df06344a797bed6b24c4f6a60885ee",
+  "key": "4a9f6c2f70934aaed791dedf5cb32763a3eeb6f4758a7ad572dd0a3d92d06029",
   "params": {
    "batch_size": 100,
-   "dtype": "float16",
+   "dtype": "float32",
+   "format": "csr",
    "n_perm": 10000,
-   "normalize": true,
    "seed": 42,
-   "version": 1
+   "version": 3
   },
   "script": "prep1_2_parc_spinmat.py"
  },
@@ -78,14 +78,14 @@
    "parcellation/BrainnetomeCortical/fsaverage/parc-BrainnetomeCortical_space-fsaverage_hemi-L.label.gii.gz": "8e58d871d3b55411f7ac4e091cf741ed5e4f3cfe3d684e59fcc2a56dec212cf5",
    "parcellation/BrainnetomeCortical/fsaverage/parc-BrainnetomeCortical_space-fsaverage_hemi-R.label.gii.gz": "80652a5402c66ebf21ee90c61cf6c3ae02f64dc63041d1543a5862e095e72a1d"
   },
-  "key": "40feef4d07d6aa8d251cb577cf831e021b78ef0855bc5d18e307bbf558783c28",
+  "key": "e9c50b6239f04a3d158fec0f85d8de68732d510e1dcde4ee658150ec10c82fd3",
   "params": {
    "batch_size": 100,
-   "dtype": "float16",
+   "dtype": "float32",
+   "format": "csr",
    "n_perm": 10000,
-   "normalize": true,
    "seed": 42,
-   "version": 1
+   "version": 3
   },
   "script": "prep1_2_parc_spinmat.py"
  }

@@ -47,14 +47,14 @@
    "parcellation/DesikanKilliany/fsLR/parc-DesikanKilliany_space-fsLR_hemi-L.label.gii.gz": "9b2ac890814c690140e6127288a53f85e641ca1a8564e1e41ac3bd21b15f2b26",
    "parcellation/DesikanKilliany/fsLR/parc-DesikanKilliany_space-fsLR_hemi-R.label.gii.gz": "baf28c3fd45252dca59ff9cdb174661ed63e06f330564ed0396e55191fd19354"
   },
-  "key": "ab5ccc73d9cd42b916cc7daee7a8fcc37940da1f9cfadfe303831f5aba259d05",
+  "key": "d5dd43946075db8064f34cb858d3d485f61eb05938c4836dd5b34f4a54a9b926",
   "params": {
    "batch_size": 100,
-   "dtype": "float16",
+   "dtype": "float32",
+   "format": "csr",
    "n_perm": 10000,
-   "normalize": true,
    "seed": 42,
-   "version": 1
+   "version": 3
   },
   "script": "prep1_2_parc_spinmat.py"
  },
@@ -78,14 +78,14 @@
    "parcellation/DesikanKilliany/fsaverage/parc-DesikanKilliany_space-fsaverage_hemi-L.label.gii.gz": "a54207fa8ee3c6a5a3ee63ba160990417ac510493b230b7dec0743d51fbb6f58",
    "parcellation/DesikanKilliany/fsaverage/parc-DesikanKilliany_space-fsaverage_hemi-R.label.gii.gz": "be0e99ec8c52d5ba5642baace868588e8903a02056151369037a6d5383222496"
   },
-  "key": "6bcaa3322653d0b4088826e3df7a6d40fe39853151120c5d733cfea0f2aa77b3",
+  "key": "f72e618dbed281184d19c815422210602395229b700a402331ce3506846ddd30",
   "params": {
    "batch_size": 100,
-   "dtype": "float16",
+   "dtype": "float32",
+   "format": "csr",
    "n_perm": 10000,
-   "normalize": true,
    "seed": 42,
-   "version": 1
+   "version": 3
   },
   "script": "prep1_2_parc_spinmat.py"
  }

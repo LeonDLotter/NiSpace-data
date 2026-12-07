@@ -8,7 +8,7 @@ from neuromaps import images
 wd = Path(__file__).parent.parent
 print(f"Working dir: {wd}")
 
-from nispace.nulls import generate_cornblath_mat, _img_density_for_neuromaps
+from nispace.nulls import generate_cornblath_mat, _img_density_for_neuromaps, CornblathMatrix
 
 # local utils
 import sys
@@ -23,8 +23,11 @@ N_PERM = 10000
 SEED = 42
 N_PROC = -1  # -1 = all available cores; gen_spinsamples is GIL-free (cKDTree), threads scale well
 BATCH_SIZE = 100
-NORMALIZE = True
-SPIN_VERSION = 1  # bump when the computation changes (invalidates all spin matrices)
+SPIN_VERSION = 3  # bump when the computation or file format changes (invalidates all spin matrices)
+# v3 (NiSpace 0.1.0): sparse float32 (nispace.nulls.CornblathMatrix, scipy sparse npz); v2 was
+# dense float16 (n_perm, n, n): 5 GB per hemisphere in RAM for 1000-parcel parcellations
+# v2 (NiSpace 0.1.0): rows normalized per destination parcel (= neuromaps spin_data);
+# v1 normalized per source parcel (columns) and gave biased null maps
 
 # all parcellations (aliases excluded)
 PARCS, _, _ = load_parc_lists(wd)
@@ -58,8 +61,8 @@ for parc in PARCS:
         stamp = stamps.check(
             f"{space}/spin",
             files=parc_files(wd, parc, space, labels=False),
-            params={"version": SPIN_VERSION, "n_perm": N_PERM, "seed": SEED, "dtype": "float16",
-                    "batch_size": BATCH_SIZE, "normalize": NORMALIZE},
+            params={"version": SPIN_VERSION, "n_perm": N_PERM, "seed": SEED, "dtype": "float32", "format": "csr",
+                    "batch_size": BATCH_SIZE},
             outputs=outputs,
         )
         if stamp is None:
@@ -84,7 +87,7 @@ for parc in PARCS:
         print(f"  Density: {density}")
 
         # generate Cornblath fractional transition matrices
-        # T_lh: (N_PERM, n_lh, n_lh), T_rh: (N_PERM, n_rh, n_rh), dtype float16
+        # T_lh, T_rh: CornblathMatrix, dense shape (N_PERM, n, n), sparse float32 weights
         print(f"  Generating {N_PERM} Cornblath transition matrices ...")
         with tempfile.TemporaryDirectory() as memmap_dir:
             T_lh, T_rh = generate_cornblath_mat(
@@ -93,22 +96,22 @@ for parc in PARCS:
                 n_perm=N_PERM,
                 seed=SEED,
                 n_proc=N_PROC,
-                dtype=np.float16,
+                dtype=np.float32,
                 memmap_dir=memmap_dir,
                 batch_size=BATCH_SIZE,
-                normalize=NORMALIZE,
             )
             assert T_lh.shape == (N_PERM, n_lh, n_lh), f"T_lh shape mismatch: {T_lh.shape}"
             assert T_rh.shape == (N_PERM, n_rh, n_rh), f"T_rh shape mismatch: {T_rh.shape}"
-            assert T_lh.dtype == np.float16
-            assert T_rh.dtype == np.float16
+            assert T_lh.csr.dtype == np.float32 and T_rh.csr.dtype == np.float32
 
             for mat, hemi in zip([T_lh, T_rh], ["L", "R"]):
                 out_path = (
                     nispace_source_data_path / "parcellation" / parc / space /
                     f"parc-{parc}_space-{space}_hemi-{hemi}.spin.npz"
                 )
-                np.savez_compressed(str(out_path), data=mat)
+                mat.save(out_path)
+                back = CornblathMatrix.load(out_path)
+                assert back.shape == mat.shape and back.csr.nnz == mat.csr.nnz
 
         stamps.write(f"{space}/spin", stamp)
         print(f"saved hemi-L {T_lh.shape}, hemi-R {T_rh.shape}")
