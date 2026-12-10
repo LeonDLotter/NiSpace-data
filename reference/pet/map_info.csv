@@ -15,7 +15,6 @@ target-A4B2_tracer-flubatine_n-30_dx-hc_pub-hillmer2016,A4B2,[18F]Flubatine,Vt,h
 target-CB1_tracer-fmpepd2_n-22_dx-hc_pub-laurikainen2019,CB1,[18F]FMPEP-d2,Vt,laurikainen2019,hc,22,11,27.5,8.05,,,10.1016/j.neuroimage.2018.10.013,neuromaps,CC BY-NC-SA 4.0,
 target-CB1_tracer-omar_n-77_dx-hc_pub-normandin2015,CB1,[11C]OMAR,Vt,normandin2015,hc,77,28,30.01,8.87,,,10.1038/jcbfm.2015.46; 10.1016/j.bpsc.2015.09.008; 10.1016/j.biopsych.2015.08.021; 10.1111/j.1530-0277.2012.01815.x,neuromaps,CC BY-NC-SA 4.0,
 target-CMRglu_tracer-fdg_n-20_dx-hc_pub-castrillon2023,CMRglu,[18F]FDG,CMRglu,castrillon2023,hc,20,10,34.45,9.96,22,52,10.1126/sciadv.adi7632,neuromaps,CC BY-NC-SA 4.0,
-target-CMRglu_tracer-fdg_n-28_dx-hc_pub-shokrikojori2019,CMRglu,[18F]FDG,CMRglu,shokrikojori2019,hc,28,11,36,12,,,10.1038/s41467-019-08546-x,private NiSpace OSF; GitHub,no reupload,
 target-COX1_tracer-ps13_n-11_dx-hc_pub-kim2020,COX1,[11C]PS13,Vt,kim2020,hc,11,4,30.82,6.69,23,42,10.1007/s00259-020-04855-2; 10.18112/openneuro.ds004401.v1.0.1,openneuro,CC0 1.0,
 target-D1_tracer-sch23390_n-13_dx-hc_pub-kaller2017,D1,[11C]SCH23390,BPnd,kaller2017,hc,13,7,33,13,,,10.1007/s00259-017-3645-0,neuromaps,CC BY-NC-SA 4.0,
 target-D23_tracer-fallypride_n-49_dx-hc_pub-jaworska2020,D23,[18F]Fallypride,BPnd,jaworska2020,hc,49,33,18.41,0.57,,,10.1038/s41386-020-0662-7,neuromaps,CC BY-NC-SA 4.0,
@@ -29,7 +28,6 @@ target-DAT_tracer-fpcit_n-30_dx-hc_pub-garciagomez2013,DAT,[123I]-FP-CIT,SUVR,ga
 target-FDOPA_tracer-fluorodopa_n-12_dx-hc_pub-garciagomez2018,FDOPA,[18F]DOPA,,garciagomez2018,hc,12,,,,,,10.33588/imagendiagnostica.901.2,author repository,free,"Unlike other tracers, [18F]DOPA measures AADC activity (dopamine synthesis), not receptor/transporter density"
 target-GABAa_tracer-flumazenil_n-16_dx-hc_pub-norgaard2021,GABAa,[11C]Flumazenil,Bmax,norgaard2021,hc,16,9,26.6,8,19,46,10.1016/j.neuroimage.2021.117878,neuromaps,CC BY-NC-SA 4.0,"Processed in fsaverage space, use volumetric maps only for subcortex!"
 target-GABAa_tracer-flumazenil_n-6_dx-hc_pub-dukart2018,GABAa,[11C]Flumazenil,BPnd,dukart2018,hc,6,0,43,4,,,10.1038/s41598-018-22444-0,neuromaps,CC BY-NC-SA 4.0,
-target-GABAa_tracer-flumazenil_n-10_dx-hc_pub-kaulen2022,GABAa,[11C]Flumazenil,BPnd,kaulen2022,hc,10,0,26.6,7,,,10.1002/hbm.25778; 10.1016/j.neuroimage.2020.117160,private NiSpace OSF; Juelich-data,on application,
 target-GABAa5_tracer-ro154513_n-10_dx-hc_pub-lukow2022,GABAa5,[11C]Ro15-4513,BPnd,lukow2022,hc,10,4,25.4,3.2,22,30,10.1038/s42003-022-03268-1,neuromaps,CC BY 4.0,
 target-H3_tracer-gsk189254_n-8_dx-hc_pub-gallezot2017,H3,[11C]GSK189254,Vt,gallezot2017,hc,8,1,31.69,8.95,,,10.1177/0271678X16650697; 10.1038/jcbfm.2009.195 ,neuromaps,CC BY-NC-SA 4.0,
 target-HDAC_tracer-martinostat_n-8_dx-hc_pub-wey2016,HDAC,[11C]Martinostat,SUVR,wey2016,hc,8,4,28.6,7.6,18,44,10.1126/scitranslmed.aaf7551,neuromaps,CC0 1.0,
@@ -38,7 +36,6 @@ target-M1_tracer-lsn3172176_n-24_dx-hc_pub-naganawa2020,M1,[11C]LSN3172176,BPnd,
 target-mGluR5_tracer-abp688_n-22_dx-hc_pub-rosaneto,mGluR5,[11C]ABP688,BPnd,rosaneto,hc,22,10,67.9,9.6,,,10.1038/s41593-022-01186-3,neuromaps,CC BY-NC-SA 4.0,
 target-mGluR5_tracer-abp688_n-28_dx-hc_pub-dubois2015,mGluR5,[11C]ABP688,BPnd,dubois2015,hc,28,13,33.1,11.2,,,10.1007/s00259-015-3167-6,neuromaps,CC BY-NC-SA 4.0,
 target-mGluR5_tracer-abp688_n-73_dx-hc_pub-smart2019,mGluR5,[11C]ABP688,BPnd,smart2019,hc,73,48,19.9,3.04,,,10.1007/s00259-018-4252-4,neuromaps,CC BY-NC-SA 4.0,
-target-mGluR5_tracer-abp688_n-13_dx-hc_pub-kaulen2022,mGluR5,[11C]ABP688,BPnd,kaulen2022,hc,13,0,25.8,3,,,10.1002/hbm.25778; 10.1002/hbm.24976,private NiSpace OSF; Juelich-data,on application,
 target-MOR_tracer-carfentanil_n-204_dx-hc_pub-kantonen2020,MOR,[11C]Carfentanil,BPnd,kantonen2020,hc,204,72,32.3,10.8,20,59,10.1016/j.neuroimage.2020.116922,neuromaps,CC BY-NC-SA 4.0,
 target-MOR_tracer-carfentanil_n-39_dx-hc_pub-turtonen2021,MOR,[11C]Carfentanil,BPnd,turtonen2021,hc,39,19,39.38,5.05,,,10.1016/j.bpsc.2020.10.013,neuromaps,CC BY-NC-SA 4.0,
 target-NET_tracer-mrb_n-10_dx-hc_pub-hesse2017,NET,[11C]MRB,BPnd,hesse2017,hc,10,4,33.3,10,21,40,10.1007/s00259-016-3590-3,neuromaps,CC BY-NC-SA 4.0,
