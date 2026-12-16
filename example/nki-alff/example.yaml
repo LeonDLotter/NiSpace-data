@@ -1,0 +1,27 @@
+name: nki-alff
+label: 'NKI-Rockland adults: amplitude of low-frequency fluctuations (ALFF)'
+description: >
+  Resting-state ALFF per parcel from XCP-D (RBC NKI_XCP-D). Right-skewed, with many high values.
+  fMRI: acq-645 (TR 0.645 s), 36-parameter confound regression including the global signal.
+  Real data of 709 adults (18-86 years) from the NKI-Rockland community sample (not screened to
+  be healthy), processed and quality controlled by Reproducible Brain Charts (RBC). The examples
+  nki-thickness, nki-reho, nki-alff, nki-gc and nki-dc contain the same subjects. Cortex only. The
+  RBC release of the Schaefer atlas has slightly different parcel borders than the one in NiSpace.
+  Subject info: session, age, sex, handedness, BMI, education, estimated total intracranial volume
+  (etiv, mm3), head motion (mean_fd, max_relative_rms, fd_dvars_correlation), T1 surface quality
+  (euler, closer to 0 = better), similarity of each map to the median map (similarity_*, Spearman;
+  low = likely artifact), and two nested subsets, matched on age, BMI and quality, not on etiv:
+  subset_strict, 100 women and 100 men (mean_fd < 0.15, euler > -80, fd_dvars_correlation < 0.2,
+  similarity > 0.7 for thickness and ReHo, > 0.5 for ALFF);
+  subset_liberal, 200 women and 200 men (mean_fd < 0.3, euler > -100, fd_dvars_correlation < 0.4,
+  similarity > 0.5 for thickness, ReHo and ALFF).
+license: CC BY-NC-SA
+citations:
+- ref: Nooner et al., 2012
+  doi: 10.3389/fnins.2012.00152
+- ref: Shafiei et al., 2025
+  doi: 10.1016/j.neuron.2025.08.026
+tabs: auto
+info:
+  host: github-nispace
+  remote: example/nki-alff/example-nki-alff_info.csv

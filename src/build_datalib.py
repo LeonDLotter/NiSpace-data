@@ -394,7 +394,7 @@ def build_example_json() -> dict:
         name = cfg["name"]
         print(f"  [{name}]")
         entry = {"tab": _resolve_example_tabs(cfg.get("tabs", {}), name)}
-        for key in ("label", "description", "citations"):
+        for key in ("label", "description", "citations", "license"):
             if key in cfg:
                 entry[key] = cfg[key]
         if "info" in cfg:
