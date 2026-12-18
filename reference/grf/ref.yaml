@@ -4,6 +4,8 @@ description: The NiSpace "GRF" dataset consists of Gaussian Random Field Maps (G
   The parameter "alpha" controls the smoothness of the field and therefore the spatial autocorrelation of the resulting brain
   maps. The maps are mirrored across hemispheres exactly at MNI coordinate (0,0,0). There are 10,000 maps for each of the
   four smoothness levels (alpha=0, 1, 2, 3; alpha=0 being spatially unstructured white noise).
+  The fields are generated on a box twice the size of the brain box and cropped, so they do not wrap
+  around at the box edges (since version 2; earlier versions were periodic).
   The code was adopted from Markello et al., 2021 and Burt et al., 2020.
 default_collection: ByAlpha
 cortex_only: false

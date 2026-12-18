@@ -24,8 +24,8 @@ from utils import (load_parc_lists, load_parc, load_parc_labels, DATASET_PARCELL
 # nispace data path
 nispace_source_data_path = wd
 
-# external drive where raw GRF NIfTI maps are stored
-grf_data_path = Path("/Volumes/data_m2_2tb/data/grf")
+# external drive where raw GRF NIfTI maps are stored (v2: padded maps; v1 maps were in .../grf)
+grf_data_path = Path("/Volumes/data_m2_2tb/data/grf_v2")
 if not grf_data_path.exists():
     raise FileNotFoundError(f"GRF data path not found: {grf_data_path}")
 
@@ -34,7 +34,7 @@ PARCS, PARCS_CX, PARCS_SC = load_parc_lists(wd)
 print("PARCS:", PARCS)
 
 # %% Functions to generate random voxel-wise maps
-# Copied from: https://github.com/netneurolab/markello_spatialnulls/blob/master/parspin/parspin/spatial.py
+# Adapted from: https://github.com/netneurolab/markello_spatialnulls/blob/master/parspin/parspin/spatial.py
 # Cite: https://doi.org/10.1016/j.neuroimage.2021.118052
 
 def _fftind(x, y, z):
@@ -47,7 +47,11 @@ def _fftind(x, y, z):
 
 
 def gaussian_random_field(x, y, z, noise=None, alpha=3.0, normalize=True, seed=None):
-    """Generate a Gaussian random field with k-space power law |k|^(-alpha/2).
+    """Generate a Gaussian random field with a k-space power law.
+
+    The Fourier amplitude is |k|^(-alpha), so the power spectrum is |k|^(-2*alpha).
+    The field is periodic in all three dimensions (FFT on the given box): generate it on a
+    larger box and crop it to avoid wrap-around correlations (see `generate_grf`).
 
     Based on code from Burt et al., 2020, NeuroImage.
     """
@@ -85,10 +89,19 @@ def gaussian_random_field(x, y, z, noise=None, alpha=3.0, normalize=True, seed=N
 space = "MNI152NLin6Asym"
 mask_img = nib.load(wd / "template" / space / "map" / "brainmask" / f"tpl-{space}_desc-brainmask_res-2mm.nii.gz")
 
+# box padding factor: the FFT field is periodic, so it is generated on a box PAD times the size of
+# the brain box and cropped. Without padding (GRF_VERSION 1) opposite faces of the box were
+# correlated, which distorted null-model benchmarks for smooth maps. For alpha >= 1.5 the largest
+# scales dominate the power, so the smoothness of the cropped maps also depends on PAD.
+PAD = 2
+
 # generate + mask one GRF and return a float32 NIfTI
 def generate_grf(alpha, seed, mirrored=True):
     rng = np.random.default_rng(seed)
-    grf = gaussian_random_field(*mask_img.shape, alpha=alpha, normalize=True, seed=rng)
+    x, y, z = mask_img.shape
+    f = PAD if alpha else 1  # white noise (alpha = 0) needs no padding; maps identical to v1
+    grf = gaussian_random_field(f * x, f * y, f * z, alpha=alpha, normalize=True, seed=rng)
+    grf = grf[:x, :y, :z]
     if mirrored:
         idx = grf.shape[0] // 2
         grf_mirr = np.zeros(grf.shape, dtype=grf.dtype)
@@ -104,8 +117,9 @@ alphas = [0.0, 1.0, 2.0, 3.0]
 n_grf  = {alpha: 10000 for alpha in alphas}
 overwrite_niftis = False  # the maps are fully determined by alpha + seed; regenerate only if lost
 # bump when generate_grf or the parcellation step changes (invalidates all grf tables; the maps
-# themselves are not hashed - 40k files)
-GRF_VERSION = 1
+# themselves are not hashed - 40k files). 2: padded box (PAD), new grf_data_path
+GRF_VERSION = 2
+N_JOBS = 4
 
 # %% Phase 1 — generate and save GRF maps to external drive
 
@@ -123,7 +137,7 @@ def _gen_and_save(alpha, seed):
 
 for alpha in alphas:
     print(f"Alpha {alpha} ...")
-    Parallel(n_jobs=-1)(
+    Parallel(n_jobs=N_JOBS)(
         delayed(_gen_and_save)(alpha, seed)
         for seed in tqdm(range(n_grf[alpha]), desc=f"alpha={alpha}")
     )
@@ -170,7 +184,7 @@ for parc_name in PARCS:
             **DATASET_PARCELLATE_KWARGS["grf"],
         ).astype(np.float16)
 
-    data = Parallel(n_jobs=-1)(
+    data = Parallel(n_jobs=N_JOBS)(
         delayed(_parcellate)(mp)
         for mp in tqdm(map_paths, desc=parc_name)
     )
