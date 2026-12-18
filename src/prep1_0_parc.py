@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt
 from utils import tflow_get
 
 # import NiSpace functions
-from nispace.utils.utils import relabel_nifti_parc
+from nispace.utils.utils import relabel_nifti_parc, make_gifti_parc
 from nispace.utils.utils_datasets import download, download_file
 from nispace.transform import mni_to_mni
 from nispace.datasets import template_lib
@@ -108,7 +108,14 @@ def save_parc(parc, name, space, labels, save_dir=None, plot=False,
             raise ValueError(f"Label content mismatch at index {first_diff}: {saved_labels[first_diff]!r} != {list(labels)[first_diff]!r}")
         
         saved_nii = nib.load(nii_path)
-        unique_vals = np.unique(saved_nii.get_fdata())[:5]
+        # labels must be stored exactly: no scaling, integer values
+        if saved_nii.dataobj.slope != 1 or saved_nii.dataobj.inter != 0:
+            raise ValueError(f"Saved volume is scaled (slope {saved_nii.dataobj.slope}, "
+                             f"intercept {saved_nii.dataobj.inter}); labels are not stored exactly")
+        saved_arr = saved_nii.get_fdata()
+        if not np.array_equal(saved_arr, np.round(saved_arr)):
+            raise ValueError("Saved volume contains non-integer values")
+        unique_vals = np.unique(saved_arr)[:5]
         _check_parcel_counts(saved_nii, n_expected)
         print(f"  Verified: {len(saved_labels)} labels — {saved_labels[:3]} ...")
         print(f"  Unique vals (first 5): {unique_vals}")
@@ -154,6 +161,14 @@ def save_parc(parc, name, space, labels, save_dir=None, plot=False,
             unique_vals_hemi[hemi] = np.unique(saved_gii.agg_data())
             unique_vals = unique_vals_hemi[hemi][:5]
             _check_parcel_counts(saved_gii, n_expected)
+            # label table must match the data: keys = data values, names in key order = labels
+            data_vals = set(np.unique(saved_gii.agg_data()).astype(int).tolist()) - {0}
+            lt_keys = set(lt) - {0}
+            if data_vals != lt_keys:
+                raise ValueError(f"[{hemi}] Label table keys {sorted(lt_keys)[:3]} ... do not match "
+                                 f"data values {sorted(data_vals)[:3]} ...")
+            if [lt[k] for k in sorted(lt_keys)] != list(labels[i_hemi]):
+                raise ValueError(f"[{hemi}] Label table names (in key order) differ from the labels")
             print(f"  [{hemi}] Verified: {len(saved_labels)} labels — {saved_labels[:3]} ...")
             print(f"  [{hemi}] Labeltable (first 3): {dict(list(lt.items())[:3])}")
             print(f"  [{hemi}] Unique vals (first 5): {unique_vals}")
@@ -683,68 +698,62 @@ for name, tf_name, nl_name, level, doi in [
         )
 
 
-    # fsaverage & fsLR -----------------------------------------------------------------------------
-    # will be converted from MNI152NLin6Asym
-    name = "HarvardOxfordCortical"
-    print(name)
+# fsaverage & fsLR (HarvardOxfordCortical only) ----------------------------------------------
+# will be converted from MNI152NLin6Asym
+name = "HarvardOxfordCortical"
+doi = "doi.org/10.1016/j.schres.2005.11.020; doi.org/10.1016/j.neuroimage.2006.01.021"
+print(name)
 
-    # load MNI152NLin6Asym parcellation that we prepared above
-    parc = images.load_nifti(
-        get_save_dir(name, "MNI152NLin6Asym") / f"parc-{name}_space-MNI152NLin6Asym.label.nii.gz"
+# load MNI152NLin6Asym parcellation that we prepared above
+parc = images.load_nifti(
+    get_save_dir(name, "MNI152NLin6Asym") / f"parc-{name}_space-MNI152NLin6Asym.label.nii.gz"
+)
+labels = pd.read_csv(
+    get_save_dir(name, "MNI152NLin6Asym") / f"parc-{name}_space-MNI152NLin6Asym.label.txt",
+    header=None
+)[0].to_list()
+
+# dict to store surfaces
+tmp = {"fsaverage": {"L": {}, "R": {}}, "fsLR": {"L": {}, "R": {}}}
+
+# iterate hemispheres
+for hemi, hemi_idx in [("L", 0), ("R", 1)]:
+    print("transforming hemi:", hemi)
+    
+    # one-hemisphere volume
+    label_idc_hemi = [i for i, l in enumerate(labels, start=1) if f"hemi-{hemi}_" in l]
+    parc_hemi = relabel_nifti_parc(parc, new_order=label_idc_hemi, new_labels=label_idc_hemi)
+    
+    # convert to surface
+    for space, transform_fun, target_density in [
+        ("fsaverage", transforms.mni152_to_fsaverage, "41k"), 
+        ("fsLR", transforms.mni152_to_fslr, "32k")
+    ]:
+        print("transforming space:", space)
+        
+        # transform    
+        parc_surf = transform_fun(parc_hemi, target_density, method="nearest")
+        parc_surf = parc_surf[hemi_idx] # left/right hemi
+        
+        # labels
+        labels_hemi = [l for l in labels if f"hemi-{hemi}_" in l]
+        
+        # label table keyed by the global parcel IDs kept in the data
+        parc_surf = make_gifti_parc(images.load_data(parc_surf), labels_hemi, keys=label_idc_hemi)
+
+        # save
+        tmp[space][hemi]["surf"] = parc_surf
+        tmp[space][hemi]["labels"] = labels_hemi
+
+# save and plot
+for space in ["fsaverage", "fsLR"]:
+    print("saving space:", space)
+    save_parc(
+        parc=(tmp[space]["L"]["surf"], tmp[space]["R"]["surf"]),
+        name=name, space=space,
+        labels=(tmp[space]["L"]["labels"], tmp[space]["R"]["labels"]),
+        level="cortex", symmetric=True, license="FSL custom: attribution", doi=doi,
     )
-    labels = pd.read_csv(
-        get_save_dir(name, "MNI152NLin6Asym") / f"parc-{name}_space-MNI152NLin6Asym.label.txt",
-        header=None
-    )[0].to_list()
-
-    # dict to store surfaces
-    tmp = {"fsaverage": {"L": {}, "R": {}}, "fsLR": {"L": {}, "R": {}}}
-    
-    # iterate hemispheres
-    for hemi, hemi_idx in [("L", 0), ("R", 1)]:
-        print("transforming hemi:", hemi)
-        
-        # one-hemisphere volume
-        label_idc_hemi = [i for i, l in enumerate(labels, start=1) if f"hemi-{hemi}_" in l]
-        parc_hemi = relabel_nifti_parc(parc, new_order=label_idc_hemi, new_labels=label_idc_hemi)
-        
-        # convert to surface
-        for space, transform_fun, target_density in [
-            ("fsaverage", transforms.mni152_to_fsaverage, "41k"), 
-            ("fsLR", transforms.mni152_to_fslr, "32k")
-        ]:
-            print("transforming space:", space)
-            
-            # transform    
-            parc_surf = transform_fun(parc_hemi, target_density, method="nearest")
-            parc_surf = parc_surf[hemi_idx] # left/right hemi
-            
-            # labels
-            labels_hemi = [l for l in labels if f"hemi-{hemi}_" in l]
-            
-            # new labels
-            parc_surf = images.construct_shape_gii(
-                images.load_data(parc_surf), labels=["unknown"] + labels_hemi, intent='NIFTI_INTENT_LABEL'
-            )
-            if isinstance(parc_surf, tuple):
-                if len(parc_surf) == 1:
-                    parc_surf = parc_surf[0]
-                elif len(parc_surf) > 1:
-                    raise ValueError("parc_surf too long:", parc_surf)
-
-            # save
-            tmp[space][hemi]["surf"] = parc_surf
-            tmp[space][hemi]["labels"] = labels_hemi
-    
-    # save and plot
-    for space in ["fsaverage", "fsLR"]:
-        print("saving space:", space)
-        save_parc(
-            parc=(tmp[space]["L"]["surf"], tmp[space]["R"]["surf"]),
-            name=name, space=space,
-            labels=(tmp[space]["L"]["labels"], tmp[space]["R"]["labels"]),
-            level="cortex", symmetric=True, license="FSL custom: attribution", doi=doi,
-        )
 
 
 # %% ===============================================================================================
@@ -1028,11 +1037,8 @@ for hemi, hemi_idx in [("L", 0), ("R", 1)]:
         parc_surf = parc_surf[hemi_idx]
 
         labels_hemi = [l for l in labels_cx_aal_loaded if f"hemi-{hemi}_" in l]
-        parc_surf = images.construct_shape_gii(
-            images.load_data(parc_surf), labels=["unknown"] + labels_hemi, intent="NIFTI_INTENT_LABEL"
-        )
-        if isinstance(parc_surf, tuple):
-            parc_surf = parc_surf[0]
+        # label table keyed by the global parcel IDs kept in the data
+        parc_surf = make_gifti_parc(images.load_data(parc_surf), labels_hemi, keys=label_idc_hemi)
 
         tmp_aal[space][hemi]["surf"]   = parc_surf
         tmp_aal[space][hemi]["labels"] = labels_hemi
