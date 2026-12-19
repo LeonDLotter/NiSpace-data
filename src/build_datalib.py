@@ -257,7 +257,7 @@ def _resolve_parc_spaces(parc_name: str, parc_dir: Path) -> dict:
         if is_surface:
             for ftype, ext in [
                 ("map",     ".label.gii.gz"),
-                ("label",   ".label.txt"),
+                ("label",   ".label.tsv"),
                 ("distmat", ".dist.csv.gz"),
                 ("spinmat", ".spin.npz"),
                 ("l2rmap",  ".l2rmap.csv.gz"),
@@ -272,7 +272,7 @@ def _resolve_parc_spaces(parc_name: str, parc_dir: Path) -> dict:
         else:
             for ftype, ext in [
                 ("map",     ".label.nii.gz"),
-                ("label",   ".label.txt"),
+                ("label",   ".label.tsv"),
                 ("distmat", ".dist.csv.gz"),
                 ("l2rmap",  ".l2rmap.csv.gz"),
             ]:

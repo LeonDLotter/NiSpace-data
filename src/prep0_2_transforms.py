@@ -12,7 +12,11 @@ wd = Path(__file__).parent.parent
 print(f"Working dir: {wd}")
 
 # GIN commit hash for llotter/mni_freesurfer — update after cluster push
-gin_commit = "ee79841bda3984689d726c2592bed7f68b1bbae6"
+# GIN (as of 2026-12) answers 404 for raw URLs pinned to a commit hash (all repositories; branch
+# URLs work). mni_freesurfer is our own repository, so we fetch from master and keep its content
+# stable there. Before changing master, check that this script still gets the same files
+# (`git diff <old> <new> -- <paths>` in a clone). Last pinned commit: ee79841.
+gin_commit = "master"
 
 # All 15 pairs as (ref, flo).
 # ref = target hub space, flo = source space.

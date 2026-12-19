@@ -1,9 +1,10 @@
 {
  "MNI152NLin2009cAsym/dist": {
   "inputs": {
-   "parcellation/Yan1000/MNI152NLin2009cAsym/parc-Yan1000_space-MNI152NLin2009cAsym.label.nii.gz": "1debc4a181264fb3a5d6fad5cc0b2095e0f93ea00a92d4e17082f3111de7084f"
+   "parcellation/Yan1000/MNI152NLin2009cAsym/parc-Yan1000_space-MNI152NLin2009cAsym.label.nii.gz": "1debc4a181264fb3a5d6fad5cc0b2095e0f93ea00a92d4e17082f3111de7084f",
+   "parcellation/Yan1000/MNI152NLin2009cAsym/parc-Yan1000_space-MNI152NLin2009cAsym.label.tsv": "654ca58e97e87aa89616a386a1355aed207d6bfdd0e40c2dd7a0beef4c9a1f8f"
   },
-  "key": "624d4b5a322e29b1c1f4aeedef9a2e9786db933111b140937e615e4ea43f881f",
+  "key": "0559b1a2f4261de6fe6ca4aed432e788e56db0f137e75c677d82a312433f6c59",
   "params": {
    "centroids": false,
    "dtype": "float32",
@@ -15,9 +16,10 @@
  },
  "MNI152NLin6Asym/dist": {
   "inputs": {
-   "parcellation/Yan1000/MNI152NLin6Asym/parc-Yan1000_space-MNI152NLin6Asym.label.nii.gz": "93d059e6f7bc5e1eed7b85d317d14675e5f2b1a98ef6aa7eb8da3fbd8c26f426"
+   "parcellation/Yan1000/MNI152NLin6Asym/parc-Yan1000_space-MNI152NLin6Asym.label.nii.gz": "93d059e6f7bc5e1eed7b85d317d14675e5f2b1a98ef6aa7eb8da3fbd8c26f426",
+   "parcellation/Yan1000/MNI152NLin6Asym/parc-Yan1000_space-MNI152NLin6Asym.label.tsv": "654ca58e97e87aa89616a386a1355aed207d6bfdd0e40c2dd7a0beef4c9a1f8f"
   },
-  "key": "bfa57eeaa8c745dcbe8adff62a2a855661500a149f2437741c1dbf397fc0e1f3",
+  "key": "8723ef6cf9bcc3b08b92ffc27b4fa349b0081b0d6404fa8f81a7824ea86321c3",
   "params": {
    "centroids": false,
    "dtype": "float32",
@@ -30,9 +32,11 @@
  "fsLR/dist": {
   "inputs": {
    "parcellation/Yan1000/fsLR/parc-Yan1000_space-fsLR_hemi-L.label.gii.gz": "4af2c822641ce5278b9b1832462022fdb30aeebf685ebb661358de64d3c3dbb3",
-   "parcellation/Yan1000/fsLR/parc-Yan1000_space-fsLR_hemi-R.label.gii.gz": "5fc5e88c0a8aa291dd3f1212a9b327baf64c8eca53836cf1b2a2c0447110a2e0"
+   "parcellation/Yan1000/fsLR/parc-Yan1000_space-fsLR_hemi-L.label.tsv": "7a2dc13642db42355a211662f15de6b569f6dc3afb9c9aa222499d35a0c78ccf",
+   "parcellation/Yan1000/fsLR/parc-Yan1000_space-fsLR_hemi-R.label.gii.gz": "5fc5e88c0a8aa291dd3f1212a9b327baf64c8eca53836cf1b2a2c0447110a2e0",
+   "parcellation/Yan1000/fsLR/parc-Yan1000_space-fsLR_hemi-R.label.tsv": "bb3aa4e3b57fdf4f75e8cf0129ac62a08e7e55c1b527dc20615692326f7c0038"
   },
-  "key": "0e243e1a4d036dd878326f1a611ca9aeb958b00abd72adabc2e1fab38423ca3d",
+  "key": "982e6ece3d9f073e8d532f9c5c4b20930914b7462a4b17ac922eed39db8dd190",
   "params": {
    "centroids": false,
    "dtype": "float32",
@@ -61,9 +65,11 @@
  "fsaverage/dist": {
   "inputs": {
    "parcellation/Yan1000/fsaverage/parc-Yan1000_space-fsaverage_hemi-L.label.gii.gz": "837321e2ea75092db84b71cbf1399ce838a4db198f40ac7d5c1e9990320bb562",
-   "parcellation/Yan1000/fsaverage/parc-Yan1000_space-fsaverage_hemi-R.label.gii.gz": "681b97937a02b5de7852adcb22f78caced02d437d8e3e15fc801fbff46c20d19"
+   "parcellation/Yan1000/fsaverage/parc-Yan1000_space-fsaverage_hemi-L.label.tsv": "7a2dc13642db42355a211662f15de6b569f6dc3afb9c9aa222499d35a0c78ccf",
+   "parcellation/Yan1000/fsaverage/parc-Yan1000_space-fsaverage_hemi-R.label.gii.gz": "681b97937a02b5de7852adcb22f78caced02d437d8e3e15fc801fbff46c20d19",
+   "parcellation/Yan1000/fsaverage/parc-Yan1000_space-fsaverage_hemi-R.label.tsv": "bb3aa4e3b57fdf4f75e8cf0129ac62a08e7e55c1b527dc20615692326f7c0038"
   },
-  "key": "c3cc7873e50ebdda10b50947b29ff62653a0a4a91acf4403b1919fda271dfbe9",
+  "key": "822215b525e4d944f50222603a1671d0c85ff79a369f86e4bb7f42245fc795eb",
   "params": {
    "centroids": false,
    "dtype": "float32",

@@ -1,9 +1,10 @@
 {
  "MNI152NLin2009cAsym/dist": {
   "inputs": {
-   "parcellation/BrainnetomeSubcortical/MNI152NLin2009cAsym/parc-BrainnetomeSubcortical_space-MNI152NLin2009cAsym.label.nii.gz": "d558223c12591c9fd22b2ecf392508ea72e0ebc88dfc49f3d18186831853231c"
+   "parcellation/BrainnetomeSubcortical/MNI152NLin2009cAsym/parc-BrainnetomeSubcortical_space-MNI152NLin2009cAsym.label.nii.gz": "d558223c12591c9fd22b2ecf392508ea72e0ebc88dfc49f3d18186831853231c",
+   "parcellation/BrainnetomeSubcortical/MNI152NLin2009cAsym/parc-BrainnetomeSubcortical_space-MNI152NLin2009cAsym.label.tsv": "1e1f65500f1bc0690841e681b9f228316ff33ef805a531e24ec86fa6b78c1945"
   },
-  "key": "3c3d1e8694222ce91a2ed7e7dfefc943b13e98dde39cf96f17edc3cea31925e3",
+  "key": "90b48dd5a9fa3d223c0ac71f1af7524004e764c52971b2e751a3ea8f83f6ea31",
   "params": {
    "centroids": false,
    "dtype": "float32",
@@ -15,9 +16,10 @@
  },
  "MNI152NLin6Asym/dist": {
   "inputs": {
-   "parcellation/BrainnetomeSubcortical/MNI152NLin6Asym/parc-BrainnetomeSubcortical_space-MNI152NLin6Asym.label.nii.gz": "2b3ed8af1abf1cb728763dab1deb89bedb2d6cdb7daa5062480785a76946d1bd"
+   "parcellation/BrainnetomeSubcortical/MNI152NLin6Asym/parc-BrainnetomeSubcortical_space-MNI152NLin6Asym.label.nii.gz": "2b3ed8af1abf1cb728763dab1deb89bedb2d6cdb7daa5062480785a76946d1bd",
+   "parcellation/BrainnetomeSubcortical/MNI152NLin6Asym/parc-BrainnetomeSubcortical_space-MNI152NLin6Asym.label.tsv": "1e1f65500f1bc0690841e681b9f228316ff33ef805a531e24ec86fa6b78c1945"
   },
-  "key": "79e7d6298a74713a1b48e6b40cbe4426303fb28e077ac6505cbdcc6c5fee6f84",
+  "key": "2af99de501ab39e2105fdd2c2011bbaf1b44f4b4f4ce3f4f10fe4eafdae625e1",
   "params": {
    "centroids": false,
    "dtype": "float32",

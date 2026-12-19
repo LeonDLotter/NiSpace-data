@@ -1,9 +1,10 @@
 {
  "MNI152NLin2009cAsym/dist": {
   "inputs": {
-   "parcellation/Schaefer1000Parcels17Networks/MNI152NLin2009cAsym/parc-Schaefer1000Parcels17Networks_space-MNI152NLin2009cAsym.label.nii.gz": "2a0fe4aab84b46e525fe4b3ac8ae3edc16414aae808845f8844783b9a4f1adbb"
+   "parcellation/Schaefer1000Parcels17Networks/MNI152NLin2009cAsym/parc-Schaefer1000Parcels17Networks_space-MNI152NLin2009cAsym.label.nii.gz": "2a0fe4aab84b46e525fe4b3ac8ae3edc16414aae808845f8844783b9a4f1adbb",
+   "parcellation/Schaefer1000Parcels17Networks/MNI152NLin2009cAsym/parc-Schaefer1000Parcels17Networks_space-MNI152NLin2009cAsym.label.tsv": "610763a23b877edd8fb485541a62e8262154eea0b400e9db4b38a9eb662bd975"
   },
-  "key": "00266192b826719e78018a962c4acccab030cbd023d6f9b1bb3627860ec4b5a7",
+  "key": "313386be6e59fd5fb978ec6efc4c38be9ebcec7849581866bb518b718da50ff3",
   "params": {
    "centroids": false,
    "dtype": "float32",
@@ -15,9 +16,10 @@
  },
  "MNI152NLin6Asym/dist": {
   "inputs": {
-   "parcellation/Schaefer1000Parcels17Networks/MNI152NLin6Asym/parc-Schaefer1000Parcels17Networks_space-MNI152NLin6Asym.label.nii.gz": "90820b09cae6f8186f28a7156f07685c8cd74ca15e5998c9d4c7446222f714da"
+   "parcellation/Schaefer1000Parcels17Networks/MNI152NLin6Asym/parc-Schaefer1000Parcels17Networks_space-MNI152NLin6Asym.label.nii.gz": "90820b09cae6f8186f28a7156f07685c8cd74ca15e5998c9d4c7446222f714da",
+   "parcellation/Schaefer1000Parcels17Networks/MNI152NLin6Asym/parc-Schaefer1000Parcels17Networks_space-MNI152NLin6Asym.label.tsv": "610763a23b877edd8fb485541a62e8262154eea0b400e9db4b38a9eb662bd975"
   },
-  "key": "245cf9f9168ab05fda0690b38735b687611e04677e4943bf4173fbdc757fbfd7",
+  "key": "6eeb9926acfd98a1dd2226648e4afc7af9d7c1e1ff3c470e856884b558ac1e42",
   "params": {
    "centroids": false,
    "dtype": "float32",
@@ -30,9 +32,11 @@
  "fsLR/dist": {
   "inputs": {
    "parcellation/Schaefer1000Parcels17Networks/fsLR/parc-Schaefer1000Parcels17Networks_space-fsLR_hemi-L.label.gii.gz": "03e02dcc80dc88528e08107709c24bb139805a232da8fb469c0bfadc18b414bd",
-   "parcellation/Schaefer1000Parcels17Networks/fsLR/parc-Schaefer1000Parcels17Networks_space-fsLR_hemi-R.label.gii.gz": "d056d054a6309bc30fbeb184453e40c35621a61b9d20de4e5f88e678364c9023"
+   "parcellation/Schaefer1000Parcels17Networks/fsLR/parc-Schaefer1000Parcels17Networks_space-fsLR_hemi-L.label.tsv": "ecefe9a446548b0801f48e6def73602bc85bc849eaed86862ba5f14fe4746bea",
+   "parcellation/Schaefer1000Parcels17Networks/fsLR/parc-Schaefer1000Parcels17Networks_space-fsLR_hemi-R.label.gii.gz": "d056d054a6309bc30fbeb184453e40c35621a61b9d20de4e5f88e678364c9023",
+   "parcellation/Schaefer1000Parcels17Networks/fsLR/parc-Schaefer1000Parcels17Networks_space-fsLR_hemi-R.label.tsv": "74f3b151080957575236bbf247faa1c1fbc9bed4658df91b5a819601d63a09ba"
   },
-  "key": "0bf3f2fa0e806517cc6d27034fdd6061f863374283c00cb83c068d9dc2deddd8",
+  "key": "ab335e741b301e0d70d8fc3dab019087d8a2ed4ad93349873ed98a40cc3bc51d",
   "params": {
    "centroids": false,
    "dtype": "float32",
@@ -61,9 +65,11 @@
  "fsaverage/dist": {
   "inputs": {
    "parcellation/Schaefer1000Parcels17Networks/fsaverage/parc-Schaefer1000Parcels17Networks_space-fsaverage_hemi-L.label.gii.gz": "39f4d0c975d3b1b030d21efabf5a84a8acd4e4a1ec6e569365467618ed079371",
-   "parcellation/Schaefer1000Parcels17Networks/fsaverage/parc-Schaefer1000Parcels17Networks_space-fsaverage_hemi-R.label.gii.gz": "8a25c276fd974443084e7b4f383e592f3023f0bdf461b8085f8b95b05efc3c7d"
+   "parcellation/Schaefer1000Parcels17Networks/fsaverage/parc-Schaefer1000Parcels17Networks_space-fsaverage_hemi-L.label.tsv": "ecefe9a446548b0801f48e6def73602bc85bc849eaed86862ba5f14fe4746bea",
+   "parcellation/Schaefer1000Parcels17Networks/fsaverage/parc-Schaefer1000Parcels17Networks_space-fsaverage_hemi-R.label.gii.gz": "8a25c276fd974443084e7b4f383e592f3023f0bdf461b8085f8b95b05efc3c7d",
+   "parcellation/Schaefer1000Parcels17Networks/fsaverage/parc-Schaefer1000Parcels17Networks_space-fsaverage_hemi-R.label.tsv": "74f3b151080957575236bbf247faa1c1fbc9bed4658df91b5a819601d63a09ba"
   },
-  "key": "7bcf3ab25915982a12761959220e5f2c26630b3d41dc498a91482da51cc08019",
+  "key": "e7f2df99fe672faff65c0918d9f07d8f01ea1c87b3773e213bbbf0e92f941a17",
   "params": {
    "centroids": false,
    "dtype": "float32",

@@ -36,8 +36,8 @@ from nispace.utils.utils_datasets import download
 
 # local utils
 sys.path.insert(0, str(Path(__file__).parent))
-from utils import (load_parc_lists, load_parc, load_parc_labels, DATASET_PARCELLATE_KWARGS, save_csv_gz,
-                   parc_files, InputStamps)
+from utils import (load_parc_lists, load_parc, load_parc_table, DATASET_PARCELLATE_KWARGS, save_csv_gz,
+                   parc_files, InputStamps, N_JOBS)
 
 # bump when the parcellation step changes (invalidates all neurosynth tables)
 TAB_VERSION = 1
@@ -164,7 +164,7 @@ def run_meta_analysis(term, fq_threshold=0.001, neurosynth_dset=neurosynth_dset,
         )
     
 # run meta-analysis in parallel
-_ = Parallel(n_jobs=-1)(
+_ = Parallel(n_jobs=N_JOBS)(
     delayed(run_meta_analysis)(term)
     for term in tqdm(terms_to_keep)
 )
@@ -202,13 +202,16 @@ for parc in PARCS:
 
     parc_space  = "MNI152NLin6Asym"
     parc_img    = load_parc(wd, parc, parc_space)
-    parc_labels = load_parc_labels(wd, parc, parc_space)
+    parc_table  = load_parc_table(wd, parc, parc_space)
+    parc_labels = parc_table["name"].tolist()
 
-    # prep parcellator (nimare maps are in MNI152NLin6Asym space)
+    # prep parcellator (nimare maps are in MNI152NLin6Asym space); parcel table values:
+    # parcels of the table without voxels (Glasser H) -> NaN columns
     parcellater = Parcellater(
         parcellation=parc_img,
         space=parc_space,
         resampling_target="data",
+        parcellation_idc=parc_table["index"].to_numpy(),
     ).fit()
 
     # parcellate function for one map
@@ -221,7 +224,7 @@ for parc in PARCS:
         return data.astype(np.float32)
     
     # run in parallel
-    data = Parallel(n_jobs=-1)(
+    data = Parallel(n_jobs=N_JOBS)(
         delayed(par_fun)(map_path)
         for map_path in tqdm(map_paths)
     )

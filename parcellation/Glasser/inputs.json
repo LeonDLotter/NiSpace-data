@@ -1,9 +1,10 @@
 {
  "MNI152NLin2009cAsym/dist": {
   "inputs": {
-   "parcellation/Glasser/MNI152NLin2009cAsym/parc-Glasser_space-MNI152NLin2009cAsym.label.nii.gz": "5fa9b4918a0051cbf7b9445c709577fe8e154b3fc685c7b1816faa2a002110ad"
+   "parcellation/Glasser/MNI152NLin2009cAsym/parc-Glasser_space-MNI152NLin2009cAsym.label.nii.gz": "d6a5f0e5048021da7444289a319f00d7c597a9a424ec0d9c491c870da2d7334a",
+   "parcellation/Glasser/MNI152NLin2009cAsym/parc-Glasser_space-MNI152NLin2009cAsym.label.tsv": "7dba69f93ddea70460d61856422f2a6de5e6a807c625aa5c372eda5f4ed8cea4"
   },
-  "key": "fc6d7a6bce1a58bb5f6fd7ec691307c1de354a4fde9dcf557fc75e609a19d7c7",
+  "key": "c5f5cd315294272b913260dbb096b1f8beb6c09d3cfa451fe7a3aab3ce515419",
   "params": {
    "centroids": false,
    "dtype": "float32",
@@ -15,9 +16,10 @@
  },
  "MNI152NLin6Asym/dist": {
   "inputs": {
-   "parcellation/Glasser/MNI152NLin6Asym/parc-Glasser_space-MNI152NLin6Asym.label.nii.gz": "53bbd186943d62c6ea56f30deee468016600e83187d32582c596dfc343680993"
+   "parcellation/Glasser/MNI152NLin6Asym/parc-Glasser_space-MNI152NLin6Asym.label.nii.gz": "bb362a1301f255f6ce4e5477f31179d5d659116851d8c0960aa67230ce998d2d",
+   "parcellation/Glasser/MNI152NLin6Asym/parc-Glasser_space-MNI152NLin6Asym.label.tsv": "7dba69f93ddea70460d61856422f2a6de5e6a807c625aa5c372eda5f4ed8cea4"
   },
-  "key": "b1e6f4606f485a6a6c64d2fc581fa98bbc993acc2029f03f8c10a75469aa6848",
+  "key": "1f05a9a96d06e2e9ba341148c5c7142d3c661c46bc1056b0625c5289442f226a",
   "params": {
    "centroids": false,
    "dtype": "float32",
@@ -30,9 +32,11 @@
  "fsLR/dist": {
   "inputs": {
    "parcellation/Glasser/fsLR/parc-Glasser_space-fsLR_hemi-L.label.gii.gz": "3408952d7f09f17eca883ebebe21a2943c59dc401c11762660ab61c484faf9c1",
-   "parcellation/Glasser/fsLR/parc-Glasser_space-fsLR_hemi-R.label.gii.gz": "fc9ef38091f378dce1bada93a7d6cf0e5f59fab667a8ff1a8ce31f22b55228ae"
+   "parcellation/Glasser/fsLR/parc-Glasser_space-fsLR_hemi-L.label.tsv": "195cfd651ce6578068742a0d2dc9a813584a9bb9e87531583d8ead2ee0bdb8d0",
+   "parcellation/Glasser/fsLR/parc-Glasser_space-fsLR_hemi-R.label.gii.gz": "fc9ef38091f378dce1bada93a7d6cf0e5f59fab667a8ff1a8ce31f22b55228ae",
+   "parcellation/Glasser/fsLR/parc-Glasser_space-fsLR_hemi-R.label.tsv": "c8bdeffc6f5b9c49a227991fd69a336eeb46f1c1b353609c0a048c97d9864d51"
   },
-  "key": "34c97aa514a96c2139ea18c837d2e180017ab6dd5ffbf09b3cdb74c1a2fea975",
+  "key": "917ca313fc4a86101b4962a2eb2fc2a5bfc65d14fb2c1fd7cf8b8a55fa945c5f",
   "params": {
    "centroids": false,
    "dtype": "float32",
@@ -61,9 +65,11 @@
  "fsaverage/dist": {
   "inputs": {
    "parcellation/Glasser/fsaverage/parc-Glasser_space-fsaverage_hemi-L.label.gii.gz": "3e855c0ead7c383065117848641eb6fc10be601424bc354c44be59dc15416b5e",
-   "parcellation/Glasser/fsaverage/parc-Glasser_space-fsaverage_hemi-R.label.gii.gz": "e47b77e99f43a0f72f8114b0e13e777e2ae9f1dc95b7098e7e6b77f2ddee8379"
+   "parcellation/Glasser/fsaverage/parc-Glasser_space-fsaverage_hemi-L.label.tsv": "195cfd651ce6578068742a0d2dc9a813584a9bb9e87531583d8ead2ee0bdb8d0",
+   "parcellation/Glasser/fsaverage/parc-Glasser_space-fsaverage_hemi-R.label.gii.gz": "e47b77e99f43a0f72f8114b0e13e777e2ae9f1dc95b7098e7e6b77f2ddee8379",
+   "parcellation/Glasser/fsaverage/parc-Glasser_space-fsaverage_hemi-R.label.tsv": "c8bdeffc6f5b9c49a227991fd69a336eeb46f1c1b353609c0a048c97d9864d51"
   },
-  "key": "4aa7ae4cb9cdea5348bc6eefbc73d0b0aed245785de4a6cf20314db5b3cb08cb",
+  "key": "cb73e2315c30068e9c186b85de592945162300475f15a5970f27373815011076",
   "params": {
    "centroids": false,
    "dtype": "float32",

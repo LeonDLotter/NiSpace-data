@@ -1,13 +1,12 @@
 {
  "AALCortical": {
   "inputs": {
-   "parcellation/AALCortical/MNI152NLin6Asym/parc-AALCortical_space-MNI152NLin6Asym.label.txt": "5f959e18a0a50fbfc9efb0b9eac78b2092b4c292277ab729b3db54542bff3117",
    "parcellation/AALCortical/fsLR/parc-AALCortical_space-fsLR_hemi-L.label.gii.gz": "67b36a2effe8c30f601ab1cb19ac497eb3720cabd8f7904f8495058fca6a26ef",
-   "parcellation/AALCortical/fsLR/parc-AALCortical_space-fsLR_hemi-L.label.txt": "d985b0598a8ee429c655b0affe87dcd464237f6253915563be46c80ab35e4c30",
-   "parcellation/AALCortical/fsLR/parc-AALCortical_space-fsLR_hemi-R.label.gii.gz": "e2165c989b6763c5ed25b76f51e4a0a3ef5856a8925dfc57b3186675647bd4f1",
-   "parcellation/AALCortical/fsLR/parc-AALCortical_space-fsLR_hemi-R.label.txt": "a94a92897926f68f1ee262ed3377a7878234953f6c4855904f34e8b510380a24"
+   "parcellation/AALCortical/fsLR/parc-AALCortical_space-fsLR_hemi-L.label.tsv": "4f84faa52f1e92ccafc644522c625d7997b195cfea2a65bffffc951e76ecedcf",
+   "parcellation/AALCortical/fsLR/parc-AALCortical_space-fsLR_hemi-R.label.gii.gz": "66f70962b483b7d3a4e8825fb1a3e22941cba2b4ad70144b89606499f1df84b0",
+   "parcellation/AALCortical/fsLR/parc-AALCortical_space-fsLR_hemi-R.label.tsv": "200fb20f68145c4224fea4b2317d20f4329880b42a3dc8188dc920514655315c"
   },
-  "key": "4f15ad029f7ed401c6a5cd821fbe5b112afee0007f0ac7cd60a3f5acb8cf90e5",
+  "key": "c364bf687cd916049d6b7416fe15157e9a97021aa2a83c43b5dc6ce271789d98",
   "params": {
    "lr_mirror": true,
    "map_ids": {
@@ -44,13 +43,12 @@
  },
  "BrainnetomeCortical": {
   "inputs": {
-   "parcellation/BrainnetomeCortical/MNI152NLin6Asym/parc-BrainnetomeCortical_space-MNI152NLin6Asym.label.txt": "9a1c4ed5e07dcf995b8ac6cbe9bc1933f70b29fb0ad54b38623996e6d3a8a588",
    "parcellation/BrainnetomeCortical/fsLR/parc-BrainnetomeCortical_space-fsLR_hemi-L.label.gii.gz": "71a6f9081386dfb11c9ea111e5aa7fc21bb7799245384c6d01cf144acabcb627",
-   "parcellation/BrainnetomeCortical/fsLR/parc-BrainnetomeCortical_space-fsLR_hemi-L.label.txt": "f7144733f547e01e37668761993a41c7453c046e0e831d7d82961533590de3f8",
+   "parcellation/BrainnetomeCortical/fsLR/parc-BrainnetomeCortical_space-fsLR_hemi-L.label.tsv": "fa88577b4cc4ae952525c48ddbe9524254fe9c9a918ca1d1aa4c024899db098e",
    "parcellation/BrainnetomeCortical/fsLR/parc-BrainnetomeCortical_space-fsLR_hemi-R.label.gii.gz": "be29482bd437f87aeb28dd75c1ecb27cf000162cc39f454586819e91826b99d2",
-   "parcellation/BrainnetomeCortical/fsLR/parc-BrainnetomeCortical_space-fsLR_hemi-R.label.txt": "e3c9db7ea9c6dd09f361d0da8e937fa6aea19c9caea40998a6704c00ca3e2cbc"
+   "parcellation/BrainnetomeCortical/fsLR/parc-BrainnetomeCortical_space-fsLR_hemi-R.label.tsv": "9a3ed72b0265f888427e7059629a90f9efaf3d18ac021b4af9a008f56d726a2c"
   },
-  "key": "1462b6a4da1bc4fa0378e954927ad57fb390b42be6bae361abfa0721fcfcf6f0",
+  "key": "0f9da5c1ca661b6bcce94345ce7ff3aab4218a9546bb351afb43f96b648e99a6",
   "params": {
    "lr_mirror": true,
    "map_ids": {
@@ -87,13 +85,12 @@
  },
  "DesikanKilliany": {
   "inputs": {
-   "parcellation/DesikanKilliany/MNI152NLin6Asym/parc-DesikanKilliany_space-MNI152NLin6Asym.label.txt": "1de37ace51df05bbd46fc6eb7ce00998100f5bc3b98bd7566003b1db2f6b11aa",
    "parcellation/DesikanKilliany/fsLR/parc-DesikanKilliany_space-fsLR_hemi-L.label.gii.gz": "9b2ac890814c690140e6127288a53f85e641ca1a8564e1e41ac3bd21b15f2b26",
-   "parcellation/DesikanKilliany/fsLR/parc-DesikanKilliany_space-fsLR_hemi-L.label.txt": "e5da8eeb99022a4a275a430793daa3c130690586197e5bd22e26b4bbf37c24d6",
+   "parcellation/DesikanKilliany/fsLR/parc-DesikanKilliany_space-fsLR_hemi-L.label.tsv": "7cf31eb2fdfccd67ce523b81bbe0725fac9c9ea63f43a9ad1ede3d615501b27e",
    "parcellation/DesikanKilliany/fsLR/parc-DesikanKilliany_space-fsLR_hemi-R.label.gii.gz": "baf28c3fd45252dca59ff9cdb174661ed63e06f330564ed0396e55191fd19354",
-   "parcellation/DesikanKilliany/fsLR/parc-DesikanKilliany_space-fsLR_hemi-R.label.txt": "cbc6be2cb1bc9b761cf602a6da24ae0134c82741a6d434e68e6729928d5586a0"
+   "parcellation/DesikanKilliany/fsLR/parc-DesikanKilliany_space-fsLR_hemi-R.label.tsv": "01f87765dd46f0b99df8a2d80709a394e0f8bd01cfd1c589d05f8718dacd4dd7"
   },
-  "key": "21e5ad08f4d546637fb7747b64a90fbe128cf4a450e3d3d7a570cb45ea7a2eb4",
+  "key": "e9dc25b05552ae486b51ecfa7b16fcb2b3b794200b2e3e5cf2c9ada8a86b2f35",
   "params": {
    "lr_mirror": true,
    "map_ids": {
@@ -130,13 +127,12 @@
  },
  "DesikanKillianyTourville": {
   "inputs": {
-   "parcellation/DesikanKillianyTourville/MNI152NLin6Asym/parc-DesikanKillianyTourville_space-MNI152NLin6Asym.label.txt": "de3434a5cb4a38b6468fe4ae3a57dedaa2d9e4aa48ece72039e45d3c57fcbd5d",
    "parcellation/DesikanKillianyTourville/fsLR/parc-DesikanKillianyTourville_space-fsLR_hemi-L.label.gii.gz": "31cee50a8bbc51a934ba7401cfb2e425d7beaf8ec23d2315669b247af4609e98",
-   "parcellation/DesikanKillianyTourville/fsLR/parc-DesikanKillianyTourville_space-fsLR_hemi-L.label.txt": "8f01682d9b8bd14e9300e1e84f09e713b3bf7c20ecb9c4379cc40828054d960d",
+   "parcellation/DesikanKillianyTourville/fsLR/parc-DesikanKillianyTourville_space-fsLR_hemi-L.label.tsv": "53c5e0c2f29ea717c3625a2b3483e3c46bb254fffdf6f3b2bfaeebe28296b2ab",
    "parcellation/DesikanKillianyTourville/fsLR/parc-DesikanKillianyTourville_space-fsLR_hemi-R.label.gii.gz": "1d4238d81afdfe493d1c7dca2c1f994797af6dfcc84a05ab9cf8aa22944bedba",
-   "parcellation/DesikanKillianyTourville/fsLR/parc-DesikanKillianyTourville_space-fsLR_hemi-R.label.txt": "171398e01c72a48f11c6c8db7b1279e78c594dad2657173377a163efa02b49a5"
+   "parcellation/DesikanKillianyTourville/fsLR/parc-DesikanKillianyTourville_space-fsLR_hemi-R.label.tsv": "346e908f9bf0953760835ee27a3783287dd3bdc51664a38c0ec1b9c4ccf2b163"
   },
-  "key": "7f39fea32b10c989f7848d8f11abc56f15d1cf168934283eddb4c3a6cd0e22a5",
+  "key": "99cada55e6caee4a7095396f04473ec945c6ffac958b487bdabb875cbc27cc96",
   "params": {
    "lr_mirror": true,
    "map_ids": {
@@ -173,13 +169,12 @@
  },
  "Destrieux": {
   "inputs": {
-   "parcellation/Destrieux/MNI152NLin6Asym/parc-Destrieux_space-MNI152NLin6Asym.label.txt": "cd1e38a1553913a6f8b3f8b75ae6cc9bafcaf03bd1d26e56e65391906fd4315d",
    "parcellation/Destrieux/fsLR/parc-Destrieux_space-fsLR_hemi-L.label.gii.gz": "161d8ea0d0835763cde69ea8c8ab143c1f89f6dfa6b91c468dab23d2925ae59b",
-   "parcellation/Destrieux/fsLR/parc-Destrieux_space-fsLR_hemi-L.label.txt": "5eb09ff8bc9048427b1fa122d8af81beba8c40c866fd68de9ef61e6f6fe7c9b3",
+   "parcellation/Destrieux/fsLR/parc-Destrieux_space-fsLR_hemi-L.label.tsv": "7febdbe7fb109046b517e6429504dd9f4768dcfb43254dc723369f34c1b9a23b",
    "parcellation/Destrieux/fsLR/parc-Destrieux_space-fsLR_hemi-R.label.gii.gz": "6a937cd01514b438fe66585ec32f0ac36e341b1fb3a7dedf7749614e202446c1",
-   "parcellation/Destrieux/fsLR/parc-Destrieux_space-fsLR_hemi-R.label.txt": "07a55cd7a18fc80521ef61efb6487512c25fd817ee7e8e758279f1153fc3b1ff"
+   "parcellation/Destrieux/fsLR/parc-Destrieux_space-fsLR_hemi-R.label.tsv": "f7f09214eaf7d85550b7bd72ec327ceb98b3028faefc4250151ba444e0c913c2"
   },
-  "key": "972e550eac700ea41de4cb02dff7957b6c1ea90ccfabbd83c4b06f0b24e6e706",
+  "key": "f7403d0f8b414f00beee6fc6ad56ef1645f792500c20323a1b336683b2b23eda",
   "params": {
    "lr_mirror": true,
    "map_ids": {
@@ -216,13 +211,12 @@
  },
  "Glasser": {
   "inputs": {
-   "parcellation/Glasser/MNI152NLin6Asym/parc-Glasser_space-MNI152NLin6Asym.label.txt": "12eef3e3728a2e559ccf4d11429edbfcea10f6099fe639b48ef47c3305dacd56",
    "parcellation/Glasser/fsLR/parc-Glasser_space-fsLR_hemi-L.label.gii.gz": "3408952d7f09f17eca883ebebe21a2943c59dc401c11762660ab61c484faf9c1",
-   "parcellation/Glasser/fsLR/parc-Glasser_space-fsLR_hemi-L.label.txt": "c2103b712062aeb13cca24cbbccf647576321ec8efb0fa370c24fff0a234e693",
+   "parcellation/Glasser/fsLR/parc-Glasser_space-fsLR_hemi-L.label.tsv": "195cfd651ce6578068742a0d2dc9a813584a9bb9e87531583d8ead2ee0bdb8d0",
    "parcellation/Glasser/fsLR/parc-Glasser_space-fsLR_hemi-R.label.gii.gz": "fc9ef38091f378dce1bada93a7d6cf0e5f59fab667a8ff1a8ce31f22b55228ae",
-   "parcellation/Glasser/fsLR/parc-Glasser_space-fsLR_hemi-R.label.txt": "b3bac4d433633330b4e8ef4edb716ab0dfd6e87f38ab382a2f4121805e3eeb3c"
+   "parcellation/Glasser/fsLR/parc-Glasser_space-fsLR_hemi-R.label.tsv": "c8bdeffc6f5b9c49a227991fd69a336eeb46f1c1b353609c0a048c97d9864d51"
   },
-  "key": "e8f42e70de9c2a4faf32a83e50f7f2ed3674ea1bc502d47de22e0294c9fc2127",
+  "key": "5228625c65426c6e19bb3a1c5351e55e7b724702e69563d08f057a9e4b05e81a",
   "params": {
    "lr_mirror": true,
    "map_ids": {
@@ -259,13 +253,12 @@
  },
  "HarvardOxfordCortical": {
   "inputs": {
-   "parcellation/HarvardOxfordCortical/MNI152NLin6Asym/parc-HarvardOxfordCortical_space-MNI152NLin6Asym.label.txt": "4c87849f154f2915e87fa97ee46fbf3cbfe0465f81c7894825a8cec190bda319",
    "parcellation/HarvardOxfordCortical/fsLR/parc-HarvardOxfordCortical_space-fsLR_hemi-L.label.gii.gz": "1ef2f8c1d11f7585d439a3b4536c09f55ec5639a7e2396204ba9da7204fd83a2",
-   "parcellation/HarvardOxfordCortical/fsLR/parc-HarvardOxfordCortical_space-fsLR_hemi-L.label.txt": "672207fb0fbf2ae453e5bf5749cc6339c10c81b5db7fb77fe1126747dc261b76",
-   "parcellation/HarvardOxfordCortical/fsLR/parc-HarvardOxfordCortical_space-fsLR_hemi-R.label.gii.gz": "86d755877c8bfb1c855dd1c5dbd137c561a7003052ed3ead31a113b390d6d85d",
-   "parcellation/HarvardOxfordCortical/fsLR/parc-HarvardOxfordCortical_space-fsLR_hemi-R.label.txt": "7157fb231104ebbf122934cb1993019f375c8f739e88049c1f66f6589893a1ea"
+   "parcellation/HarvardOxfordCortical/fsLR/parc-HarvardOxfordCortical_space-fsLR_hemi-L.label.tsv": "6b1a2060ee44600f946c89d93f4628a50ab56f3d1a4ce74f8be1f89cd360990d",
+   "parcellation/HarvardOxfordCortical/fsLR/parc-HarvardOxfordCortical_space-fsLR_hemi-R.label.gii.gz": "fffe5cd81b3346679b9d670d7b1da20a83c9e7a4c9d8ff195e3d1f371efe0b2b",
+   "parcellation/HarvardOxfordCortical/fsLR/parc-HarvardOxfordCortical_space-fsLR_hemi-R.label.tsv": "91f416a40cccdc32df9062c0e9c78f607af2aaff2b36af489f65cc540ef4877b"
   },
-  "key": "0d1a3fa5a280d637f3efc5c8cfa92f63ad793457d76d8c679a0dff80260fccfc",
+  "key": "66c41b3a0a3ec44669c8ea36dcaa870eac4da2f54986781409827369804b1fd9",
   "params": {
    "lr_mirror": true,
    "map_ids": {
@@ -302,13 +295,12 @@
  },
  "Schaefer100Parcels17Networks": {
   "inputs": {
-   "parcellation/Schaefer100Parcels17Networks/MNI152NLin6Asym/parc-Schaefer100Parcels17Networks_space-MNI152NLin6Asym.label.txt": "90e9a8e1a7f93390b0199a97dbc157500ac09b16d304b25bbb234b1d69ffef7a",
    "parcellation/Schaefer100Parcels17Networks/fsLR/parc-Schaefer100Parcels17Networks_space-fsLR_hemi-L.label.gii.gz": "46f0ad0665c1093aa06006cccfe7af6a48aaa209a0b01d1ea59b5c2c98a733d8",
-   "parcellation/Schaefer100Parcels17Networks/fsLR/parc-Schaefer100Parcels17Networks_space-fsLR_hemi-L.label.txt": "384043175a74eabaab3cc7065ae7d64c21a0cbb79bc709692a0851f29a9cd24c",
+   "parcellation/Schaefer100Parcels17Networks/fsLR/parc-Schaefer100Parcels17Networks_space-fsLR_hemi-L.label.tsv": "7f08e80c1151b7537ed994a3ccf90386e9d64e831bd3546d5b75382af3a98741",
    "parcellation/Schaefer100Parcels17Networks/fsLR/parc-Schaefer100Parcels17Networks_space-fsLR_hemi-R.label.gii.gz": "b9970140e81684aa0116e7e3a588ad78c6ef0f9f098f2af9de379984cb34bdc2",
-   "parcellation/Schaefer100Parcels17Networks/fsLR/parc-Schaefer100Parcels17Networks_space-fsLR_hemi-R.label.txt": "e68b16e6c2b37eeace0e5abc9568ff5afd976625bf655f704b430f8d33ac4272"
+   "parcellation/Schaefer100Parcels17Networks/fsLR/parc-Schaefer100Parcels17Networks_space-fsLR_hemi-R.label.tsv": "7418b67c882271caf35766d89773d0062f6a25f0bd76d69dcbfdff805b23d981"
   },
-  "key": "3f71e794b432692c15683f6bdbba093574b69380c5a2cb6d0d6773e6cc843bd0",
+  "key": "f401701001d8c4553aec146b5445ff7bbe1787a6bc293edd2f74425e4a879525",
   "params": {
    "lr_mirror": true,
    "map_ids": {
@@ -345,13 +337,12 @@
  },
  "Schaefer100Parcels7Networks": {
   "inputs": {
-   "parcellation/Schaefer100Parcels7Networks/MNI152NLin6Asym/parc-Schaefer100Parcels7Networks_space-MNI152NLin6Asym.label.txt": "40cf1079a6b478700a3103fe23cb774e46e14ede8f54d590cc6f4916d7308b58",
    "parcellation/Schaefer100Parcels7Networks/fsLR/parc-Schaefer100Parcels7Networks_space-fsLR_hemi-L.label.gii.gz": "9137858e09b8e043a9e9f58907d7ec89521df0cfa30f2b8d7d27451f765e2908",
-   "parcellation/Schaefer100Parcels7Networks/fsLR/parc-Schaefer100Parcels7Networks_space-fsLR_hemi-L.label.txt": "0ece4643eedf2074368a74190537f520decd0fe3662c96642e913574aa86671e",
+   "parcellation/Schaefer100Parcels7Networks/fsLR/parc-Schaefer100Parcels7Networks_space-fsLR_hemi-L.label.tsv": "86a54e4c8f3717fdab12bd71e848bac33b68876f443bce32bab3b53c862e8c15",
    "parcellation/Schaefer100Parcels7Networks/fsLR/parc-Schaefer100Parcels7Networks_space-fsLR_hemi-R.label.gii.gz": "bc6617535d04ea03dfe5cb62645b9c258d2e5dd8825552fd637e45f95c517b5f",
-   "parcellation/Schaefer100Parcels7Networks/fsLR/parc-Schaefer100Parcels7Networks_space-fsLR_hemi-R.label.txt": "f122e7e5a59877df4c61258030aa1efc93fdb7c7c9bec0290742b1f5aa88706f"
+   "parcellation/Schaefer100Parcels7Networks/fsLR/parc-Schaefer100Parcels7Networks_space-fsLR_hemi-R.label.tsv": "df0d9376bc5ad9201f2735d522d0e331808c2b79274061fc025639b97818c466"
   },
-  "key": "2d405e475636f90dd74f49a616d6d78235d25642ae3c8e0691f1cc263e4422f6",
+  "key": "3cccfc502873d13b92a04f74579983f9bfab3c545f9580eee366eb3bf554cf00",
   "params": {
    "lr_mirror": true,
    "map_ids": {
@@ -388,13 +379,12 @@
  },
  "Schaefer200Parcels17Networks": {
   "inputs": {
-   "parcellation/Schaefer200Parcels17Networks/MNI152NLin6Asym/parc-Schaefer200Parcels17Networks_space-MNI152NLin6Asym.label.txt": "0e74b3aff17611773ea02438e5c91b5211c168ae91885da26fe4649184a643ec",
    "parcellation/Schaefer200Parcels17Networks/fsLR/parc-Schaefer200Parcels17Networks_space-fsLR_hemi-L.label.gii.gz": "b597d03b1bc8db6b3a9575ec06d57c696afe805e2035df981bfc834bb3ec27e0",
-   "parcellation/Schaefer200Parcels17Networks/fsLR/parc-Schaefer200Parcels17Networks_space-fsLR_hemi-L.label.txt": "af0c4956603f6bbb7ec281b5dbfc78dc33013040cb10d204e2e5d92b0e87a48a",
+   "parcellation/Schaefer200Parcels17Networks/fsLR/parc-Schaefer200Parcels17Networks_space-fsLR_hemi-L.label.tsv": "a3a4e99625d3b1a9c0054158bbcd983a1fd3694badedb16bcfa5065a6417167b",
    "parcellation/Schaefer200Parcels17Networks/fsLR/parc-Schaefer200Parcels17Networks_space-fsLR_hemi-R.label.gii.gz": "d2daaeac30743772792654ef3bdb8b061be7210c43974a5defb969efaaf015ad",
-   "parcellation/Schaefer200Parcels17Networks/fsLR/parc-Schaefer200Parcels17Networks_space-fsLR_hemi-R.label.txt": "895ef7575277dac6f1d0132b81be8f63fa22d1198ac307ff6cba39ce6a8c6058"
+   "parcellation/Schaefer200Parcels17Networks/fsLR/parc-Schaefer200Parcels17Networks_space-fsLR_hemi-R.label.tsv": "1055ecdb5d188d0de35ad9ae01f18176c849ac0b672d6637b9b6e72ed0aa5eb0"
   },
-  "key": "8949e3008c0286e3f4288ba8fb205cd4de7d3acd215fe00af72d1d264cd9c6b4",
+  "key": "afb99b59b2a0ebb19f4a4d7af878a9db61f7d49cbba375818b567b7060b097e9",
   "params": {
    "lr_mirror": true,
    "map_ids": {
@@ -431,13 +421,12 @@
  },
  "Schaefer200Parcels7Networks": {
   "inputs": {
-   "parcellation/Schaefer200Parcels7Networks/MNI152NLin6Asym/parc-Schaefer200Parcels7Networks_space-MNI152NLin6Asym.label.txt": "5fb7e239d3bf421749cb55a272adaa81b70f60a29834e170e2fab3a68e96d2cc",
    "parcellation/Schaefer200Parcels7Networks/fsLR/parc-Schaefer200Parcels7Networks_space-fsLR_hemi-L.label.gii.gz": "f2edef6231b76f32f6ed084378c2513c258cca8a3635e04fbe7e33e7767aa4b9",
-   "parcellation/Schaefer200Parcels7Networks/fsLR/parc-Schaefer200Parcels7Networks_space-fsLR_hemi-L.label.txt": "5772791d184b4f11b8e0b01ac29789057d5d2e2bdd07e76157f7eafb06f7cd9f",
+   "parcellation/Schaefer200Parcels7Networks/fsLR/parc-Schaefer200Parcels7Networks_space-fsLR_hemi-L.label.tsv": "16729b534dd302d699e3bdb6923062cd93f18c3aec50345649a8371acbadd03e",
    "parcellation/Schaefer200Parcels7Networks/fsLR/parc-Schaefer200Parcels7Networks_space-fsLR_hemi-R.label.gii.gz": "b897117c536a16d9bffb931fd9e16b3212d4ebfbf42e8536527d33d0fae08118",
-   "parcellation/Schaefer200Parcels7Networks/fsLR/parc-Schaefer200Parcels7Networks_space-fsLR_hemi-R.label.txt": "20fbddff430887e1549afbdf5a5ec04f08e771fa679e526269c35c1ab5a8c707"
+   "parcellation/Schaefer200Parcels7Networks/fsLR/parc-Schaefer200Parcels7Networks_space-fsLR_hemi-R.label.tsv": "77eba119fb1c8cac07db090aa9845fb629323beccd165834ebe196a57cbab615"
   },
-  "key": "78bdd5f011491f422655af5a4ffc8a4f5b6a780bd68aa8f0e58798d878e12d3b",
+  "key": "1b69832ab365920c81b2afe1d00a0e1e62f267ae5b07fc2f55aaf1416d0681b7",
   "params": {
    "lr_mirror": true,
    "map_ids": {
@@ -474,13 +463,12 @@
  },
  "Schaefer400Parcels17Networks": {
   "inputs": {
-   "parcellation/Schaefer400Parcels17Networks/MNI152NLin6Asym/parc-Schaefer400Parcels17Networks_space-MNI152NLin6Asym.label.txt": "a2d866041ca27a95c67780bafff99520483b676bdc546fd30d724da9da990ac7",
    "parcellation/Schaefer400Parcels17Networks/fsLR/parc-Schaefer400Parcels17Networks_space-fsLR_hemi-L.label.gii.gz": "c22e1dd8c5ebb5caa3a0bb8180d1a03359b16b34250fe9f60159f2ffde6b2ebb",
-   "parcellation/Schaefer400Parcels17Networks/fsLR/parc-Schaefer400Parcels17Networks_space-fsLR_hemi-L.label.txt": "737f6b7caf26a2ac59443a2c3f7b630aa9b473cf8ea1d1e43e45588db564d75a",
+   "parcellation/Schaefer400Parcels17Networks/fsLR/parc-Schaefer400Parcels17Networks_space-fsLR_hemi-L.label.tsv": "92f83ec99e4b98dd1d8dbc175c2c517bd71b18ae7052ef4b1d836388f579fe98",
    "parcellation/Schaefer400Parcels17Networks/fsLR/parc-Schaefer400Parcels17Networks_space-fsLR_hemi-R.label.gii.gz": "a40aaf6fa249aeec38650f110c74327616dcf389aacbdd7c281a88f88f7b03b1",
-   "parcellation/Schaefer400Parcels17Networks/fsLR/parc-Schaefer400Parcels17Networks_space-fsLR_hemi-R.label.txt": "cc8fd2aae081b3094bc43250bc5b638ad2384d9c40284622704d6bc7598f0489"
+   "parcellation/Schaefer400Parcels17Networks/fsLR/parc-Schaefer400Parcels17Networks_space-fsLR_hemi-R.label.tsv": "74c4e29d0ab2178d1f51986b3cb9eeecd04769c6c8e7f56cfee4971a71fbb9a4"
   },
-  "key": "c1c4a6a2dc5117ba6580ed7e118c982e68241dc4d4876cacc91f25a94d65f9a2",
+  "key": "79b0f3281ae064da36b5fcc395f076a2e63cb94cd7421bfc5c832e9a7d4be587",
   "params": {
    "lr_mirror": true,
    "map_ids": {
@@ -517,13 +505,12 @@
  },
  "Schaefer400Parcels7Networks": {
   "inputs": {
-   "parcellation/Schaefer400Parcels7Networks/MNI152NLin6Asym/parc-Schaefer400Parcels7Networks_space-MNI152NLin6Asym.label.txt": "86e26d7c4119e995b58c72ebd8adbcd7f87bb591c2831018d73e5866297d5983",
    "parcellation/Schaefer400Parcels7Networks/fsLR/parc-Schaefer400Parcels7Networks_space-fsLR_hemi-L.label.gii.gz": "d7e77bc065fa01c49d050080032797887f5a2c448d653f1d6f471cf6fe948913",
-   "parcellation/Schaefer400Parcels7Networks/fsLR/parc-Schaefer400Parcels7Networks_space-fsLR_hemi-L.label.txt": "a5b3301bbaca55bb450455e3623d6057ecb43b571d4419447f7a66b7f589ee87",
+   "parcellation/Schaefer400Parcels7Networks/fsLR/parc-Schaefer400Parcels7Networks_space-fsLR_hemi-L.label.tsv": "c174432acf92ea73b59c4fa4820c98583ddba2d8b48a84a2f4af9185b59b5e63",
    "parcellation/Schaefer400Parcels7Networks/fsLR/parc-Schaefer400Parcels7Networks_space-fsLR_hemi-R.label.gii.gz": "dde9bb20ac4df639690746d49e6a67bee1145777934f58b167f6d43324c012f6",
-   "parcellation/Schaefer400Parcels7Networks/fsLR/parc-Schaefer400Parcels7Networks_space-fsLR_hemi-R.label.txt": "c2b158994f41161487e7ef93573c0bd01b8c5d724f0cef69e04afed1d04acf17"
+   "parcellation/Schaefer400Parcels7Networks/fsLR/parc-Schaefer400Parcels7Networks_space-fsLR_hemi-R.label.tsv": "693632429d6847d557d1f950f4c505310114e0d6fc9f690e84dc617e8740c309"
   },
-  "key": "b14a9a54b17af6309816955f7087d8c1677480aae20bb437ae832505f3576055",
+  "key": "0b2d1d9582a43955e5fea15f23cbdd24aee08780854544ca6f705c452c4f42a2",
   "params": {
    "lr_mirror": true,
    "map_ids": {
@@ -560,13 +547,12 @@
  },
  "Yan100": {
   "inputs": {
-   "parcellation/Yan100/MNI152NLin6Asym/parc-Yan100_space-MNI152NLin6Asym.label.txt": "fd2017d6677d979e6ef4e5deb209cfdeb50e5e47c3d45384ae9cc6782ebbf82a",
    "parcellation/Yan100/fsLR/parc-Yan100_space-fsLR_hemi-L.label.gii.gz": "c1a3a9a044245a1185d937716ac112fe7b3077712cf773f4a5c0f4a61a0cf69f",
-   "parcellation/Yan100/fsLR/parc-Yan100_space-fsLR_hemi-L.label.txt": "31d569e07d8ad92263812183ad99a8425652c0045a7536c01e4914de4728bf1d",
+   "parcellation/Yan100/fsLR/parc-Yan100_space-fsLR_hemi-L.label.tsv": "92a89c3a144e53845045a41c144e5a94582ce0c2c58f54308b671bef3587ab4a",
    "parcellation/Yan100/fsLR/parc-Yan100_space-fsLR_hemi-R.label.gii.gz": "21f23a92cc3bfd2b4bf07caf247cc052ee42c543196984b849b48ee12dba2545",
-   "parcellation/Yan100/fsLR/parc-Yan100_space-fsLR_hemi-R.label.txt": "8417c2b910d4652a5096da632b36db448e067167573cbcdb1a5635f61ce4e435"
+   "parcellation/Yan100/fsLR/parc-Yan100_space-fsLR_hemi-R.label.tsv": "0eaa6d6b863044410f6fd3ac18bd771c245c8d420449f5307eb409b20d63f9e0"
   },
-  "key": "1a8c8f5f1507a5e552456b8f4edb666ead8e16a18653a86a66e970814f6b0edc",
+  "key": "d852e3f880e9eefd3a11a9b6dca694816358b2a3e6d60cf2cb524e984c1a492e",
   "params": {
    "lr_mirror": true,
    "map_ids": {
@@ -603,13 +589,12 @@
  },
  "Yan200": {
   "inputs": {
-   "parcellation/Yan200/MNI152NLin6Asym/parc-Yan200_space-MNI152NLin6Asym.label.txt": "4301c40baa63334ad1b6badf73170ce7e0b1d0c4f4687a22a5a68852d5abf3f0",
    "parcellation/Yan200/fsLR/parc-Yan200_space-fsLR_hemi-L.label.gii.gz": "7b2c522b75f80ad9fe28b7c7c83e06b1a28616927113db86bfb45b05ee969cf2",
-   "parcellation/Yan200/fsLR/parc-Yan200_space-fsLR_hemi-L.label.txt": "bff6c40967abdbc3b1ee8072181b260c39d173fd797658488e8ee713c59cb54a",
+   "parcellation/Yan200/fsLR/parc-Yan200_space-fsLR_hemi-L.label.tsv": "d06add4f5c4ecd525a1e725f781b149853b80a14d734097c9852580e1fc58014",
    "parcellation/Yan200/fsLR/parc-Yan200_space-fsLR_hemi-R.label.gii.gz": "ec2046257742352dcbc84e06638f06e17a1b9f06585155a5a03e4941d3d95cdc",
-   "parcellation/Yan200/fsLR/parc-Yan200_space-fsLR_hemi-R.label.txt": "366f48c320a84ec411640da06ff2e0f569e0dcab5644b6842b732d19329fae59"
+   "parcellation/Yan200/fsLR/parc-Yan200_space-fsLR_hemi-R.label.tsv": "5cdca9e812a3ddb6ffe3a823a937f3fce45406dd7bbefea46c3b908c8213fd8b"
   },
-  "key": "e7fbc88e6efe8edd7bfb1a2b4537f3b6c51102a76312b228cf3c4f8ee8d59ff3",
+  "key": "50090783c19d28aafe2d7f01d966273d786b1eb0959229404ad5c516f4084cb9",
   "params": {
    "lr_mirror": true,
    "map_ids": {
@@ -646,13 +631,12 @@
  },
  "Yan400": {
   "inputs": {
-   "parcellation/Yan400/MNI152NLin6Asym/parc-Yan400_space-MNI152NLin6Asym.label.txt": "ba79d60de9a91a204f99bd1a7c176a02f94352069d90415c2e0d025b3f48bcfe",
    "parcellation/Yan400/fsLR/parc-Yan400_space-fsLR_hemi-L.label.gii.gz": "5c6d39b9f3f94e9135bed29fbaf947029db4449937c0209b08e4f59b47795a59",
-   "parcellation/Yan400/fsLR/parc-Yan400_space-fsLR_hemi-L.label.txt": "eab60feff1d88e4126fe0809c8473e4161309b81379f591073e5be3989de4f0f",
+   "parcellation/Yan400/fsLR/parc-Yan400_space-fsLR_hemi-L.label.tsv": "dc2b34c71bc5d81489329b104fcaae250ffd0bb6478487f25a577610ff24ac4a",
    "parcellation/Yan400/fsLR/parc-Yan400_space-fsLR_hemi-R.label.gii.gz": "a387e33d333f4f186ae1a3c54be70d54f63c55996134c7f778d0e37bbff710fd",
-   "parcellation/Yan400/fsLR/parc-Yan400_space-fsLR_hemi-R.label.txt": "73dfc4e1f519cc09bf767a4b01458fa57450e0330c2ea8a000373b6fbf12cdf8"
+   "parcellation/Yan400/fsLR/parc-Yan400_space-fsLR_hemi-R.label.tsv": "319cb0a62598625dfda32ed74a5b96592bd326a4fdcb38272488439437df2da8"
   },
-  "key": "212465c9dbf038c2c429aedb5969fa6cc7eede0c5d6c186b7e374489f4a815c6",
+  "key": "0ebf1a0c1a4de606133aac01c841fc1494485072b8aa5bc9ca20bf7b70fc0190",
   "params": {
    "lr_mirror": true,
    "map_ids": {

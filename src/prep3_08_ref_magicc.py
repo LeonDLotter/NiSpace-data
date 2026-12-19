@@ -16,7 +16,7 @@ from nispace.utils.utils import vol_to_vect_arr
 
 # local utils
 sys.path.insert(0, str(Path(__file__).parent))
-from utils import load_parc_lists, load_parc, load_parc_labels, save_csv_gz, parc_files, InputStamps
+from utils import load_parc_lists, load_parc, load_parc_labels, save_csv_gz, parc_files, InputStamps, N_JOBS
 
 # nispace data path
 nispace_source_data_path = wd
@@ -98,7 +98,7 @@ for parc_name in todo:
         expr_lh = vol_to_vect_arr(expr_vector.astype(np.float32), parc_dat_lh, idc_lh, [np.nan])
         expr_rh = vol_to_vect_arr(expr_vector.astype(np.float32), parc_dat_rh, idc_rh, [np.nan])
         return np.concatenate([expr_lh, expr_rh])
-    list_parc_expr = Parallel(n_jobs=-1)(
+    list_parc_expr = Parallel(n_jobs=N_JOBS)(
         delayed(par_fun)(expr_vector) 
         for expr_vector in tqdm(expression_fslr)
     )

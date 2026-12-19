@@ -1,9 +1,10 @@
 {
  "MNI152NLin2009cAsym/dist": {
   "inputs": {
-   "parcellation/AALSubcortical/MNI152NLin2009cAsym/parc-AALSubcortical_space-MNI152NLin2009cAsym.label.nii.gz": "3f1a492668e801d91cc2ac4baf7ff7ac28f85fc9d89b006549f22d30454464b8"
+   "parcellation/AALSubcortical/MNI152NLin2009cAsym/parc-AALSubcortical_space-MNI152NLin2009cAsym.label.nii.gz": "3f1a492668e801d91cc2ac4baf7ff7ac28f85fc9d89b006549f22d30454464b8",
+   "parcellation/AALSubcortical/MNI152NLin2009cAsym/parc-AALSubcortical_space-MNI152NLin2009cAsym.label.tsv": "c9c480bcf27ec112bf8c584c0032565127afb192fed09fcc99f704ba9e0686ed"
   },
-  "key": "6d15e2ff3a140fb902fa5a9fcd94c4912fc332c9b6205f735029120f06075aa4",
+  "key": "56561da72a805c694229ed898353a18f102c4ce87f0923643bb2dbf74db4cf18",
   "params": {
    "centroids": false,
    "dtype": "float32",
@@ -15,9 +16,10 @@
  },
  "MNI152NLin6Asym/dist": {
   "inputs": {
-   "parcellation/AALSubcortical/MNI152NLin6Asym/parc-AALSubcortical_space-MNI152NLin6Asym.label.nii.gz": "0f7e1af0cccd499330405d52ef06279ca66d1f1d640c4fd92e39270aab520623"
+   "parcellation/AALSubcortical/MNI152NLin6Asym/parc-AALSubcortical_space-MNI152NLin6Asym.label.nii.gz": "0f7e1af0cccd499330405d52ef06279ca66d1f1d640c4fd92e39270aab520623",
+   "parcellation/AALSubcortical/MNI152NLin6Asym/parc-AALSubcortical_space-MNI152NLin6Asym.label.tsv": "c9c480bcf27ec112bf8c584c0032565127afb192fed09fcc99f704ba9e0686ed"
   },
-  "key": "14b2ed095e060d40625ad803788f62e1fa86622984b4672e4b7f91d5871c8213",
+  "key": "65ba26755990f94be78ff574bd301ba8a82b510980fe01fdd11414d4242b0f3d",
   "params": {
    "centroids": false,
    "dtype": "float32",

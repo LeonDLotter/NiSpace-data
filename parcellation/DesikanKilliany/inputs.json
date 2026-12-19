@@ -1,9 +1,10 @@
 {
  "MNI152NLin2009cAsym/dist": {
   "inputs": {
-   "parcellation/DesikanKilliany/MNI152NLin2009cAsym/parc-DesikanKilliany_space-MNI152NLin2009cAsym.label.nii.gz": "91dd41d559367c6665794da3062ba9de60aeccec5d2b348edbcda4a4d16b37f7"
+   "parcellation/DesikanKilliany/MNI152NLin2009cAsym/parc-DesikanKilliany_space-MNI152NLin2009cAsym.label.nii.gz": "91dd41d559367c6665794da3062ba9de60aeccec5d2b348edbcda4a4d16b37f7",
+   "parcellation/DesikanKilliany/MNI152NLin2009cAsym/parc-DesikanKilliany_space-MNI152NLin2009cAsym.label.tsv": "113f2c568ae05b50182e09e1aadfc544943828ec545955b738ef2b3b0e3bb0fe"
   },
-  "key": "ee96fd68163a94f34efd0c22f516b7d261101960f6df65bdd1ebb27ce6355e27",
+  "key": "2b0d08a117b1392b4e8044be4e40c09029ff1bc14537b6f1fe0fd8b36996ef18",
   "params": {
    "centroids": false,
    "dtype": "float32",
@@ -15,9 +16,10 @@
  },
  "MNI152NLin6Asym/dist": {
   "inputs": {
-   "parcellation/DesikanKilliany/MNI152NLin6Asym/parc-DesikanKilliany_space-MNI152NLin6Asym.label.nii.gz": "c2059247e177500d1efb401014a12148b3c99b7219e7475cf194940178129cc9"
+   "parcellation/DesikanKilliany/MNI152NLin6Asym/parc-DesikanKilliany_space-MNI152NLin6Asym.label.nii.gz": "c2059247e177500d1efb401014a12148b3c99b7219e7475cf194940178129cc9",
+   "parcellation/DesikanKilliany/MNI152NLin6Asym/parc-DesikanKilliany_space-MNI152NLin6Asym.label.tsv": "113f2c568ae05b50182e09e1aadfc544943828ec545955b738ef2b3b0e3bb0fe"
   },
-  "key": "4dd7672e931a5ffe6526097a86dd8edc603a58df23ac117ed8698d39da8e567e",
+  "key": "d1d1758f1746b34dc6e4d484d39078e8114ba9c27826e63d1492a758c2fe24d3",
   "params": {
    "centroids": false,
    "dtype": "float32",
@@ -30,9 +32,11 @@
  "fsLR/dist": {
   "inputs": {
    "parcellation/DesikanKilliany/fsLR/parc-DesikanKilliany_space-fsLR_hemi-L.label.gii.gz": "9b2ac890814c690140e6127288a53f85e641ca1a8564e1e41ac3bd21b15f2b26",
-   "parcellation/DesikanKilliany/fsLR/parc-DesikanKilliany_space-fsLR_hemi-R.label.gii.gz": "baf28c3fd45252dca59ff9cdb174661ed63e06f330564ed0396e55191fd19354"
+   "parcellation/DesikanKilliany/fsLR/parc-DesikanKilliany_space-fsLR_hemi-L.label.tsv": "7cf31eb2fdfccd67ce523b81bbe0725fac9c9ea63f43a9ad1ede3d615501b27e",
+   "parcellation/DesikanKilliany/fsLR/parc-DesikanKilliany_space-fsLR_hemi-R.label.gii.gz": "baf28c3fd45252dca59ff9cdb174661ed63e06f330564ed0396e55191fd19354",
+   "parcellation/DesikanKilliany/fsLR/parc-DesikanKilliany_space-fsLR_hemi-R.label.tsv": "01f87765dd46f0b99df8a2d80709a394e0f8bd01cfd1c589d05f8718dacd4dd7"
   },
-  "key": "23511ee6be0d4b7f3367bd505ceacbd4e5b800788f061aacd673fc1963dd5292",
+  "key": "60720d8bbfdee0b9d33feda45931f96b0224397758a87879d458d423c77f49cd",
   "params": {
    "centroids": false,
    "dtype": "float32",
@@ -61,9 +65,11 @@
  "fsaverage/dist": {
   "inputs": {
    "parcellation/DesikanKilliany/fsaverage/parc-DesikanKilliany_space-fsaverage_hemi-L.label.gii.gz": "a54207fa8ee3c6a5a3ee63ba160990417ac510493b230b7dec0743d51fbb6f58",
-   "parcellation/DesikanKilliany/fsaverage/parc-DesikanKilliany_space-fsaverage_hemi-R.label.gii.gz": "be0e99ec8c52d5ba5642baace868588e8903a02056151369037a6d5383222496"
+   "parcellation/DesikanKilliany/fsaverage/parc-DesikanKilliany_space-fsaverage_hemi-L.label.tsv": "7cf31eb2fdfccd67ce523b81bbe0725fac9c9ea63f43a9ad1ede3d615501b27e",
+   "parcellation/DesikanKilliany/fsaverage/parc-DesikanKilliany_space-fsaverage_hemi-R.label.gii.gz": "be0e99ec8c52d5ba5642baace868588e8903a02056151369037a6d5383222496",
+   "parcellation/DesikanKilliany/fsaverage/parc-DesikanKilliany_space-fsaverage_hemi-R.label.tsv": "01f87765dd46f0b99df8a2d80709a394e0f8bd01cfd1c589d05f8718dacd4dd7"
   },
-  "key": "20db439ef3939fafb9eb788ad5896e8b3bb1a2c49d2973f281d42fbcb1faa3a3",
+  "key": "04d883935e34e153b4d9fb55c505eff490e220d0937703ba8633ef26311b03d2",
   "params": {
    "centroids": false,
    "dtype": "float32",

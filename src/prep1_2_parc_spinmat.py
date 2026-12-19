@@ -13,7 +13,7 @@ from nispace.nulls import generate_cornblath_mat, _img_density_for_neuromaps, Co
 # local utils
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
-from utils import load_parc_lists, parc_files, InputStamps
+from utils import load_parc_lists, parc_files, InputStamps, N_JOBS
 
 # nispace-data root
 nispace_source_data_path = wd
@@ -21,7 +21,7 @@ nispace_source_data_path = wd
 # settings
 N_PERM = 10000
 SEED = 42
-N_PROC = -1  # -1 = all available cores; gen_spinsamples is GIL-free (cKDTree), threads scale well
+N_PROC = N_JOBS  # threads; gen_spinsamples is GIL-free (cKDTree), threads scale well
 BATCH_SIZE = 100
 SPIN_VERSION = 3  # bump when the computation or file format changes (invalidates all spin matrices)
 # v3 (NiSpace 0.1.0): sparse float32 (nispace.nulls.CornblathMatrix, scipy sparse npz); v2 was

@@ -17,7 +17,11 @@ from utils import tflow_get
 from nispace.utils.utils_datasets import download
 
 # GIN commit hash for llotter/mni_freesurfer (non-templateflow templates; same as prep0_2_transforms.py)
-gin_commit = "ee79841bda3984689d726c2592bed7f68b1bbae6"
+# GIN (as of 2026-12) answers 404 for raw URLs pinned to a commit hash (all repositories; branch
+# URLs work). mni_freesurfer is our own repository, so we fetch from master and keep its content
+# stable there. Before changing master, check that this script still gets the same files
+# (`git diff <old> <new> -- <paths>` in a clone). Last pinned commit: ee79841.
+gin_commit = "master"
 gin_url = f"https://gin.g-node.org/llotter/mni_freesurfer/raw/{gin_commit}/templates"
 
 nispace_toolbox_path = Path.home() / "projects" / "nispace"

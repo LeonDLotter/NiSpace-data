@@ -2,6 +2,7 @@
 
 import re
 import sys
+import tempfile
 import yaml
 from pathlib import Path
 import numpy as np
@@ -13,7 +14,7 @@ import templateflow.api as tflow
 import matplotlib.pyplot as plt
 
 # local imports
-from utils import tflow_get
+from utils import tflow_get, write_label_table, cifti_path_loadable
 
 # import NiSpace functions
 from nispace.utils.utils import relabel_nifti_parc, make_gifti_parc
@@ -75,30 +76,39 @@ def _update_parc_yaml(name, level, symmetric, license, doi):
 
 
 def save_parc(parc, name, space, labels, save_dir=None, plot=False,
-              level=None, symmetric=None, license=None, doi=None):
+              level=None, symmetric=None, license=None, doi=None, empty_labels=None):
+    """Save a parcellation image and its parcel table (``.label.tsv``: index, name).
+
+    Volumes: parcel ``i`` (0-based in `labels`) has image value ``i + 1``. `empty_labels`
+    (volumes only) lists parcels that are kept in the table but have no voxels in the image
+    (e.g. Glasser H, see the FreeSurfer cell); any other missing value raises.
+    """
     if save_dir is None:
         save_dir = get_save_dir(name, space)
+    empty_labels = list(empty_labels or [])
 
     # volumetric
     if "mni" in space.lower():
         n_expected = len(labels)
+        missing = [l for l in empty_labels if l not in labels]
+        if missing:
+            raise ValueError(f"empty_labels not in labels: {missing}")
+        empty_values = {list(labels).index(l) + 1 for l in empty_labels}
         
-        print(f"  Expected: {n_expected} labels — {list(labels)[:3]} ...")
+        print(f"  Expected: {n_expected} labels — {list(labels)[:3]} ..."
+              + (f" ({len(empty_values)} without voxels: {empty_labels})" if empty_values else ""))
         
-        # check parcel counts before saving
-        _check_parcel_counts(parc, n_expected)
+        # check parcel values before saving: 1..N, minus the declared empty parcels
+        _check_parcel_values(parc, n_expected, empty_values)
 
         # save
         nii_path = save_dir / f"parc-{name}_space-{space}.label.nii.gz"
-        txt_path = save_dir / f"parc-{name}_space-{space}.label.txt"
+        tsv_path = save_dir / f"parc-{name}_space-{space}.label.tsv"
         parc.to_filename(nii_path)
-        with open(txt_path, "w") as f:
-            f.write("\n".join(labels))
+        write_label_table(tsv_path, np.arange(1, n_expected + 1), labels)
 
         # verify from disk
-        saved_labels = np.loadtxt(txt_path, dtype=str).tolist()
-        if isinstance(saved_labels, str):
-            saved_labels = [saved_labels]
+        saved_labels = pd.read_csv(tsv_path, sep="\t", dtype={"name": str})["name"].tolist()
         if any(re.search(r"[./\?*', ]", l.split("lab-")[1]) for l in saved_labels):
             raise ValueError(f"Invalid characters found in labels: {saved_labels}")
         if len(saved_labels) != len(labels):
@@ -116,7 +126,7 @@ def save_parc(parc, name, space, labels, save_dir=None, plot=False,
         if not np.array_equal(saved_arr, np.round(saved_arr)):
             raise ValueError("Saved volume contains non-integer values")
         unique_vals = np.unique(saved_arr)[:5]
-        _check_parcel_counts(saved_nii, n_expected)
+        _check_parcel_values(saved_nii, n_expected, empty_values)
         print(f"  Verified: {len(saved_labels)} labels — {saved_labels[:3]} ...")
         print(f"  Unique vals (first 5): {unique_vals}")
 
@@ -129,6 +139,8 @@ def save_parc(parc, name, space, labels, save_dir=None, plot=False,
     elif "fsaverage" in space.lower() or "fslr" in space.lower():
         if not isinstance(parc, tuple) or not isinstance(labels, tuple):
             raise ValueError("parc and labels must be tuples")
+        if empty_labels:
+            raise ValueError("empty_labels is only supported for volumes")
 
         unique_vals_hemi = {}
         for i_hemi, hemi in enumerate(["L", "R"]):
@@ -141,15 +153,14 @@ def save_parc(parc, name, space, labels, save_dir=None, plot=False,
             
             # save
             gii_path = save_dir / f"parc-{name}_space-{space}_hemi-{hemi}.label.gii.gz"
-            txt_path = save_dir / f"parc-{name}_space-{space}_hemi-{hemi}.label.txt"
+            tsv_path = save_dir / f"parc-{name}_space-{space}_hemi-{hemi}.label.tsv"
             parc[i_hemi].to_filename(gii_path)
-            with open(txt_path, "w") as f:
-                f.write("\n".join(labels[i_hemi]))
+            # table values = the GIFTI's (global) parcel values, ascending; names = labels
+            hemi_vals = np.trim_zeros(np.unique(parc[i_hemi].agg_data())).astype(int)
+            write_label_table(tsv_path, hemi_vals, labels[i_hemi])
 
             # verify from disk
-            saved_labels = np.loadtxt(txt_path, dtype=str).tolist()
-            if isinstance(saved_labels, str):
-                saved_labels = [saved_labels]
+            saved_labels = pd.read_csv(tsv_path, sep="\t", dtype={"name": str})["name"].tolist()
             if len(saved_labels) != len(labels[i_hemi]):
                 raise ValueError(f"[{hemi}] Label count mismatch: saved {len(saved_labels)}, expected {len(labels[i_hemi])}")
             if saved_labels != list(labels[i_hemi]):
@@ -201,6 +212,15 @@ def resample_to_template(img, space):
     return img_resampled
 
 # check parcel counts
+def _check_parcel_values(parc, n_expected, empty_values=()):
+    """Volume: parcel values must be exactly 1..n_expected, minus the declared empty parcels."""
+    vals = set(np.trim_zeros(np.unique(np.asarray(parc.dataobj))).astype(int).tolist())
+    expected = set(range(1, n_expected + 1)) - set(empty_values)
+    if vals != expected:
+        raise ValueError(f"Wrong parcel values: missing {sorted(expected - vals)[:10]}, "
+                         f"unexpected {sorted(vals - expected)[:10]}")
+
+
 def _check_parcel_counts(parc, n_expected):
     if isinstance(parc, tuple):
         n_expected = n_expected // 2  # expect half the parcels in each hemisphere
@@ -362,6 +382,8 @@ for n_parcels in [100, 200, 400, 1000]:
         host="github",
         remote=(*CBIG_REPO, f"{YAN_BASE}/HCP/fsLR32k/kong17/{n_parcels}Parcels_Kong2022_17Networks.dlabel.nii")
     )
+    # the dlabels have pixdim = 0, which nibabel >= 5.5 rejects: load a copy with pixdim 1
+    dlabel_path = cifti_path_loadable(dlabel_path, out_dir=Path(tempfile.mkdtemp()))
     label_dict = nib.load(dlabel_path).header.get_axis(0).label[0]  # {int: (name, rgba)}
     all_labels = [_parse_yan_label(label_dict[k][0]) for k in sorted(k for k in label_dict if k > 0)]
     labels_lh = [l for l in all_labels if "hemi-L" in l]
@@ -490,7 +512,11 @@ for tian in ["S1", "S2", "S3", "S4"]:
 # %% ===============================================================================================
 # FreeSurfer DK, DKT, Destrieux, and Glasser/HCPMMP
 # All loaded from associated FreeSurfer GIN repo: https://gin.g-node.org/llotter/mni_freesurfer
-gin_commit = "4e7d399d6f10f28b5310189798e40b85d23ac438"
+# GIN (as of 2026-12) answers 404 for raw URLs pinned to a commit hash (all repositories; branch
+# URLs work). mni_freesurfer is our own repository, so we fetch from master and keep its content
+# stable there. Before changing master, check that this script still gets the same files
+# (`git diff <old> <new> -- <paths>` in a clone). Last pinned commit: 4e7d399.
+gin_commit = "master"
         
 for name, fs_name, doi, license in [
     ("DesikanKilliany",          "aparc",         "10.1016/j.neuroimage.2006.01.021; doi.org/10.12751/g-node.2mnxpm",                                          "Freesurfer license: attribution"),
@@ -527,11 +553,24 @@ for name, fs_name, doi, license in [
         
         # resample
         parc = resample_to_template(parc, space)
-        
+
+        # Glasser H (hippocampal parcel) lies on FreeSurfer's medial wall (thickness 0), so the
+        # volume projection leaves only a few voxels (MNI152NLin6Asym 1 mm: 8 L / 31 R; lost at
+        # 3 mm). We remove them: H stays in the parcel table (matching the surfaces) but has no
+        # voxels, so volume-parcellated data are NaN for H. See the NiSpace label table notes.
+        empty_labels = None
+        if name == "Glasser":
+            empty_labels = ["hemi-L_lab-H", "hemi-R_lab-H"]
+            parc_arr = np.asarray(parc.dataobj).copy()
+            for l in empty_labels:
+                parc_arr[parc_arr == labels.index(l) + 1] = 0
+            parc = image.new_img_like(parc, parc_arr, copy_header=False)
+
         # save and plot
         save_parc(
             parc=parc, name=name, space=space, labels=labels,
             level="cortex", symmetric=True, license=license, doi=doi,
+            empty_labels=empty_labels,
         )
 
 
@@ -709,9 +748,9 @@ parc = images.load_nifti(
     get_save_dir(name, "MNI152NLin6Asym") / f"parc-{name}_space-MNI152NLin6Asym.label.nii.gz"
 )
 labels = pd.read_csv(
-    get_save_dir(name, "MNI152NLin6Asym") / f"parc-{name}_space-MNI152NLin6Asym.label.txt",
-    header=None
-)[0].to_list()
+    get_save_dir(name, "MNI152NLin6Asym") / f"parc-{name}_space-MNI152NLin6Asym.label.tsv",
+    sep="\t", dtype={"name": str}
+)["name"].to_list()  # volume values are 1..N in table order
 
 # dict to store surfaces
 tmp = {"fsaverage": {"L": {}, "R": {}}, "fsLR": {"L": {}, "R": {}}}
@@ -1013,9 +1052,10 @@ print(name, "— surface spaces")
 parc_cx_mni6 = images.load_nifti(
     get_save_dir(name, "MNI152NLin6Asym") / f"parc-{name}_space-MNI152NLin6Asym.label.nii.gz"
 )
-labels_cx_aal_loaded = np.loadtxt(
-    get_save_dir(name, "MNI152NLin6Asym") / f"parc-{name}_space-MNI152NLin6Asym.label.txt", dtype=str
-).tolist()
+labels_cx_aal_loaded = pd.read_csv(
+    get_save_dir(name, "MNI152NLin6Asym") / f"parc-{name}_space-MNI152NLin6Asym.label.tsv",
+    sep="\t", dtype={"name": str}
+)["name"].to_list()  # volume values are 1..N in table order
 
 tmp_aal = {"fsaverage": {"L": {}, "R": {}}, "fsLR": {"L": {}, "R": {}}}
 

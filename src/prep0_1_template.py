@@ -49,7 +49,11 @@ mask_liberalcortex_MNI9_2mm = image.math_img(
 )
 
 # Conservative cortex gray matter masks sourced from freesurfer segmentation of MNI templates (gin)
-gin_commit = "5839f92fdf207714fae18088da7a114b21a015c8"
+# GIN (as of 2026-12) answers 404 for raw URLs pinned to a commit hash (all repositories; branch
+# URLs work). mni_freesurfer is our own repository, so we fetch from master and keep its content
+# stable there. Before changing master, check that this script still gets the same files
+# (`git diff <old> <new> -- <paths>` in a clone). Last pinned commit: 5839f92.
+gin_commit = "master"
 mask_tightcortex_MNI6_1mm = image.math_img(
     "img > 0",
     img=download(f"https://gin.g-node.org/llotter/mni_freesurfer/raw/{gin_commit}/parcellations/MNI152NLin6Asym/seg-aparc_space-MNI152NLin6Asym.nii.gz")

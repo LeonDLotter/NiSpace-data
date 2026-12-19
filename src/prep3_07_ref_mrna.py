@@ -22,7 +22,7 @@ from abagen import get_expression_data, keep_stable_genes
 abagen_compat.apply()
 
 # Nispace
-from nispace.io import load_labels, write_json, read_msigdb_json
+from nispace.io import load_label_table, write_json, read_msigdb_json
 from nispace.utils.utils_datasets import download
 
 # local utils
@@ -43,7 +43,7 @@ print("PARCS_SC:", PARCS_SC)
 TAB_VERSION = 1  # bump when the extraction changes (invalidates all mrna tables + stability filter)
 stab_voxel_size = 8
 corr_threshold = 0.2
-n_jobs_extraction = 2
+n_jobs_extraction = 4  # abagen workers are memory-heavy: fewer than N_JOBS
 
 
 # Function to build "parcellation" for stability analysis
@@ -54,8 +54,8 @@ def build_stability_atlas(wd, voxel_size=stab_voxel_size):
     def _load_hemi_mask(parc, hemi):
         base = wd / "parcellation" / parc / space
         img = nib.load(base / f"parc-{parc}_space-{space}.label.nii.gz")
-        labels = load_labels(base / f"parc-{parc}_space-{space}.label.txt")
-        ids = [i+1 for i, lbl in enumerate(labels)
+        names, values = load_label_table(base / f"parc-{parc}_space-{space}.label.tsv")
+        ids = [int(v) for lbl, v in zip(names, values)
                if lbl.split("hemi-")[1].split("_")[0] == hemi]
         mask = np.isin(np.round(img.get_fdata()).astype(int), ids)
         return nib.Nifti1Image(mask.astype(np.uint8), img.affine)
@@ -107,14 +107,15 @@ def par_fun(parc):
         nispace_source_data_path / "parcellation" / parc / space /
         f"parc-{parc}_space-{space}.label.nii.gz"
     )
-    parc_labels = load_labels(
+    # nispace's reader (not utils): this runs in loky workers
+    parc_labels, parc_values = load_label_table(
         nispace_source_data_path / "parcellation" / parc / space /
-        f"parc-{parc}_space-{space}.label.txt"
+        f"parc-{parc}_space-{space}.label.tsv"
     )
 
-    # parc info
+    # parc info (parcels in the table may have no voxels, e.g. Glasser H: NaN rows below)
     parc_info = pd.DataFrame({
-        "id": np.arange(1, len(parc_labels) + 1),
+        "id": parc_values.astype(int),
         "label": parc_labels,
         "hemisphere": [l.split("hemi-")[1].split("_")[0] for l in parc_labels],
         "structure": ["cortex" if parc not in PARCS_SC else "subcortex/brainstem"] * len(parc_labels)
@@ -130,7 +131,10 @@ def par_fun(parc):
         verbose=False, #0
     )
 
-    # process dataset        
+    # process dataset: abagen returns rows only for atlas values present in the image
+    if not set(mRNA_tab.index) <= set(parc_info.id):
+        raise ValueError(f"{parc}: abagen returned parcel ids not in the parcel table")
+    mRNA_tab = mRNA_tab.reindex(parc_info.id)
     mRNA_tab.index = parc_info.label
     mRNA_tab = mRNA_tab.T
     mRNA_tab.index.name = "map"

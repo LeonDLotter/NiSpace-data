@@ -1,9 +1,10 @@
 {
  "MNI152NLin2009cAsym/dist": {
   "inputs": {
-   "parcellation/AALCortical/MNI152NLin2009cAsym/parc-AALCortical_space-MNI152NLin2009cAsym.label.nii.gz": "4e44c757d9666cbfc56bd6c88c2fbf09a0bc7c3b4c60122660aa46d5e256d846"
+   "parcellation/AALCortical/MNI152NLin2009cAsym/parc-AALCortical_space-MNI152NLin2009cAsym.label.nii.gz": "4e44c757d9666cbfc56bd6c88c2fbf09a0bc7c3b4c60122660aa46d5e256d846",
+   "parcellation/AALCortical/MNI152NLin2009cAsym/parc-AALCortical_space-MNI152NLin2009cAsym.label.tsv": "7a0149aedcecbe50798bce7a54e27b49a1e8758ea4b6eb3734f6e4b15cf43dd3"
   },
-  "key": "5a2cda5b0986b478f4953d9122581bfc3351b1673e8bdb31052a4ac99ee30a5d",
+  "key": "5e41f65d0bd73a1f263933dd020b1d34668ca2ce3decfdd9313403abf6d887f1",
   "params": {
    "centroids": false,
    "dtype": "float32",
@@ -15,9 +16,10 @@
  },
  "MNI152NLin6Asym/dist": {
   "inputs": {
-   "parcellation/AALCortical/MNI152NLin6Asym/parc-AALCortical_space-MNI152NLin6Asym.label.nii.gz": "539b97ff5a297d86f531d34be42a02462ee340b72131ee9253728b16de3d8277"
+   "parcellation/AALCortical/MNI152NLin6Asym/parc-AALCortical_space-MNI152NLin6Asym.label.nii.gz": "539b97ff5a297d86f531d34be42a02462ee340b72131ee9253728b16de3d8277",
+   "parcellation/AALCortical/MNI152NLin6Asym/parc-AALCortical_space-MNI152NLin6Asym.label.tsv": "7a0149aedcecbe50798bce7a54e27b49a1e8758ea4b6eb3734f6e4b15cf43dd3"
   },
-  "key": "6687ca1cfb0073b07ad3e70352cde6c16c237bbac06f8db7cdb7d8c32451a597",
+  "key": "420de6b0fd817edfaf6486e8e22aac416b1746dde7a180ced7ea7cc9533a45d7",
   "params": {
    "centroids": false,
    "dtype": "float32",
@@ -30,9 +32,11 @@
  "fsLR/dist": {
   "inputs": {
    "parcellation/AALCortical/fsLR/parc-AALCortical_space-fsLR_hemi-L.label.gii.gz": "67b36a2effe8c30f601ab1cb19ac497eb3720cabd8f7904f8495058fca6a26ef",
-   "parcellation/AALCortical/fsLR/parc-AALCortical_space-fsLR_hemi-R.label.gii.gz": "e2165c989b6763c5ed25b76f51e4a0a3ef5856a8925dfc57b3186675647bd4f1"
+   "parcellation/AALCortical/fsLR/parc-AALCortical_space-fsLR_hemi-L.label.tsv": "4f84faa52f1e92ccafc644522c625d7997b195cfea2a65bffffc951e76ecedcf",
+   "parcellation/AALCortical/fsLR/parc-AALCortical_space-fsLR_hemi-R.label.gii.gz": "66f70962b483b7d3a4e8825fb1a3e22941cba2b4ad70144b89606499f1df84b0",
+   "parcellation/AALCortical/fsLR/parc-AALCortical_space-fsLR_hemi-R.label.tsv": "200fb20f68145c4224fea4b2317d20f4329880b42a3dc8188dc920514655315c"
   },
-  "key": "7c7b62815330d1d5f44192c0234d2273a6d435983dfbb458f2eb75bd18c1c455",
+  "key": "c9263b36a0e5d577221f61e3416b141168768b42ab549a73a7deb6107467044b",
   "params": {
    "centroids": false,
    "dtype": "float32",
@@ -45,9 +49,9 @@
  "fsLR/spin": {
   "inputs": {
    "parcellation/AALCortical/fsLR/parc-AALCortical_space-fsLR_hemi-L.label.gii.gz": "67b36a2effe8c30f601ab1cb19ac497eb3720cabd8f7904f8495058fca6a26ef",
-   "parcellation/AALCortical/fsLR/parc-AALCortical_space-fsLR_hemi-R.label.gii.gz": "e2165c989b6763c5ed25b76f51e4a0a3ef5856a8925dfc57b3186675647bd4f1"
+   "parcellation/AALCortical/fsLR/parc-AALCortical_space-fsLR_hemi-R.label.gii.gz": "66f70962b483b7d3a4e8825fb1a3e22941cba2b4ad70144b89606499f1df84b0"
   },
-  "key": "181a3cbbafee8ae4d0f3b403f54b70b62a7e231b26276c9e111de5ae9e1c6be2",
+  "key": "db7643a12cd18e9c8419113ebb707d1a4c737349a8fc70a37ea61f4fed1f20d9",
   "params": {
    "batch_size": 100,
    "dtype": "float32",
@@ -61,9 +65,11 @@
  "fsaverage/dist": {
   "inputs": {
    "parcellation/AALCortical/fsaverage/parc-AALCortical_space-fsaverage_hemi-L.label.gii.gz": "89c647a06b719c8056c795f2f9e1d33945060c0aa00a446bc524842d6e954ca6",
-   "parcellation/AALCortical/fsaverage/parc-AALCortical_space-fsaverage_hemi-R.label.gii.gz": "f4df7861bfd1da33aa7e7149a67f52201e775223723d2f07c8c6417c32c652b5"
+   "parcellation/AALCortical/fsaverage/parc-AALCortical_space-fsaverage_hemi-L.label.tsv": "4f84faa52f1e92ccafc644522c625d7997b195cfea2a65bffffc951e76ecedcf",
+   "parcellation/AALCortical/fsaverage/parc-AALCortical_space-fsaverage_hemi-R.label.gii.gz": "559ab29cdc78720cc1f8e6203f1431aa1fc61b81cceba5c16132d66e86694e9d",
+   "parcellation/AALCortical/fsaverage/parc-AALCortical_space-fsaverage_hemi-R.label.tsv": "200fb20f68145c4224fea4b2317d20f4329880b42a3dc8188dc920514655315c"
   },
-  "key": "d0c4062184321cf3f345420c785ee7ea3065f9442ceabab22a2f4a26e39a195a",
+  "key": "7f694fcc8fdb1140fc70a361ebb87bab4b6949baaac49409fd3973be23e83752",
   "params": {
    "centroids": false,
    "dtype": "float32",
@@ -76,9 +82,9 @@
  "fsaverage/spin": {
   "inputs": {
    "parcellation/AALCortical/fsaverage/parc-AALCortical_space-fsaverage_hemi-L.label.gii.gz": "89c647a06b719c8056c795f2f9e1d33945060c0aa00a446bc524842d6e954ca6",
-   "parcellation/AALCortical/fsaverage/parc-AALCortical_space-fsaverage_hemi-R.label.gii.gz": "f4df7861bfd1da33aa7e7149a67f52201e775223723d2f07c8c6417c32c652b5"
+   "parcellation/AALCortical/fsaverage/parc-AALCortical_space-fsaverage_hemi-R.label.gii.gz": "559ab29cdc78720cc1f8e6203f1431aa1fc61b81cceba5c16132d66e86694e9d"
   },
-  "key": "dfade3b892d804a4ada84dd206d03660078173be2d9920e497785afa4a2ddffb",
+  "key": "4c921d7c7cde1eed3183d6ba16971063948726482f83bcdc4ebf81705ba3b38f",
   "params": {
    "batch_size": 100,
    "dtype": "float32",

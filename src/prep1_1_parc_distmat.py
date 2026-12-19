@@ -14,7 +14,7 @@ from nispace.nulls import get_distance_matrix
 
 # local utils
 sys.path.insert(0, str(Path(__file__).parent))
-from utils import load_parc_lists, save_csv_gz, parc_files, InputStamps
+from utils import load_parc_lists, save_csv_gz, parc_files, InputStamps, label_table_paths, N_JOBS
 
 # nispace data path
 nispace_source_data_path = wd
@@ -24,7 +24,27 @@ PARCS, _, _ = load_parc_lists(wd)
 print("PARCS:", PARCS)
 
 # settings (part of the input stamps: changing them invalidates the matrices)
-DIST_VERSION = 1
+DIST_VERSION = 1  # rows/columns follow the parcel table (in the stamp), NaN for parcels without voxels
+
+
+def expand_to_table(mat, present_values, table_values, what):
+    """Distance matrix with one row/column per table parcel; NaN for parcels without voxels."""
+    present_values = np.asarray(present_values).astype(int)
+    table_values = np.asarray(table_values).astype(int)
+    if not (len(present_values) == mat.shape[0] == mat.shape[1]):
+        raise ValueError(f"{what}: {len(present_values)} parcels in the image, "
+                         f"distance matrix {mat.shape}")
+    unknown = np.setdiff1d(present_values, table_values)
+    if unknown.size:
+        raise ValueError(f"{what}: image values not in the parcel table: {unknown[:10]}")
+    pos = np.searchsorted(table_values, present_values)
+    out = np.full((len(table_values), len(table_values)), np.nan, dtype=mat.dtype)
+    out[np.ix_(pos, pos)] = mat
+    n_empty = len(table_values) - len(present_values)
+    if n_empty:
+        print(f"  {what}: {n_empty} table parcel(s) without voxels -> NaN rows/columns")
+    return out
+
 PARC_RESAMPLE = {"MNI152NLin2009cAsym": 2, "MNI152NLin6Asym": 2, "fsLR": "32k", "fsaverage": "41k"}
 
 # %% Generate distance matrices
@@ -42,13 +62,13 @@ for parc in PARCS:
     for space in spaces:
         print(parc, space)
 
-        # skip if the parcellation image is unchanged (label names do not affect distances)
+        # skip if the parcellation image and table are unchanged (the table sets rows/columns)
         out_base = nispace_source_data_path / "parcellation" / parc / space / f"parc-{parc}_space-{space}"
         outputs = ([Path(f"{out_base}.dist.csv.gz")] if "mni" in space.lower() else
                    [Path(f"{out_base}_hemi-{h}.dist.csv.gz") for h in ("L", "R")])
         stamp = stamps.check(
             f"{space}/dist",
-            files=parc_files(wd, parc, space, labels=False),
+            files=parc_files(wd, parc, space, labels=True),
             params={"version": DIST_VERSION, "resample": PARC_RESAMPLE[space], "centroids": False,
                     "surf_euclidean": False, "dtype": "float32"},
             outputs=outputs,
@@ -79,27 +99,23 @@ for parc in PARCS:
             parc_resample=PARC_RESAMPLE[space],
             centroids=False,
             surf_euclidean=False,
-            n_proc=-1,
+            n_proc=N_JOBS,
             dtype=np.float32
         )
+        tables = [pd.read_csv(p, sep="\t") for p in label_table_paths(wd, parc, space)]
         if not isinstance(dist_mat, tuple):
             parc_idc = np.trim_zeros(np.unique(parc_loaded.get_fdata()))
-            if not (parc_idc.shape[0] == dist_mat.shape[0] == dist_mat.shape[1]):
-                raise ValueError("Shape mismatch between parcellation and distance matrix:"
-                                 f"parc_idc.shape={parc_idc.shape}, dist_mat.shape={dist_mat.shape}")
+            dist_mat = expand_to_table(dist_mat, parc_idc, tables[0]["index"], f"{parc} {space}")
             save_csv_gz(pd.DataFrame(dist_mat),
                         nispace_source_data_path / "parcellation" / parc / space /
                         f"parc-{parc}_space-{space}.dist.csv.gz",
                         header=None, index=None)
         else:
-            parc_idc_lh = np.trim_zeros(np.unique(parc_loaded[0].agg_data()))
-            parc_idc_rh = np.trim_zeros(np.unique(parc_loaded[1].agg_data()))
-            if not (parc_idc_lh.shape[0] == dist_mat[0].shape[0] == dist_mat[0].shape[1]):
-                raise ValueError("Shape mismatch between parcellation and distance matrix:"
-                                 f"parc_idc_lh.shape={parc_idc_lh.shape}, dist_mat[0].shape={dist_mat[0].shape}")
-            if not (parc_idc_rh.shape[0] == dist_mat[1].shape[0] == dist_mat[1].shape[1]):
-                raise ValueError("Shape mismatch between parcellation and distance matrix:"
-                                 f"parc_idc_rh.shape={parc_idc_rh.shape}, dist_mat[1].shape={dist_mat[1].shape}")
+            dist_mat = tuple(
+                expand_to_table(dist_mat[i], np.trim_zeros(np.unique(parc_loaded[i].agg_data())),
+                                tables[i]["index"], f"{parc} {space} {hemi}")
+                for i, hemi in enumerate(["L", "R"])
+            )
             for mat, hemi in zip(dist_mat, ["L", "R"]):
                 save_csv_gz(pd.DataFrame(mat),
                             nispace_source_data_path / "parcellation" / parc / space /

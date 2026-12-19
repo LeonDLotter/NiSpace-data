@@ -1,9 +1,10 @@
 {
  "MNI152NLin2009cAsym/dist": {
   "inputs": {
-   "parcellation/TianS2/MNI152NLin2009cAsym/parc-TianS2_space-MNI152NLin2009cAsym.label.nii.gz": "07093f5722f8cd9bf2dc66a6728d94c6560935c0dbd687dde2424227c743e3a3"
+   "parcellation/TianS2/MNI152NLin2009cAsym/parc-TianS2_space-MNI152NLin2009cAsym.label.nii.gz": "07093f5722f8cd9bf2dc66a6728d94c6560935c0dbd687dde2424227c743e3a3",
+   "parcellation/TianS2/MNI152NLin2009cAsym/parc-TianS2_space-MNI152NLin2009cAsym.label.tsv": "0d8fb3a0d75b5f679ad31f5ceb1cb26e1551da7ff7e09ea7cd77edaea5471283"
   },
-  "key": "e4af848a818c7781495b368b357791ce0f1830bbd12cf8e3d744d7e1ad5f3b72",
+  "key": "e2cb8119295261f23e427a75c56656dd4e38908cace5be79c30cd02ae92dc655",
   "params": {
    "centroids": false,
    "dtype": "float32",
@@ -15,9 +16,10 @@
  },
  "MNI152NLin6Asym/dist": {
   "inputs": {
-   "parcellation/TianS2/MNI152NLin6Asym/parc-TianS2_space-MNI152NLin6Asym.label.nii.gz": "088461600ae071585782c233314cc597f72affeb55010e09d8f0e06d852015eb"
+   "parcellation/TianS2/MNI152NLin6Asym/parc-TianS2_space-MNI152NLin6Asym.label.nii.gz": "088461600ae071585782c233314cc597f72affeb55010e09d8f0e06d852015eb",
+   "parcellation/TianS2/MNI152NLin6Asym/parc-TianS2_space-MNI152NLin6Asym.label.tsv": "0d8fb3a0d75b5f679ad31f5ceb1cb26e1551da7ff7e09ea7cd77edaea5471283"
   },
-  "key": "1f42fb5c762a5186de7e7faa60058768dd9237797b5ff504e0afa5133b9d37b1",
+  "key": "d0862f991187cf32c8cdfc3b9d4384a1e12e2aa05543c992d9e95b6f5d05a266",
   "params": {
    "centroids": false,
    "dtype": "float32",

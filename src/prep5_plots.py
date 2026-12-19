@@ -35,6 +35,16 @@ from nispace.datasets import fetch_parcellation
 from nispace.plotting import brainplot
 
 
+# Plot errors are collected (all plots are still attempted) and make the script exit non-zero at
+# the end, so a workflow run stops instead of reporting "complete" with missing plots.
+ERRORS = []
+
+
+def _error(msg):
+    print(f"    {msg}")
+    ERRORS.append(msg)
+
+
 # ── Config ─────────────────────────────────────────────────────────────────
 
 DPI = 250
@@ -314,7 +324,7 @@ def plot_parcellation(name, level, overwrite=False):
     try:
         parc_obj = fetch_parcellation(name, check_file_hash=False, verbose=False)
     except Exception as e:
-        print(f"    ERROR fetching parcellation '{name}': {e}")
+        _error(f"ERROR fetching parcellation '{name}': {e}")
         plt.close(fig)
         return
 
@@ -417,7 +427,7 @@ def _plot_reference_maps(name, ref_cfg, kind, space, out_path, avail_text=None):
             plt.close(fig)
             print(f"    saved: {out_path.relative_to(wd)}")
         except Exception as e:
-            print(f"    ERROR plotting {name} surface maps: {e}")
+            _error(f"ERROR plotting {name} surface maps: {e}")
             plt.close("all")
 
     else:
@@ -462,7 +472,7 @@ def _plot_reference_maps(name, ref_cfg, kind, space, out_path, avail_text=None):
             plt.close(fig)
             print(f"    saved: {out_path.relative_to(wd)}")
         except Exception as e:
-            print(f"    ERROR plotting {name} NIfTI maps: {e}")
+            _error(f"ERROR plotting {name} NIfTI maps: {e}")
             plt.close("all")
 
 
@@ -502,7 +512,7 @@ def _plot_reference_tabs(name, ref_cfg, out_path, PARCS_CX, avail_text=None):
         fig, axes = plt.subplots(2, 3, figsize=(24, 4.5), gridspec_kw={"hspace": 0.1, "wspace": 0.05})
         for ax in axes.ravel(): ax.set_axis_off()
         plot_kwargs = dict(
-            parcellation=parc_name, kind=kind, space=space,
+            kind=kind, space=space,
             ncols=3, title=titles, title_kwargs={"fontsize": TITLE_SIZE, "y": 1.08},
             cmap=PLOT_CMAP.get(name),
             axes=axes, fig=fig, colorbar=False, verbose=False, shared_colorscale=False,
@@ -512,7 +522,7 @@ def _plot_reference_tabs(name, ref_cfg, out_path, PARCS_CX, avail_text=None):
         fig, axes = plt.subplots(2, 3, figsize=(24, 5), gridspec_kw={"hspace": 0.2, "wspace": 0.05})
         for ax in axes.ravel(): ax.set_axis_off()
         plot_kwargs = dict(
-            parcellation=parc_name, kind=kind, space=space,
+            kind=kind, space=space,
             cut_coords=SLICE_CUT_COORDS,
             ncols=3, title=titles, title_kwargs={"fontsize": TITLE_SIZE, "y": 1.0},
             cmap=PLOT_CMAP.get(name),
@@ -521,7 +531,12 @@ def _plot_reference_tabs(name, ref_cfg, out_path, PARCS_CX, avail_text=None):
         avail_y = 0.07
 
     try:
-        fig, _ = brainplot(df, **plot_kwargs)
+        # Parcellation object from the local build, without the hash check: a name passed to
+        # brainplot is fetched with check_file_hash=True, which compares the local files with
+        # the hashes of the pinned data commit and downloads the pinned version over any newer
+        # local file (this reverted rerun outputs before; new files have no pinned hash at all).
+        parc_obj = fetch_parcellation(parc_name, check_file_hash=False, verbose=False)
+        fig, _ = brainplot(df, parcellation=parc_obj, **plot_kwargs)
         fig.suptitle(name, fontsize=SUPTITLE_SIZE, fontweight="bold", y=1.05, x=0.512)
         if avail_text:
             fig.text(0.512, avail_y, avail_text, ha="center", va="top",
@@ -531,7 +546,7 @@ def _plot_reference_tabs(name, ref_cfg, out_path, PARCS_CX, avail_text=None):
         plt.close(fig)
         print(f"    saved: {out_path.relative_to(wd)}")
     except Exception as e:
-        print(f"    ERROR plotting {name} tabs: {e}")
+        _error(f"ERROR plotting {name} tabs: {e}")
         plt.close("all")
 
 
@@ -559,7 +574,7 @@ def main():
             try:
                 plot_parcellation(name, level, overwrite=args.overwrite)
             except Exception as e:
-                print(f"    ERROR: {e}")
+                _error(f"ERROR {name}: {e}")
 
     if run_refs:
         print("=== Reference plots ===")
@@ -575,7 +590,13 @@ def main():
             try:
                 plot_reference(name, ref_cfg, overwrite=args.overwrite)
             except Exception as e:
-                print(f"    ERROR: {e}")
+                _error(f"ERROR {name}: {e}")
+
+    if ERRORS:
+        print(f"\n{len(ERRORS)} plot error(s):")
+        for msg in ERRORS:
+            print(f"  {msg}")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

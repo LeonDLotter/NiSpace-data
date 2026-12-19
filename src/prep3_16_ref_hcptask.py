@@ -10,7 +10,7 @@ wd = Path(__file__).parent.parent
 print(f"Working dir: {wd}")
 
 sys.path.insert(0, str(Path(__file__).parent))
-from utils import split_cifti, parcellate_mapref
+from utils import split_cifti, parcellate_mapref, _load_cifti
 
 DATASET = "hcptask"
 ref_dir = wd / "reference" / DATASET
@@ -54,7 +54,7 @@ COND_LABELS = {
     "MATCH": "matching", "FACES": "faces", "SHAPES": "shapes",
 }
 
-hcp_names = list(nib.load(cifti_path).header.get_axis(0).name)
+hcp_names = list(_load_cifti(cifti_path).header.get_axis(0).name)
 
 rows = []
 for hcp_name in hcp_names:

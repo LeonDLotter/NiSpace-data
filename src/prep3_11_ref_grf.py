@@ -18,8 +18,8 @@ from nispace.parcellate import Parcellater
 
 # local utils
 sys.path.insert(0, str(Path(__file__).parent))
-from utils import (load_parc_lists, load_parc, load_parc_labels, DATASET_PARCELLATE_KWARGS, save_csv_gz,
-                   parc_files, InputStamps)
+from utils import (load_parc_lists, load_parc, load_parc_table, DATASET_PARCELLATE_KWARGS, save_csv_gz,
+                   parc_files, InputStamps, N_JOBS)
 
 # nispace data path
 nispace_source_data_path = wd
@@ -119,7 +119,6 @@ overwrite_niftis = False  # the maps are fully determined by alpha + seed; regen
 # bump when generate_grf or the parcellation step changes (invalidates all grf tables; the maps
 # themselves are not hashed - 40k files). 2: padded box (PAD), new grf_data_path
 GRF_VERSION = 2
-N_JOBS = 4
 
 # %% Phase 1 — generate and save GRF maps to external drive
 
@@ -169,12 +168,15 @@ for parc_name in PARCS:
         continue
 
     parc_img = load_parc(wd, parc_name, space)
-    labels   = load_parc_labels(wd, parc_name, space)
+    table    = load_parc_table(wd, parc_name, space)
+    labels   = table["name"].tolist()
 
+    # parcel table values: parcels of the table without voxels (Glasser H) -> NaN columns
     parcellater = Parcellater(
         parcellation=parc_img,
         space=space,
         resampling_target="data",
+        parcellation_idc=table["index"].to_numpy(),
     ).fit()
 
     def _parcellate(map_path):

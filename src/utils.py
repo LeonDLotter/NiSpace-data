@@ -89,6 +89,10 @@ def load_ref_lists(wd):
     return REFS, REFS_CX, REFS_MAP, REFS_TAB
 
 
+# parallel processes for all prep scripts (joblib workers / n_proc)
+N_JOBS = 8
+
+
 def load_parc(wd, parc_name, space):
     """Load a parcellation from disk.
 
@@ -104,19 +108,52 @@ def load_parc(wd, parc_name, space):
     )
 
 
+def label_table_paths(wd, parc_name, space):
+    """Label table path(s) of one space: one for MNI, (L, R) for surfaces."""
+    base = Path(wd) / "parcellation" / parc_name / space
+    if "mni" in space.lower():
+        return [base / f"parc-{parc_name}_space-{space}.label.tsv"]
+    return [base / f"parc-{parc_name}_space-{space}_hemi-{h}.label.tsv" for h in ("L", "R")]
+
+
+def write_label_table(path, values, names):
+    """Write a parcel table (BIDS dseg.tsv style: columns ``index`` = image value, ``name``),
+    rows in ascending value order, and verify it from disk."""
+    values = np.asarray(values, dtype=int)
+    names = [str(n) for n in names]
+    if len(values) != len(names):
+        raise ValueError(f"{path}: {len(values)} values for {len(names)} names")
+    if np.any(np.diff(values) <= 0):
+        raise ValueError(f"{path}: values must be strictly ascending")
+    df = pd.DataFrame({"index": values, "name": names})
+    df.to_csv(path, sep="\t", index=False, lineterminator="\n")
+    back = pd.read_csv(path, sep="\t", dtype={"name": str})
+    if back["index"].tolist() != values.tolist() or back["name"].tolist() != names:
+        raise ValueError(f"{path}: table read back differs from what was written")
+    return df
+
+
+def load_parc_table(wd, parc_name, space):
+    """Parcel table of one space as a DataFrame (``index``, ``name``), in ascending value order.
+
+    For surface spaces concatenates L then R (global values, L < R). Pass it as
+    ``parc_labels`` to ``nispace.io.parcellate_data`` (or its ``index`` column as
+    ``Parcellater(parcellation_idc=...)``): parcels of the table without voxels then give NaN
+    columns instead of shifting the labels.
+    """
+    df = pd.concat([pd.read_csv(p, sep="\t", dtype={"name": str})
+                    for p in label_table_paths(wd, parc_name, space)], ignore_index=True)
+    if np.any(np.diff(df["index"].to_numpy()) <= 0):
+        raise ValueError(f"{parc_name} {space}: label table values not strictly ascending")
+    return df
+
+
 def load_parc_labels(wd, parc_name, space):
-    """Load parcellation labels as a numpy str array.
+    """Load parcellation labels as a numpy str array (label table names, value order).
 
     For surface spaces concatenates L then R labels.
     """
-    wd = Path(wd)
-    base = wd / "parcellation" / parc_name / space
-    if "mni" in space.lower():
-        return np.loadtxt(base / f"parc-{parc_name}_space-{space}.label.txt", dtype=str)
-    return np.concatenate([
-        np.loadtxt(base / f"parc-{parc_name}_space-{space}_hemi-L.label.txt", dtype=str),
-        np.loadtxt(base / f"parc-{parc_name}_space-{space}_hemi-R.label.txt", dtype=str),
-    ])
+    return load_parc_table(wd, parc_name, space)["name"].to_numpy(dtype=str)
 
 
 def save_csv_gz(df, path, **kwargs):
@@ -135,21 +172,46 @@ def _load_cifti(path):
     ("zooms must be positive"). pixdim carries no information in CIFTI, so zero entries are
     set to 1 in an in-memory copy of the header; the data are untouched.
     """
-    import io
     import nibabel as nib
     from nibabel.spatialimages import HeaderDataError
 
     try:
         return nib.load(path)
     except HeaderDataError:
-        raw = bytearray(Path(path).read_bytes())
-        hdr = nib.Nifti2Header.from_fileobj(io.BytesIO(raw), check=False)
-        pixdim = hdr["pixdim"]
-        pixdim[pixdim == 0] = 1
-        hdr["pixdim"] = pixdim
-        block = hdr.binaryblock
-        raw[: len(block)] = block
-        return nib.Cifti2Image.from_bytes(bytes(raw))
+        return nib.Cifti2Image.from_bytes(_cifti_bytes_pixdim_fixed(path))
+
+
+def _cifti_bytes_pixdim_fixed(path):
+    """Bytes of a CIFTI-2 file with zero pixdim entries set to 1 (see _load_cifti)."""
+    import io
+    import nibabel as nib
+
+    raw = bytearray(Path(path).read_bytes())
+    hdr = nib.Nifti2Header.from_fileobj(io.BytesIO(raw), check=False)
+    pixdim = hdr["pixdim"]
+    pixdim[pixdim == 0] = 1
+    hdr["pixdim"] = pixdim
+    block = hdr.binaryblock
+    raw[: len(block)] = block
+    return bytes(raw)
+
+
+def cifti_path_loadable(path, out_dir):
+    """Path to a CIFTI-2 file that nibabel >= 5.5 can load, for functions that only take paths
+    (e.g. neuromaps.images.dlabel_to_gifti). Returns `path` itself if it loads; otherwise writes
+    a copy with zero pixdim entries set to 1 into `out_dir` and returns that path."""
+    import nibabel as nib
+    from nibabel.spatialimages import HeaderDataError
+
+    path = Path(path)
+    try:
+        nib.load(path)
+        return path
+    except HeaderDataError:
+        out = Path(out_dir) / path.name
+        out.write_bytes(_cifti_bytes_pixdim_fixed(path))
+        nib.load(out)
+        return out
 
 
 def split_cifti(cifti, maps=None):
@@ -250,7 +312,7 @@ def parc_files(wd, parc_name, space, labels=True):
         stems = [f"parc-{parc_name}_space-{space}_hemi-{h}" for h in ("L", "R")]
         exts = [".label.gii.gz"]
     if labels:
-        exts.append(".label.txt")
+        exts.append(".label.tsv")
     return [base / f"{stem}{ext}" for stem in stems for ext in exts]
 
 
@@ -534,8 +596,10 @@ def parcellate_mapref(wd, dataset, spaces, local_spaces=None):
             parc = load_parc(wd, parc_name, parc_space)
             ref_paths = ref_paths_all[filter_space]
 
-            # labels are assigned by parcel index, so they must be identical (incl. order) across spaces
-            if not np.array_equal(load_parc_labels(wd, parc_name, parc_space), labels):
+            # parcel table (value -> name): parcels without voxels/vertices give NaN columns.
+            # Names must be identical (incl. order) across spaces
+            table = load_parc_table(wd, parc_name, parc_space)
+            if not np.array_equal(table["name"].to_numpy(dtype=str), labels):
                 raise ValueError(
                     f"[{dataset}/{parc_name}] labels in {parc_space} differ from MNI152NLin6Asym labels"
                 )
@@ -545,7 +609,7 @@ def parcellate_mapref(wd, dataset, spaces, local_spaces=None):
                 "MNI152" not in parc_space and all(len(fp) == 2 for fp in ref_paths)
             ):
                 parc_list   = [parc]
-                labels_list = [labels]
+                labels_list = [table]
                 hemi_list   = [None]
                 paths_list  = [ref_paths]
                 avail_list  = [ref_maps_avail]
@@ -553,9 +617,9 @@ def parcellate_mapref(wd, dataset, spaces, local_spaces=None):
             else:
                 parc_list   = [parc, parc[0], parc[1]]
                 labels_list = [
-                    labels,
-                    [l for l in labels if "hemi-L" in l],
-                    [l for l in labels if "hemi-R" in l],
+                    table,
+                    table[table["name"].str.contains("hemi-L")].reset_index(drop=True),
+                    table[table["name"].str.contains("hemi-R")].reset_index(drop=True),
                 ]
                 hemi_list  = [None, "L", "R"]
                 paths_list = [
@@ -583,7 +647,7 @@ def parcellate_mapref(wd, dataset, spaces, local_spaces=None):
                     data=r_p,
                     data_labels=r_m_a,
                     data_space=parc_space,
-                    n_proc=-1,
+                    n_proc=N_JOBS,
                     dtype=np.float32,
                     **DATASET_PARCELLATE_KWARGS[dataset],
                 )

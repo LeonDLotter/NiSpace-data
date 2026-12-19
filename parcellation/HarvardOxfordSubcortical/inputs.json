@@ -1,9 +1,10 @@
 {
  "MNI152NLin2009cAsym/dist": {
   "inputs": {
-   "parcellation/HarvardOxfordSubcortical/MNI152NLin2009cAsym/parc-HarvardOxfordSubcortical_space-MNI152NLin2009cAsym.label.nii.gz": "c0b1906e83d7170c4bc1a27d2cb7ed20230d139a0a46e4c1c62704a6e19c57b1"
+   "parcellation/HarvardOxfordSubcortical/MNI152NLin2009cAsym/parc-HarvardOxfordSubcortical_space-MNI152NLin2009cAsym.label.nii.gz": "c0b1906e83d7170c4bc1a27d2cb7ed20230d139a0a46e4c1c62704a6e19c57b1",
+   "parcellation/HarvardOxfordSubcortical/MNI152NLin2009cAsym/parc-HarvardOxfordSubcortical_space-MNI152NLin2009cAsym.label.tsv": "c20aee7766081dc3a84eb47402bdaec946e87689d0fb2887038183a61191a662"
   },
-  "key": "b5bc26f0cefead898d0bcdd4f78303fb976d181ee098c84bb4196f8b690963c5",
+  "key": "9e031b34959b84d68b25283fe6d7f04a874d13fffaf257a69b0f2194ae699d79",
   "params": {
    "centroids": false,
    "dtype": "float32",
@@ -15,9 +16,10 @@
  },
  "MNI152NLin6Asym/dist": {
   "inputs": {
-   "parcellation/HarvardOxfordSubcortical/MNI152NLin6Asym/parc-HarvardOxfordSubcortical_space-MNI152NLin6Asym.label.nii.gz": "1369dfafbe915d6aeea9ee3d431be47023e5895c0a4ebe3741cbb0216c3ed9b6"
+   "parcellation/HarvardOxfordSubcortical/MNI152NLin6Asym/parc-HarvardOxfordSubcortical_space-MNI152NLin6Asym.label.nii.gz": "1369dfafbe915d6aeea9ee3d431be47023e5895c0a4ebe3741cbb0216c3ed9b6",
+   "parcellation/HarvardOxfordSubcortical/MNI152NLin6Asym/parc-HarvardOxfordSubcortical_space-MNI152NLin6Asym.label.tsv": "c20aee7766081dc3a84eb47402bdaec946e87689d0fb2887038183a61191a662"
   },
-  "key": "9293d9158a95f49af0e2e369242bbaae6128a1b86fcfac02460de4d8fd0ac50d",
+  "key": "0cf122c962c63ae0a5da9a427533a7ba80c90f6fe4b77657b1d5131fb6411aa3",
   "params": {
    "centroids": false,
    "dtype": "float32",

@@ -19,7 +19,7 @@ from nispace.io import parcellate_data
 
 # local utils
 sys.path.insert(0, str(Path(__file__).parent))
-from utils import load_parc_lists, load_parc, load_parc_labels, save_csv_gz
+from utils import load_parc_lists, load_parc, load_parc_table, save_csv_gz
 
 # Override AFTER import so local source data is used throughout
 os.environ["NISPACE_DATA_DIR"] = str(nispace_source_data_path)
@@ -48,7 +48,8 @@ enigma_aseg = pd.read_csv(ref_base_path % ("enigmathick", "enigmathick", "Aseg")
 
 def get_mni_labels_and_img(parc_name, space=SPACE):
     d = parc_base_dir / parc_name / space
-    labels = (d / f"parc-{parc_name}_space-{space}.label.txt").read_text().splitlines()
+    labels = pd.read_csv(d / f"parc-{parc_name}_space-{space}.label.tsv", sep="\t",
+                         dtype={"name": str})["name"].tolist()  # volume values 1..N
     img_path = str(d / f"parc-{parc_name}_space-{space}.label.nii.gz")
     return labels, img_path
 
@@ -88,7 +89,7 @@ for parc_name in PARCS:
     # Reparcellate ENIGMA acAN signal volume into this parcellation
     parc_space = SPACE if (parc_base_dir / parc_name / SPACE).exists() else "fsLR"
     parc = load_parc(wd, parc_name, parc_space)
-    target_labels = load_parc_labels(wd, parc_name, parc_space)
+    target_labels = load_parc_table(wd, parc_name, parc_space)  # value -> name; empty parcels NaN
     signal_df = parcellate_data(
         data=[an_signal_vol],
         data_space=SPACE,

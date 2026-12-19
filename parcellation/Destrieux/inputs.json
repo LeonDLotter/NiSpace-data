@@ -1,9 +1,10 @@
 {
  "MNI152NLin2009cAsym/dist": {
   "inputs": {
-   "parcellation/Destrieux/MNI152NLin2009cAsym/parc-Destrieux_space-MNI152NLin2009cAsym.label.nii.gz": "f507969ea9c2b23f797f7056bd02db1b6488c2a4bb4fde27e8bfc0d8b6700cea"
+   "parcellation/Destrieux/MNI152NLin2009cAsym/parc-Destrieux_space-MNI152NLin2009cAsym.label.nii.gz": "f507969ea9c2b23f797f7056bd02db1b6488c2a4bb4fde27e8bfc0d8b6700cea",
+   "parcellation/Destrieux/MNI152NLin2009cAsym/parc-Destrieux_space-MNI152NLin2009cAsym.label.tsv": "a845e9841c517e359f0d3c2061bc517310cbebea8f010eca4fee4377896bd7ed"
   },
-  "key": "689aeaa07504957fd1362e5f7c7b873dc055e64afb2be87b29aa5a6847c25344",
+  "key": "fecc6059711d14993f6b975bf552875578f78f8622e6261ccf2c493988a267a4",
   "params": {
    "centroids": false,
    "dtype": "float32",
@@ -15,9 +16,10 @@
  },
  "MNI152NLin6Asym/dist": {
   "inputs": {
-   "parcellation/Destrieux/MNI152NLin6Asym/parc-Destrieux_space-MNI152NLin6Asym.label.nii.gz": "8dec262679fd740138cec14dc6f94172c0e953b14429cd5ed80b94351b1896b2"
+   "parcellation/Destrieux/MNI152NLin6Asym/parc-Destrieux_space-MNI152NLin6Asym.label.nii.gz": "8dec262679fd740138cec14dc6f94172c0e953b14429cd5ed80b94351b1896b2",
+   "parcellation/Destrieux/MNI152NLin6Asym/parc-Destrieux_space-MNI152NLin6Asym.label.tsv": "a845e9841c517e359f0d3c2061bc517310cbebea8f010eca4fee4377896bd7ed"
   },
-  "key": "f8c00e4593fa74cf2e6b2527ecb20e27daaebc688e0ea6b8d6ab6d320da267c1",
+  "key": "e3eea267221dcf653e4cbb524656c10d4d52b71f3242b06aa6c7e4cd78e86aa2",
   "params": {
    "centroids": false,
    "dtype": "float32",
@@ -30,9 +32,11 @@
  "fsLR/dist": {
   "inputs": {
    "parcellation/Destrieux/fsLR/parc-Destrieux_space-fsLR_hemi-L.label.gii.gz": "161d8ea0d0835763cde69ea8c8ab143c1f89f6dfa6b91c468dab23d2925ae59b",
-   "parcellation/Destrieux/fsLR/parc-Destrieux_space-fsLR_hemi-R.label.gii.gz": "6a937cd01514b438fe66585ec32f0ac36e341b1fb3a7dedf7749614e202446c1"
+   "parcellation/Destrieux/fsLR/parc-Destrieux_space-fsLR_hemi-L.label.tsv": "7febdbe7fb109046b517e6429504dd9f4768dcfb43254dc723369f34c1b9a23b",
+   "parcellation/Destrieux/fsLR/parc-Destrieux_space-fsLR_hemi-R.label.gii.gz": "6a937cd01514b438fe66585ec32f0ac36e341b1fb3a7dedf7749614e202446c1",
+   "parcellation/Destrieux/fsLR/parc-Destrieux_space-fsLR_hemi-R.label.tsv": "f7f09214eaf7d85550b7bd72ec327ceb98b3028faefc4250151ba444e0c913c2"
   },
-  "key": "c8a8d8b2908dfc806b5ae69b55c3417d107e3e3f2912279cb35e2a4ce2eaaf26",
+  "key": "d51c9eaf87058dd38f64f008782a23c276225ef4bdfd172b2d15fc1968759a1a",
   "params": {
    "centroids": false,
    "dtype": "float32",
@@ -61,9 +65,11 @@
  "fsaverage/dist": {
   "inputs": {
    "parcellation/Destrieux/fsaverage/parc-Destrieux_space-fsaverage_hemi-L.label.gii.gz": "44b97d1c8dbea54e8e2c3323a2284c266ebf960f3b27b139c348d9a94b6dd01a",
-   "parcellation/Destrieux/fsaverage/parc-Destrieux_space-fsaverage_hemi-R.label.gii.gz": "3eeca35a198dc77960d273c2d4b5a8dbc14fbf3d813805e18fa846878797b3cc"
+   "parcellation/Destrieux/fsaverage/parc-Destrieux_space-fsaverage_hemi-L.label.tsv": "7febdbe7fb109046b517e6429504dd9f4768dcfb43254dc723369f34c1b9a23b",
+   "parcellation/Destrieux/fsaverage/parc-Destrieux_space-fsaverage_hemi-R.label.gii.gz": "3eeca35a198dc77960d273c2d4b5a8dbc14fbf3d813805e18fa846878797b3cc",
+   "parcellation/Destrieux/fsaverage/parc-Destrieux_space-fsaverage_hemi-R.label.tsv": "f7f09214eaf7d85550b7bd72ec327ceb98b3028faefc4250151ba444e0c913c2"
   },
-  "key": "37acf180d7418d9a241fbcb5e2eb2326dbf332eb99559828dcf5f3051358ada9",
+  "key": "6972d046575ec234fd9fa1941a55ed6c19ff9e22489ac1fe84879051b5a2de27",
   "params": {
    "centroids": false,
    "dtype": "float32",
