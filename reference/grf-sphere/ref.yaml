@@ -1,0 +1,28 @@
+name: grf-sphere
+label: GRF-Sphere
+description: The NiSpace "GRF-Sphere" dataset consists of the Gaussian random fields of the "GRF" dataset sampled on a
+  sphere instead of in the brain volume. Each 3D field (same smoothness levels and seeds as "GRF", before mirroring and
+  masking) is sampled at the vertices of the fsLR 32k sphere, scaled to a radius of 45 mm and centred in the field. The
+  right hemisphere has the same vertex values as the left (the maps are mirrored across hemispheres), and parcel values
+  are the means over the parcels' vertices of the fsLR parcellations (cortical parcellations only). Unlike the "GRF"
+  maps, which are smooth in 3D and therefore rough along the folded cortical surface, these maps are smooth along the
+  surface. There are 10,000 maps for each of the four smoothness levels (alpha=0, 1, 2, 3; alpha=0 being spatially
+  unstructured white noise in 3D). The code was adopted from Markello et al., 2021 and Burt et al., 2020.
+default_collection: ByAlpha
+cortex_only: true
+license: CC BY 4.0
+citations:
+- ref: Markello et al., 2021
+  doi: 10.1016/j.neuroimage.2021.118052
+- ref: Burt et al., 2020
+  doi: 10.1016/j.neuroimage.2020.117038
+collections:
+  All:
+    description: 40000 Gaussian random fields sampled on the sphere (10k per smoothness level; alpha=0, 1, 2, 3).
+  Alpha0:
+    description: 10000 spatially unstructured (white noise) GRFs (alpha=0) sampled on the sphere.
+  ByAlpha:
+    description: All 40000 GRFs grouped by smoothness parameter (alpha).
+  ByAlpha1000:
+    description: 1000 GRFs for each smoothness level alpha, grouped by alpha.
+tabs: auto

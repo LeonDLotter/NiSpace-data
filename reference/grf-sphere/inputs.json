@@ -1,0 +1,439 @@
+{
+ "AALCortical": {
+  "inputs": {
+   "parcellation/AALCortical/fsLR/parc-AALCortical_space-fsLR_hemi-L.label.gii.gz": "67b36a2effe8c30f601ab1cb19ac497eb3720cabd8f7904f8495058fca6a26ef",
+   "parcellation/AALCortical/fsLR/parc-AALCortical_space-fsLR_hemi-L.label.tsv": "4f84faa52f1e92ccafc644522c625d7997b195cfea2a65bffffc951e76ecedcf",
+   "parcellation/AALCortical/fsLR/parc-AALCortical_space-fsLR_hemi-R.label.gii.gz": "66f70962b483b7d3a4e8825fb1a3e22941cba2b4ad70144b89606499f1df84b0",
+   "parcellation/AALCortical/fsLR/parc-AALCortical_space-fsLR_hemi-R.label.tsv": "200fb20f68145c4224fea4b2317d20f4329880b42a3dc8188dc920514655315c"
+  },
+  "key": "a9eeeaf4ec5d98df82f88948d33bafd25e429a239649c381bd8acbcf78271ae3",
+  "params": {
+   "alphas": [
+    0.0,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "n_grf": 10000,
+   "pad": 2,
+   "radius_mm": 45,
+   "sphere": "fsLR 32k L",
+   "version": 1
+  },
+  "script": "prep3_17_ref_grf-sphere.py"
+ },
+ "BrainnetomeCortical": {
+  "inputs": {
+   "parcellation/BrainnetomeCortical/fsLR/parc-BrainnetomeCortical_space-fsLR_hemi-L.label.gii.gz": "71a6f9081386dfb11c9ea111e5aa7fc21bb7799245384c6d01cf144acabcb627",
+   "parcellation/BrainnetomeCortical/fsLR/parc-BrainnetomeCortical_space-fsLR_hemi-L.label.tsv": "fa88577b4cc4ae952525c48ddbe9524254fe9c9a918ca1d1aa4c024899db098e",
+   "parcellation/BrainnetomeCortical/fsLR/parc-BrainnetomeCortical_space-fsLR_hemi-R.label.gii.gz": "be29482bd437f87aeb28dd75c1ecb27cf000162cc39f454586819e91826b99d2",
+   "parcellation/BrainnetomeCortical/fsLR/parc-BrainnetomeCortical_space-fsLR_hemi-R.label.tsv": "9a3ed72b0265f888427e7059629a90f9efaf3d18ac021b4af9a008f56d726a2c"
+  },
+  "key": "2cad2c0fa562d76b3ee6457e0c498ac143b1e64c999eeb37a4acf871cb1a4e47",
+  "params": {
+   "alphas": [
+    0.0,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "n_grf": 10000,
+   "pad": 2,
+   "radius_mm": 45,
+   "sphere": "fsLR 32k L",
+   "version": 1
+  },
+  "script": "prep3_17_ref_grf-sphere.py"
+ },
+ "DesikanKilliany": {
+  "inputs": {
+   "parcellation/DesikanKilliany/fsLR/parc-DesikanKilliany_space-fsLR_hemi-L.label.gii.gz": "9b2ac890814c690140e6127288a53f85e641ca1a8564e1e41ac3bd21b15f2b26",
+   "parcellation/DesikanKilliany/fsLR/parc-DesikanKilliany_space-fsLR_hemi-L.label.tsv": "7cf31eb2fdfccd67ce523b81bbe0725fac9c9ea63f43a9ad1ede3d615501b27e",
+   "parcellation/DesikanKilliany/fsLR/parc-DesikanKilliany_space-fsLR_hemi-R.label.gii.gz": "baf28c3fd45252dca59ff9cdb174661ed63e06f330564ed0396e55191fd19354",
+   "parcellation/DesikanKilliany/fsLR/parc-DesikanKilliany_space-fsLR_hemi-R.label.tsv": "01f87765dd46f0b99df8a2d80709a394e0f8bd01cfd1c589d05f8718dacd4dd7"
+  },
+  "key": "4115777de01687b14553ab9e449a2711299a156f0e2a6faad3a439f9b01ecae4",
+  "params": {
+   "alphas": [
+    0.0,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "n_grf": 10000,
+   "pad": 2,
+   "radius_mm": 45,
+   "sphere": "fsLR 32k L",
+   "version": 1
+  },
+  "script": "prep3_17_ref_grf-sphere.py"
+ },
+ "DesikanKillianyTourville": {
+  "inputs": {
+   "parcellation/DesikanKillianyTourville/fsLR/parc-DesikanKillianyTourville_space-fsLR_hemi-L.label.gii.gz": "31cee50a8bbc51a934ba7401cfb2e425d7beaf8ec23d2315669b247af4609e98",
+   "parcellation/DesikanKillianyTourville/fsLR/parc-DesikanKillianyTourville_space-fsLR_hemi-L.label.tsv": "53c5e0c2f29ea717c3625a2b3483e3c46bb254fffdf6f3b2bfaeebe28296b2ab",
+   "parcellation/DesikanKillianyTourville/fsLR/parc-DesikanKillianyTourville_space-fsLR_hemi-R.label.gii.gz": "1d4238d81afdfe493d1c7dca2c1f994797af6dfcc84a05ab9cf8aa22944bedba",
+   "parcellation/DesikanKillianyTourville/fsLR/parc-DesikanKillianyTourville_space-fsLR_hemi-R.label.tsv": "346e908f9bf0953760835ee27a3783287dd3bdc51664a38c0ec1b9c4ccf2b163"
+  },
+  "key": "e70eb42042328405869c488903910d14cc4cbe6553cb1627b9b1bfbd588a4fad",
+  "params": {
+   "alphas": [
+    0.0,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "n_grf": 10000,
+   "pad": 2,
+   "radius_mm": 45,
+   "sphere": "fsLR 32k L",
+   "version": 1
+  },
+  "script": "prep3_17_ref_grf-sphere.py"
+ },
+ "Destrieux": {
+  "inputs": {
+   "parcellation/Destrieux/fsLR/parc-Destrieux_space-fsLR_hemi-L.label.gii.gz": "161d8ea0d0835763cde69ea8c8ab143c1f89f6dfa6b91c468dab23d2925ae59b",
+   "parcellation/Destrieux/fsLR/parc-Destrieux_space-fsLR_hemi-L.label.tsv": "7febdbe7fb109046b517e6429504dd9f4768dcfb43254dc723369f34c1b9a23b",
+   "parcellation/Destrieux/fsLR/parc-Destrieux_space-fsLR_hemi-R.label.gii.gz": "6a937cd01514b438fe66585ec32f0ac36e341b1fb3a7dedf7749614e202446c1",
+   "parcellation/Destrieux/fsLR/parc-Destrieux_space-fsLR_hemi-R.label.tsv": "f7f09214eaf7d85550b7bd72ec327ceb98b3028faefc4250151ba444e0c913c2"
+  },
+  "key": "5145741c1adcd43410833df86690a2d01fefb4232f542e12b6d7a65527c7815a",
+  "params": {
+   "alphas": [
+    0.0,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "n_grf": 10000,
+   "pad": 2,
+   "radius_mm": 45,
+   "sphere": "fsLR 32k L",
+   "version": 1
+  },
+  "script": "prep3_17_ref_grf-sphere.py"
+ },
+ "Glasser": {
+  "inputs": {
+   "parcellation/Glasser/fsLR/parc-Glasser_space-fsLR_hemi-L.label.gii.gz": "3408952d7f09f17eca883ebebe21a2943c59dc401c11762660ab61c484faf9c1",
+   "parcellation/Glasser/fsLR/parc-Glasser_space-fsLR_hemi-L.label.tsv": "195cfd651ce6578068742a0d2dc9a813584a9bb9e87531583d8ead2ee0bdb8d0",
+   "parcellation/Glasser/fsLR/parc-Glasser_space-fsLR_hemi-R.label.gii.gz": "fc9ef38091f378dce1bada93a7d6cf0e5f59fab667a8ff1a8ce31f22b55228ae",
+   "parcellation/Glasser/fsLR/parc-Glasser_space-fsLR_hemi-R.label.tsv": "c8bdeffc6f5b9c49a227991fd69a336eeb46f1c1b353609c0a048c97d9864d51"
+  },
+  "key": "c47f3c8056e9dc16ecbfecb1fe96cb21ab7ac8965a77f3cf33e2075d5466eca6",
+  "params": {
+   "alphas": [
+    0.0,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "n_grf": 10000,
+   "pad": 2,
+   "radius_mm": 45,
+   "sphere": "fsLR 32k L",
+   "version": 1
+  },
+  "script": "prep3_17_ref_grf-sphere.py"
+ },
+ "HarvardOxfordCortical": {
+  "inputs": {
+   "parcellation/HarvardOxfordCortical/fsLR/parc-HarvardOxfordCortical_space-fsLR_hemi-L.label.gii.gz": "1ef2f8c1d11f7585d439a3b4536c09f55ec5639a7e2396204ba9da7204fd83a2",
+   "parcellation/HarvardOxfordCortical/fsLR/parc-HarvardOxfordCortical_space-fsLR_hemi-L.label.tsv": "6b1a2060ee44600f946c89d93f4628a50ab56f3d1a4ce74f8be1f89cd360990d",
+   "parcellation/HarvardOxfordCortical/fsLR/parc-HarvardOxfordCortical_space-fsLR_hemi-R.label.gii.gz": "fffe5cd81b3346679b9d670d7b1da20a83c9e7a4c9d8ff195e3d1f371efe0b2b",
+   "parcellation/HarvardOxfordCortical/fsLR/parc-HarvardOxfordCortical_space-fsLR_hemi-R.label.tsv": "91f416a40cccdc32df9062c0e9c78f607af2aaff2b36af489f65cc540ef4877b"
+  },
+  "key": "cb5ce3a19427acb9e38bd8df4f1f9ef8eaa98e5c462113c4a319a86a8f8b77e9",
+  "params": {
+   "alphas": [
+    0.0,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "n_grf": 10000,
+   "pad": 2,
+   "radius_mm": 45,
+   "sphere": "fsLR 32k L",
+   "version": 1
+  },
+  "script": "prep3_17_ref_grf-sphere.py"
+ },
+ "Schaefer1000Parcels17Networks": {
+  "inputs": {
+   "parcellation/Schaefer1000Parcels17Networks/fsLR/parc-Schaefer1000Parcels17Networks_space-fsLR_hemi-L.label.gii.gz": "03e02dcc80dc88528e08107709c24bb139805a232da8fb469c0bfadc18b414bd",
+   "parcellation/Schaefer1000Parcels17Networks/fsLR/parc-Schaefer1000Parcels17Networks_space-fsLR_hemi-L.label.tsv": "ecefe9a446548b0801f48e6def73602bc85bc849eaed86862ba5f14fe4746bea",
+   "parcellation/Schaefer1000Parcels17Networks/fsLR/parc-Schaefer1000Parcels17Networks_space-fsLR_hemi-R.label.gii.gz": "d056d054a6309bc30fbeb184453e40c35621a61b9d20de4e5f88e678364c9023",
+   "parcellation/Schaefer1000Parcels17Networks/fsLR/parc-Schaefer1000Parcels17Networks_space-fsLR_hemi-R.label.tsv": "74f3b151080957575236bbf247faa1c1fbc9bed4658df91b5a819601d63a09ba"
+  },
+  "key": "090636d30f479524506c7dbde47748d3bf38f1b77b4ca71417e9521e65f4cff4",
+  "params": {
+   "alphas": [
+    0.0,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "n_grf": 10000,
+   "pad": 2,
+   "radius_mm": 45,
+   "sphere": "fsLR 32k L",
+   "version": 1
+  },
+  "script": "prep3_17_ref_grf-sphere.py"
+ },
+ "Schaefer1000Parcels7Networks": {
+  "inputs": {
+   "parcellation/Schaefer1000Parcels7Networks/fsLR/parc-Schaefer1000Parcels7Networks_space-fsLR_hemi-L.label.gii.gz": "1f42b9b899dfd1c01b7f7f7529ab4061e7362407da0f018d9aaf87d9111ef497",
+   "parcellation/Schaefer1000Parcels7Networks/fsLR/parc-Schaefer1000Parcels7Networks_space-fsLR_hemi-L.label.tsv": "55565b98db855583bddb3f8532d48a298cdea6ccd6ad9ef7766b24bc9f4e8d9e",
+   "parcellation/Schaefer1000Parcels7Networks/fsLR/parc-Schaefer1000Parcels7Networks_space-fsLR_hemi-R.label.gii.gz": "4bff34fb7d3ba8c7ae811c460d4d30b7ab13e4f792e3002f367c4626a9a12c6f",
+   "parcellation/Schaefer1000Parcels7Networks/fsLR/parc-Schaefer1000Parcels7Networks_space-fsLR_hemi-R.label.tsv": "9dc663c16d1e530f00bee22add46d5c625667aa631711e74cacda6e8bbc7dd46"
+  },
+  "key": "0405cbacf0948ef1e5b53b0c8c3c5f7b30286a856fdebbd038a6146da9a8d8c0",
+  "params": {
+   "alphas": [
+    0.0,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "n_grf": 10000,
+   "pad": 2,
+   "radius_mm": 45,
+   "sphere": "fsLR 32k L",
+   "version": 1
+  },
+  "script": "prep3_17_ref_grf-sphere.py"
+ },
+ "Schaefer100Parcels17Networks": {
+  "inputs": {
+   "parcellation/Schaefer100Parcels17Networks/fsLR/parc-Schaefer100Parcels17Networks_space-fsLR_hemi-L.label.gii.gz": "46f0ad0665c1093aa06006cccfe7af6a48aaa209a0b01d1ea59b5c2c98a733d8",
+   "parcellation/Schaefer100Parcels17Networks/fsLR/parc-Schaefer100Parcels17Networks_space-fsLR_hemi-L.label.tsv": "7f08e80c1151b7537ed994a3ccf90386e9d64e831bd3546d5b75382af3a98741",
+   "parcellation/Schaefer100Parcels17Networks/fsLR/parc-Schaefer100Parcels17Networks_space-fsLR_hemi-R.label.gii.gz": "b9970140e81684aa0116e7e3a588ad78c6ef0f9f098f2af9de379984cb34bdc2",
+   "parcellation/Schaefer100Parcels17Networks/fsLR/parc-Schaefer100Parcels17Networks_space-fsLR_hemi-R.label.tsv": "7418b67c882271caf35766d89773d0062f6a25f0bd76d69dcbfdff805b23d981"
+  },
+  "key": "7cd3f01e800b5e6dcb78a522ca223d903a9c748eed29ad18a7a64fe91f7c5995",
+  "params": {
+   "alphas": [
+    0.0,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "n_grf": 10000,
+   "pad": 2,
+   "radius_mm": 45,
+   "sphere": "fsLR 32k L",
+   "version": 1
+  },
+  "script": "prep3_17_ref_grf-sphere.py"
+ },
+ "Schaefer100Parcels7Networks": {
+  "inputs": {
+   "parcellation/Schaefer100Parcels7Networks/fsLR/parc-Schaefer100Parcels7Networks_space-fsLR_hemi-L.label.gii.gz": "9137858e09b8e043a9e9f58907d7ec89521df0cfa30f2b8d7d27451f765e2908",
+   "parcellation/Schaefer100Parcels7Networks/fsLR/parc-Schaefer100Parcels7Networks_space-fsLR_hemi-L.label.tsv": "86a54e4c8f3717fdab12bd71e848bac33b68876f443bce32bab3b53c862e8c15",
+   "parcellation/Schaefer100Parcels7Networks/fsLR/parc-Schaefer100Parcels7Networks_space-fsLR_hemi-R.label.gii.gz": "bc6617535d04ea03dfe5cb62645b9c258d2e5dd8825552fd637e45f95c517b5f",
+   "parcellation/Schaefer100Parcels7Networks/fsLR/parc-Schaefer100Parcels7Networks_space-fsLR_hemi-R.label.tsv": "df0d9376bc5ad9201f2735d522d0e331808c2b79274061fc025639b97818c466"
+  },
+  "key": "f32af7658d5a689e04ae2942ca00c5152cb165d8edf7ac3571af69a5a2551703",
+  "params": {
+   "alphas": [
+    0.0,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "n_grf": 10000,
+   "pad": 2,
+   "radius_mm": 45,
+   "sphere": "fsLR 32k L",
+   "version": 1
+  },
+  "script": "prep3_17_ref_grf-sphere.py"
+ },
+ "Schaefer200Parcels17Networks": {
+  "inputs": {
+   "parcellation/Schaefer200Parcels17Networks/fsLR/parc-Schaefer200Parcels17Networks_space-fsLR_hemi-L.label.gii.gz": "b597d03b1bc8db6b3a9575ec06d57c696afe805e2035df981bfc834bb3ec27e0",
+   "parcellation/Schaefer200Parcels17Networks/fsLR/parc-Schaefer200Parcels17Networks_space-fsLR_hemi-L.label.tsv": "a3a4e99625d3b1a9c0054158bbcd983a1fd3694badedb16bcfa5065a6417167b",
+   "parcellation/Schaefer200Parcels17Networks/fsLR/parc-Schaefer200Parcels17Networks_space-fsLR_hemi-R.label.gii.gz": "d2daaeac30743772792654ef3bdb8b061be7210c43974a5defb969efaaf015ad",
+   "parcellation/Schaefer200Parcels17Networks/fsLR/parc-Schaefer200Parcels17Networks_space-fsLR_hemi-R.label.tsv": "1055ecdb5d188d0de35ad9ae01f18176c849ac0b672d6637b9b6e72ed0aa5eb0"
+  },
+  "key": "52efb1c9dbd65176b688e541cfc0ef2ebca0716ae705080e64c2261c9e153efe",
+  "params": {
+   "alphas": [
+    0.0,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "n_grf": 10000,
+   "pad": 2,
+   "radius_mm": 45,
+   "sphere": "fsLR 32k L",
+   "version": 1
+  },
+  "script": "prep3_17_ref_grf-sphere.py"
+ },
+ "Schaefer200Parcels7Networks": {
+  "inputs": {
+   "parcellation/Schaefer200Parcels7Networks/fsLR/parc-Schaefer200Parcels7Networks_space-fsLR_hemi-L.label.gii.gz": "f2edef6231b76f32f6ed084378c2513c258cca8a3635e04fbe7e33e7767aa4b9",
+   "parcellation/Schaefer200Parcels7Networks/fsLR/parc-Schaefer200Parcels7Networks_space-fsLR_hemi-L.label.tsv": "16729b534dd302d699e3bdb6923062cd93f18c3aec50345649a8371acbadd03e",
+   "parcellation/Schaefer200Parcels7Networks/fsLR/parc-Schaefer200Parcels7Networks_space-fsLR_hemi-R.label.gii.gz": "b897117c536a16d9bffb931fd9e16b3212d4ebfbf42e8536527d33d0fae08118",
+   "parcellation/Schaefer200Parcels7Networks/fsLR/parc-Schaefer200Parcels7Networks_space-fsLR_hemi-R.label.tsv": "77eba119fb1c8cac07db090aa9845fb629323beccd165834ebe196a57cbab615"
+  },
+  "key": "0971bcac365bd242221ac7a0ff648ad9f30df1cd21ea95b8f2173a7f9a0edd76",
+  "params": {
+   "alphas": [
+    0.0,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "n_grf": 10000,
+   "pad": 2,
+   "radius_mm": 45,
+   "sphere": "fsLR 32k L",
+   "version": 1
+  },
+  "script": "prep3_17_ref_grf-sphere.py"
+ },
+ "Schaefer400Parcels17Networks": {
+  "inputs": {
+   "parcellation/Schaefer400Parcels17Networks/fsLR/parc-Schaefer400Parcels17Networks_space-fsLR_hemi-L.label.gii.gz": "c22e1dd8c5ebb5caa3a0bb8180d1a03359b16b34250fe9f60159f2ffde6b2ebb",
+   "parcellation/Schaefer400Parcels17Networks/fsLR/parc-Schaefer400Parcels17Networks_space-fsLR_hemi-L.label.tsv": "92f83ec99e4b98dd1d8dbc175c2c517bd71b18ae7052ef4b1d836388f579fe98",
+   "parcellation/Schaefer400Parcels17Networks/fsLR/parc-Schaefer400Parcels17Networks_space-fsLR_hemi-R.label.gii.gz": "a40aaf6fa249aeec38650f110c74327616dcf389aacbdd7c281a88f88f7b03b1",
+   "parcellation/Schaefer400Parcels17Networks/fsLR/parc-Schaefer400Parcels17Networks_space-fsLR_hemi-R.label.tsv": "74c4e29d0ab2178d1f51986b3cb9eeecd04769c6c8e7f56cfee4971a71fbb9a4"
+  },
+  "key": "df99a4f966bdee0e2944022ecdd5b532b87dd36f472880724efb21d7e0b54c49",
+  "params": {
+   "alphas": [
+    0.0,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "n_grf": 10000,
+   "pad": 2,
+   "radius_mm": 45,
+   "sphere": "fsLR 32k L",
+   "version": 1
+  },
+  "script": "prep3_17_ref_grf-sphere.py"
+ },
+ "Schaefer400Parcels7Networks": {
+  "inputs": {
+   "parcellation/Schaefer400Parcels7Networks/fsLR/parc-Schaefer400Parcels7Networks_space-fsLR_hemi-L.label.gii.gz": "d7e77bc065fa01c49d050080032797887f5a2c448d653f1d6f471cf6fe948913",
+   "parcellation/Schaefer400Parcels7Networks/fsLR/parc-Schaefer400Parcels7Networks_space-fsLR_hemi-L.label.tsv": "c174432acf92ea73b59c4fa4820c98583ddba2d8b48a84a2f4af9185b59b5e63",
+   "parcellation/Schaefer400Parcels7Networks/fsLR/parc-Schaefer400Parcels7Networks_space-fsLR_hemi-R.label.gii.gz": "dde9bb20ac4df639690746d49e6a67bee1145777934f58b167f6d43324c012f6",
+   "parcellation/Schaefer400Parcels7Networks/fsLR/parc-Schaefer400Parcels7Networks_space-fsLR_hemi-R.label.tsv": "693632429d6847d557d1f950f4c505310114e0d6fc9f690e84dc617e8740c309"
+  },
+  "key": "625dc8a6356ce1da984dc771843367409481774183813b905de8850b184bbd01",
+  "params": {
+   "alphas": [
+    0.0,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "n_grf": 10000,
+   "pad": 2,
+   "radius_mm": 45,
+   "sphere": "fsLR 32k L",
+   "version": 1
+  },
+  "script": "prep3_17_ref_grf-sphere.py"
+ },
+ "Yan100": {
+  "inputs": {
+   "parcellation/Yan100/fsLR/parc-Yan100_space-fsLR_hemi-L.label.gii.gz": "c1a3a9a044245a1185d937716ac112fe7b3077712cf773f4a5c0f4a61a0cf69f",
+   "parcellation/Yan100/fsLR/parc-Yan100_space-fsLR_hemi-L.label.tsv": "92a89c3a144e53845045a41c144e5a94582ce0c2c58f54308b671bef3587ab4a",
+   "parcellation/Yan100/fsLR/parc-Yan100_space-fsLR_hemi-R.label.gii.gz": "21f23a92cc3bfd2b4bf07caf247cc052ee42c543196984b849b48ee12dba2545",
+   "parcellation/Yan100/fsLR/parc-Yan100_space-fsLR_hemi-R.label.tsv": "0eaa6d6b863044410f6fd3ac18bd771c245c8d420449f5307eb409b20d63f9e0"
+  },
+  "key": "07f53dffd454cb01efea1872639e01416073049c9b72f51af635cb2ba983c276",
+  "params": {
+   "alphas": [
+    0.0,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "n_grf": 10000,
+   "pad": 2,
+   "radius_mm": 45,
+   "sphere": "fsLR 32k L",
+   "version": 1
+  },
+  "script": "prep3_17_ref_grf-sphere.py"
+ },
+ "Yan1000": {
+  "inputs": {
+   "parcellation/Yan1000/fsLR/parc-Yan1000_space-fsLR_hemi-L.label.gii.gz": "4af2c822641ce5278b9b1832462022fdb30aeebf685ebb661358de64d3c3dbb3",
+   "parcellation/Yan1000/fsLR/parc-Yan1000_space-fsLR_hemi-L.label.tsv": "7a2dc13642db42355a211662f15de6b569f6dc3afb9c9aa222499d35a0c78ccf",
+   "parcellation/Yan1000/fsLR/parc-Yan1000_space-fsLR_hemi-R.label.gii.gz": "5fc5e88c0a8aa291dd3f1212a9b327baf64c8eca53836cf1b2a2c0447110a2e0",
+   "parcellation/Yan1000/fsLR/parc-Yan1000_space-fsLR_hemi-R.label.tsv": "bb3aa4e3b57fdf4f75e8cf0129ac62a08e7e55c1b527dc20615692326f7c0038"
+  },
+  "key": "fd93c49a475d7f18e2c270cd320d9be07b7a0703f4c11749b3cb9bdaa19349cf",
+  "params": {
+   "alphas": [
+    0.0,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "n_grf": 10000,
+   "pad": 2,
+   "radius_mm": 45,
+   "sphere": "fsLR 32k L",
+   "version": 1
+  },
+  "script": "prep3_17_ref_grf-sphere.py"
+ },
+ "Yan200": {
+  "inputs": {
+   "parcellation/Yan200/fsLR/parc-Yan200_space-fsLR_hemi-L.label.gii.gz": "7b2c522b75f80ad9fe28b7c7c83e06b1a28616927113db86bfb45b05ee969cf2",
+   "parcellation/Yan200/fsLR/parc-Yan200_space-fsLR_hemi-L.label.tsv": "d06add4f5c4ecd525a1e725f781b149853b80a14d734097c9852580e1fc58014",
+   "parcellation/Yan200/fsLR/parc-Yan200_space-fsLR_hemi-R.label.gii.gz": "ec2046257742352dcbc84e06638f06e17a1b9f06585155a5a03e4941d3d95cdc",
+   "parcellation/Yan200/fsLR/parc-Yan200_space-fsLR_hemi-R.label.tsv": "5cdca9e812a3ddb6ffe3a823a937f3fce45406dd7bbefea46c3b908c8213fd8b"
+  },
+  "key": "5a20fc99a8ade86ae814e00d39084ebef401bedcef2301b309d0c946b27daa97",
+  "params": {
+   "alphas": [
+    0.0,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "n_grf": 10000,
+   "pad": 2,
+   "radius_mm": 45,
+   "sphere": "fsLR 32k L",
+   "version": 1
+  },
+  "script": "prep3_17_ref_grf-sphere.py"
+ },
+ "Yan400": {
+  "inputs": {
+   "parcellation/Yan400/fsLR/parc-Yan400_space-fsLR_hemi-L.label.gii.gz": "5c6d39b9f3f94e9135bed29fbaf947029db4449937c0209b08e4f59b47795a59",
+   "parcellation/Yan400/fsLR/parc-Yan400_space-fsLR_hemi-L.label.tsv": "dc2b34c71bc5d81489329b104fcaae250ffd0bb6478487f25a577610ff24ac4a",
+   "parcellation/Yan400/fsLR/parc-Yan400_space-fsLR_hemi-R.label.gii.gz": "a387e33d333f4f186ae1a3c54be70d54f63c55996134c7f778d0e37bbff710fd",
+   "parcellation/Yan400/fsLR/parc-Yan400_space-fsLR_hemi-R.label.tsv": "319cb0a62598625dfda32ed74a5b96592bd326a4fdcb38272488439437df2da8"
+  },
+  "key": "7eec2b09a07cfb37addea3eb40a2a556433000da971ab82111b1ce114950f594",
+  "params": {
+   "alphas": [
+    0.0,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "n_grf": 10000,
+   "pad": 2,
+   "radius_mm": 45,
+   "sphere": "fsLR 32k L",
+   "version": 1
+  },
+  "script": "prep3_17_ref_grf-sphere.py"
+ }
+}
