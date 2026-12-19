@@ -269,6 +269,10 @@ def _resolve_parc_spaces(parc_name: str, parc_dir: Path) -> dict:
                         hemi_entry[hemi] = {"host": "github-nispace", "remote": f"{rel_base}_hemi-{hemi}{ext}"}
                 if len(hemi_entry) == 2:
                     entry[ftype] = hemi_entry
+            # eigenstrapping operators: one file for both hemispheres
+            f = space_dir / f"{prefix}.eigen.npz"
+            if f.exists():
+                entry["eigenmat"] = {"host": "github-nispace", "remote": f"{rel_base}.eigen.npz"}
         else:
             for ftype, ext in [
                 ("map",     ".label.nii.gz"),

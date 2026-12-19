@@ -46,6 +46,21 @@
   },
   "script": "prep1_1_parc_distmat.py"
  },
+ "fsLR/eigen": {
+  "inputs": {
+   "parcellation/Schaefer1000Parcels17Networks/fsLR/parc-Schaefer1000Parcels17Networks_space-fsLR_hemi-L.label.gii.gz": "03e02dcc80dc88528e08107709c24bb139805a232da8fb469c0bfadc18b414bd",
+   "parcellation/Schaefer1000Parcels17Networks/fsLR/parc-Schaefer1000Parcels17Networks_space-fsLR_hemi-L.label.tsv": "ecefe9a446548b0801f48e6def73602bc85bc849eaed86862ba5f14fe4746bea",
+   "parcellation/Schaefer1000Parcels17Networks/fsLR/parc-Schaefer1000Parcels17Networks_space-fsLR_hemi-R.label.gii.gz": "d056d054a6309bc30fbeb184453e40c35621a61b9d20de4e5f88e678364c9023",
+   "parcellation/Schaefer1000Parcels17Networks/fsLR/parc-Schaefer1000Parcels17Networks_space-fsLR_hemi-R.label.tsv": "74f3b151080957575236bbf247faa1c1fbc9bed4658df91b5a819601d63a09ba"
+  },
+  "key": "f8f476c3f29afe3ab6f3babdfe4892ab540f9de2436e964992dfe4de132cafac",
+  "params": {
+   "dtype": "float32",
+   "n_modes": 1024,
+   "version": 1
+  },
+  "script": "prep1_3_parc_eigenmat.py"
+ },
  "fsLR/spin": {
   "inputs": {
    "parcellation/Schaefer1000Parcels17Networks/fsLR/parc-Schaefer1000Parcels17Networks_space-fsLR_hemi-L.label.gii.gz": "03e02dcc80dc88528e08107709c24bb139805a232da8fb469c0bfadc18b414bd",
@@ -78,6 +93,21 @@
    "version": 1
   },
   "script": "prep1_1_parc_distmat.py"
+ },
+ "fsaverage/eigen": {
+  "inputs": {
+   "parcellation/Schaefer1000Parcels17Networks/fsaverage/parc-Schaefer1000Parcels17Networks_space-fsaverage_hemi-L.label.gii.gz": "39f4d0c975d3b1b030d21efabf5a84a8acd4e4a1ec6e569365467618ed079371",
+   "parcellation/Schaefer1000Parcels17Networks/fsaverage/parc-Schaefer1000Parcels17Networks_space-fsaverage_hemi-L.label.tsv": "ecefe9a446548b0801f48e6def73602bc85bc849eaed86862ba5f14fe4746bea",
+   "parcellation/Schaefer1000Parcels17Networks/fsaverage/parc-Schaefer1000Parcels17Networks_space-fsaverage_hemi-R.label.gii.gz": "8a25c276fd974443084e7b4f383e592f3023f0bdf461b8085f8b95b05efc3c7d",
+   "parcellation/Schaefer1000Parcels17Networks/fsaverage/parc-Schaefer1000Parcels17Networks_space-fsaverage_hemi-R.label.tsv": "74f3b151080957575236bbf247faa1c1fbc9bed4658df91b5a819601d63a09ba"
+  },
+  "key": "39f29af437937018c7e1b46f28c68add5eae89fb8824f93f9f9683f41793773b",
+  "params": {
+   "dtype": "float32",
+   "n_modes": 1024,
+   "version": 1
+  },
+  "script": "prep1_3_parc_eigenmat.py"
  },
  "fsaverage/spin": {
   "inputs": {

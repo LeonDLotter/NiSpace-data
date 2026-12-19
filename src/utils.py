@@ -317,7 +317,7 @@ def parc_files(wd, parc_name, space, labels=True):
 
 
 def force_requested(scope):
-    """True if recomputation is forced for this scope (dataset name, "distmat", "spinmat")."""
+    """True if recomputation is forced for this scope (dataset name, "distmat", "spinmat", "eigenmat")."""
     value = os.environ.get("NISPACE_FORCE", "")
     for arg in sys.argv[1:]:
         if arg == "--force":

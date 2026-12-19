@@ -46,6 +46,21 @@
   },
   "script": "prep1_1_parc_distmat.py"
  },
+ "fsLR/eigen": {
+  "inputs": {
+   "parcellation/DesikanKillianyTourville/fsLR/parc-DesikanKillianyTourville_space-fsLR_hemi-L.label.gii.gz": "31cee50a8bbc51a934ba7401cfb2e425d7beaf8ec23d2315669b247af4609e98",
+   "parcellation/DesikanKillianyTourville/fsLR/parc-DesikanKillianyTourville_space-fsLR_hemi-L.label.tsv": "53c5e0c2f29ea717c3625a2b3483e3c46bb254fffdf6f3b2bfaeebe28296b2ab",
+   "parcellation/DesikanKillianyTourville/fsLR/parc-DesikanKillianyTourville_space-fsLR_hemi-R.label.gii.gz": "1d4238d81afdfe493d1c7dca2c1f994797af6dfcc84a05ab9cf8aa22944bedba",
+   "parcellation/DesikanKillianyTourville/fsLR/parc-DesikanKillianyTourville_space-fsLR_hemi-R.label.tsv": "346e908f9bf0953760835ee27a3783287dd3bdc51664a38c0ec1b9c4ccf2b163"
+  },
+  "key": "d8cba832d953f7d13a339aa25a45982e33e7ea8bd2a4af3df9a162b0eae2202c",
+  "params": {
+   "dtype": "float32",
+   "n_modes": 1024,
+   "version": 1
+  },
+  "script": "prep1_3_parc_eigenmat.py"
+ },
  "fsLR/spin": {
   "inputs": {
    "parcellation/DesikanKillianyTourville/fsLR/parc-DesikanKillianyTourville_space-fsLR_hemi-L.label.gii.gz": "31cee50a8bbc51a934ba7401cfb2e425d7beaf8ec23d2315669b247af4609e98",
@@ -78,6 +93,21 @@
    "version": 1
   },
   "script": "prep1_1_parc_distmat.py"
+ },
+ "fsaverage/eigen": {
+  "inputs": {
+   "parcellation/DesikanKillianyTourville/fsaverage/parc-DesikanKillianyTourville_space-fsaverage_hemi-L.label.gii.gz": "3b32f4bf8d76f9a2b923d5d6e0f242a58f0af1b38621e3820d61eb4c5ae52cea",
+   "parcellation/DesikanKillianyTourville/fsaverage/parc-DesikanKillianyTourville_space-fsaverage_hemi-L.label.tsv": "53c5e0c2f29ea717c3625a2b3483e3c46bb254fffdf6f3b2bfaeebe28296b2ab",
+   "parcellation/DesikanKillianyTourville/fsaverage/parc-DesikanKillianyTourville_space-fsaverage_hemi-R.label.gii.gz": "90215885dfe7168dc0833ff949a43c150533befb1e34f13617cb37bdac8e58b5",
+   "parcellation/DesikanKillianyTourville/fsaverage/parc-DesikanKillianyTourville_space-fsaverage_hemi-R.label.tsv": "346e908f9bf0953760835ee27a3783287dd3bdc51664a38c0ec1b9c4ccf2b163"
+  },
+  "key": "355a3eeaf65ab88036e95bc5a87f7c0cabb0f8fee88d6912d322b5b7abe0aaf6",
+  "params": {
+   "dtype": "float32",
+   "n_modes": 1024,
+   "version": 1
+  },
+  "script": "prep1_3_parc_eigenmat.py"
  },
  "fsaverage/spin": {
   "inputs": {

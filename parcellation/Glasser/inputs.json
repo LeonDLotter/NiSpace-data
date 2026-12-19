@@ -46,6 +46,21 @@
   },
   "script": "prep1_1_parc_distmat.py"
  },
+ "fsLR/eigen": {
+  "inputs": {
+   "parcellation/Glasser/fsLR/parc-Glasser_space-fsLR_hemi-L.label.gii.gz": "3408952d7f09f17eca883ebebe21a2943c59dc401c11762660ab61c484faf9c1",
+   "parcellation/Glasser/fsLR/parc-Glasser_space-fsLR_hemi-L.label.tsv": "195cfd651ce6578068742a0d2dc9a813584a9bb9e87531583d8ead2ee0bdb8d0",
+   "parcellation/Glasser/fsLR/parc-Glasser_space-fsLR_hemi-R.label.gii.gz": "fc9ef38091f378dce1bada93a7d6cf0e5f59fab667a8ff1a8ce31f22b55228ae",
+   "parcellation/Glasser/fsLR/parc-Glasser_space-fsLR_hemi-R.label.tsv": "c8bdeffc6f5b9c49a227991fd69a336eeb46f1c1b353609c0a048c97d9864d51"
+  },
+  "key": "361dc424bb610c72761e03d4096f464fcb1e12e1f1d9d766209fbd6644dee006",
+  "params": {
+   "dtype": "float32",
+   "n_modes": 1024,
+   "version": 1
+  },
+  "script": "prep1_3_parc_eigenmat.py"
+ },
  "fsLR/spin": {
   "inputs": {
    "parcellation/Glasser/fsLR/parc-Glasser_space-fsLR_hemi-L.label.gii.gz": "3408952d7f09f17eca883ebebe21a2943c59dc401c11762660ab61c484faf9c1",
@@ -78,6 +93,21 @@
    "version": 1
   },
   "script": "prep1_1_parc_distmat.py"
+ },
+ "fsaverage/eigen": {
+  "inputs": {
+   "parcellation/Glasser/fsaverage/parc-Glasser_space-fsaverage_hemi-L.label.gii.gz": "3e855c0ead7c383065117848641eb6fc10be601424bc354c44be59dc15416b5e",
+   "parcellation/Glasser/fsaverage/parc-Glasser_space-fsaverage_hemi-L.label.tsv": "195cfd651ce6578068742a0d2dc9a813584a9bb9e87531583d8ead2ee0bdb8d0",
+   "parcellation/Glasser/fsaverage/parc-Glasser_space-fsaverage_hemi-R.label.gii.gz": "e47b77e99f43a0f72f8114b0e13e777e2ae9f1dc95b7098e7e6b77f2ddee8379",
+   "parcellation/Glasser/fsaverage/parc-Glasser_space-fsaverage_hemi-R.label.tsv": "c8bdeffc6f5b9c49a227991fd69a336eeb46f1c1b353609c0a048c97d9864d51"
+  },
+  "key": "50f77205dfd3cf6cec872351e5e8146773ae1dffc4e431cf2aa425160b6abd2a",
+  "params": {
+   "dtype": "float32",
+   "n_modes": 1024,
+   "version": 1
+  },
+  "script": "prep1_3_parc_eigenmat.py"
  },
  "fsaverage/spin": {
   "inputs": {

@@ -46,6 +46,21 @@
   },
   "script": "prep1_1_parc_distmat.py"
  },
+ "fsLR/eigen": {
+  "inputs": {
+   "parcellation/Destrieux/fsLR/parc-Destrieux_space-fsLR_hemi-L.label.gii.gz": "161d8ea0d0835763cde69ea8c8ab143c1f89f6dfa6b91c468dab23d2925ae59b",
+   "parcellation/Destrieux/fsLR/parc-Destrieux_space-fsLR_hemi-L.label.tsv": "7febdbe7fb109046b517e6429504dd9f4768dcfb43254dc723369f34c1b9a23b",
+   "parcellation/Destrieux/fsLR/parc-Destrieux_space-fsLR_hemi-R.label.gii.gz": "6a937cd01514b438fe66585ec32f0ac36e341b1fb3a7dedf7749614e202446c1",
+   "parcellation/Destrieux/fsLR/parc-Destrieux_space-fsLR_hemi-R.label.tsv": "f7f09214eaf7d85550b7bd72ec327ceb98b3028faefc4250151ba444e0c913c2"
+  },
+  "key": "8e14087da05c6ad9e780ea86dcec53bdba34cb11dcc5bf450a414396e51231b4",
+  "params": {
+   "dtype": "float32",
+   "n_modes": 1024,
+   "version": 1
+  },
+  "script": "prep1_3_parc_eigenmat.py"
+ },
  "fsLR/spin": {
   "inputs": {
    "parcellation/Destrieux/fsLR/parc-Destrieux_space-fsLR_hemi-L.label.gii.gz": "161d8ea0d0835763cde69ea8c8ab143c1f89f6dfa6b91c468dab23d2925ae59b",
@@ -78,6 +93,21 @@
    "version": 1
   },
   "script": "prep1_1_parc_distmat.py"
+ },
+ "fsaverage/eigen": {
+  "inputs": {
+   "parcellation/Destrieux/fsaverage/parc-Destrieux_space-fsaverage_hemi-L.label.gii.gz": "44b97d1c8dbea54e8e2c3323a2284c266ebf960f3b27b139c348d9a94b6dd01a",
+   "parcellation/Destrieux/fsaverage/parc-Destrieux_space-fsaverage_hemi-L.label.tsv": "7febdbe7fb109046b517e6429504dd9f4768dcfb43254dc723369f34c1b9a23b",
+   "parcellation/Destrieux/fsaverage/parc-Destrieux_space-fsaverage_hemi-R.label.gii.gz": "3eeca35a198dc77960d273c2d4b5a8dbc14fbf3d813805e18fa846878797b3cc",
+   "parcellation/Destrieux/fsaverage/parc-Destrieux_space-fsaverage_hemi-R.label.tsv": "f7f09214eaf7d85550b7bd72ec327ceb98b3028faefc4250151ba444e0c913c2"
+  },
+  "key": "904fd2eb8a85813e55f90983e1400fa09667eca6d01591daadaf0fe7392551ff",
+  "params": {
+   "dtype": "float32",
+   "n_modes": 1024,
+   "version": 1
+  },
+  "script": "prep1_3_parc_eigenmat.py"
  },
  "fsaverage/spin": {
   "inputs": {

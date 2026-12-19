@@ -5,9 +5,9 @@ Usage:
     python src/workflows.py <workflow_name> [script_to_exclude ...] [--from <script>] [--force[=<scopes>]]
 
     --from <script>   start at this step (name with or without .py, or a unique prefix, e.g. prep3_12)
-    --force           recompute all parcellated tables and distance/spin matrices, even if their
+    --force           recompute all parcellated tables and distance/spin/eigen matrices, even if their
                       inputs are unchanged (see "input stamps" in src/utils.py)
-    --force=<scopes>  only for these comma-separated scopes: dataset names, distmat, spinmat
+    --force=<scopes>  only for these comma-separated scopes: dataset names, distmat, spinmat, eigenmat
                       (e.g. --force=mrna,grf). Without --force, only outputs whose inputs changed
                       are recomputed.
 
@@ -20,8 +20,8 @@ gets its own "update_<name>" workflow. Plotting (prep5_plots.py) runs after buil
 compiles the YAML sources that prep5_plots fetches parcellations from.
 
 Available workflows:
-    all                prep0_0..2 → prep1_0..2 → prep3_*_ref_* → prep4_example → build → plots (overwrite all)
-    new_parcellation   prep1_0..2 → prep3_*_ref_* → prep4_example → build → plots (overwrite all)
+    all                prep0_0..2 → prep1_0..3 → prep3_*_ref_* → prep4_example → build → plots (overwrite all)
+    new_parcellation   prep1_0..3 → prep3_*_ref_* → prep4_example → build → plots (overwrite all)
     new_template       prep0_0 → prep0_1
     new_transforms     prep0_2
     new_example        prep4_example
@@ -89,6 +89,7 @@ WORKFLOWS = {
         "prep1_0_parc.py",
         "prep1_1_parc_distmat.py",
         "prep1_2_parc_spinmat.py",
+        "prep1_3_parc_eigenmat.py",
         *REF_SCRIPTS.values(),
         "prep4_example.py",
         BUILD,
@@ -98,6 +99,7 @@ WORKFLOWS = {
         "prep1_0_parc.py",
         "prep1_1_parc_distmat.py",
         "prep1_2_parc_spinmat.py",
+        "prep1_3_parc_eigenmat.py",
         *REF_SCRIPTS.values(),
         "prep4_example.py",
         BUILD,

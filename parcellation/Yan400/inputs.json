@@ -46,6 +46,21 @@
   },
   "script": "prep1_1_parc_distmat.py"
  },
+ "fsLR/eigen": {
+  "inputs": {
+   "parcellation/Yan400/fsLR/parc-Yan400_space-fsLR_hemi-L.label.gii.gz": "5c6d39b9f3f94e9135bed29fbaf947029db4449937c0209b08e4f59b47795a59",
+   "parcellation/Yan400/fsLR/parc-Yan400_space-fsLR_hemi-L.label.tsv": "dc2b34c71bc5d81489329b104fcaae250ffd0bb6478487f25a577610ff24ac4a",
+   "parcellation/Yan400/fsLR/parc-Yan400_space-fsLR_hemi-R.label.gii.gz": "a387e33d333f4f186ae1a3c54be70d54f63c55996134c7f778d0e37bbff710fd",
+   "parcellation/Yan400/fsLR/parc-Yan400_space-fsLR_hemi-R.label.tsv": "319cb0a62598625dfda32ed74a5b96592bd326a4fdcb38272488439437df2da8"
+  },
+  "key": "57982946999b3f7ce6978b30d340538ecdb4cd91e1c3217c8c4e3213cd15e999",
+  "params": {
+   "dtype": "float32",
+   "n_modes": 1024,
+   "version": 1
+  },
+  "script": "prep1_3_parc_eigenmat.py"
+ },
  "fsLR/spin": {
   "inputs": {
    "parcellation/Yan400/fsLR/parc-Yan400_space-fsLR_hemi-L.label.gii.gz": "5c6d39b9f3f94e9135bed29fbaf947029db4449937c0209b08e4f59b47795a59",
@@ -78,6 +93,21 @@
    "version": 1
   },
   "script": "prep1_1_parc_distmat.py"
+ },
+ "fsaverage/eigen": {
+  "inputs": {
+   "parcellation/Yan400/fsaverage/parc-Yan400_space-fsaverage_hemi-L.label.gii.gz": "6e44c8babd55df5badfd35995dc3e7c179dbefae629c676ade174006a2b63adc",
+   "parcellation/Yan400/fsaverage/parc-Yan400_space-fsaverage_hemi-L.label.tsv": "dc2b34c71bc5d81489329b104fcaae250ffd0bb6478487f25a577610ff24ac4a",
+   "parcellation/Yan400/fsaverage/parc-Yan400_space-fsaverage_hemi-R.label.gii.gz": "7e6546cac3997933a25efc012cd95cd335c128499432ed81eb6803068822bce8",
+   "parcellation/Yan400/fsaverage/parc-Yan400_space-fsaverage_hemi-R.label.tsv": "319cb0a62598625dfda32ed74a5b96592bd326a4fdcb38272488439437df2da8"
+  },
+  "key": "c835eb75ba63da237a254d3610b19713f798f56285abb85ce418182929bae540",
+  "params": {
+   "dtype": "float32",
+   "n_modes": 1024,
+   "version": 1
+  },
+  "script": "prep1_3_parc_eigenmat.py"
  },
  "fsaverage/spin": {
   "inputs": {

@@ -46,6 +46,21 @@
   },
   "script": "prep1_1_parc_distmat.py"
  },
+ "fsLR/eigen": {
+  "inputs": {
+   "parcellation/BrainnetomeCortical/fsLR/parc-BrainnetomeCortical_space-fsLR_hemi-L.label.gii.gz": "71a6f9081386dfb11c9ea111e5aa7fc21bb7799245384c6d01cf144acabcb627",
+   "parcellation/BrainnetomeCortical/fsLR/parc-BrainnetomeCortical_space-fsLR_hemi-L.label.tsv": "fa88577b4cc4ae952525c48ddbe9524254fe9c9a918ca1d1aa4c024899db098e",
+   "parcellation/BrainnetomeCortical/fsLR/parc-BrainnetomeCortical_space-fsLR_hemi-R.label.gii.gz": "be29482bd437f87aeb28dd75c1ecb27cf000162cc39f454586819e91826b99d2",
+   "parcellation/BrainnetomeCortical/fsLR/parc-BrainnetomeCortical_space-fsLR_hemi-R.label.tsv": "9a3ed72b0265f888427e7059629a90f9efaf3d18ac021b4af9a008f56d726a2c"
+  },
+  "key": "fc6f88ac98b4f7bc888b715684a8a2a54a839129f27504c189ba71876c70ffa5",
+  "params": {
+   "dtype": "float32",
+   "n_modes": 1024,
+   "version": 1
+  },
+  "script": "prep1_3_parc_eigenmat.py"
+ },
  "fsLR/spin": {
   "inputs": {
    "parcellation/BrainnetomeCortical/fsLR/parc-BrainnetomeCortical_space-fsLR_hemi-L.label.gii.gz": "71a6f9081386dfb11c9ea111e5aa7fc21bb7799245384c6d01cf144acabcb627",
@@ -78,6 +93,21 @@
    "version": 1
   },
   "script": "prep1_1_parc_distmat.py"
+ },
+ "fsaverage/eigen": {
+  "inputs": {
+   "parcellation/BrainnetomeCortical/fsaverage/parc-BrainnetomeCortical_space-fsaverage_hemi-L.label.gii.gz": "8e58d871d3b55411f7ac4e091cf741ed5e4f3cfe3d684e59fcc2a56dec212cf5",
+   "parcellation/BrainnetomeCortical/fsaverage/parc-BrainnetomeCortical_space-fsaverage_hemi-L.label.tsv": "fa88577b4cc4ae952525c48ddbe9524254fe9c9a918ca1d1aa4c024899db098e",
+   "parcellation/BrainnetomeCortical/fsaverage/parc-BrainnetomeCortical_space-fsaverage_hemi-R.label.gii.gz": "80652a5402c66ebf21ee90c61cf6c3ae02f64dc63041d1543a5862e095e72a1d",
+   "parcellation/BrainnetomeCortical/fsaverage/parc-BrainnetomeCortical_space-fsaverage_hemi-R.label.tsv": "9a3ed72b0265f888427e7059629a90f9efaf3d18ac021b4af9a008f56d726a2c"
+  },
+  "key": "b954bd918481194a2e29a3f3d91868b1d66cd5e7728d9503750788761d9f0c39",
+  "params": {
+   "dtype": "float32",
+   "n_modes": 1024,
+   "version": 1
+  },
+  "script": "prep1_3_parc_eigenmat.py"
  },
  "fsaverage/spin": {
   "inputs": {

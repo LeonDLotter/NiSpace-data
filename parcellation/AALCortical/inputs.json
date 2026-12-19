@@ -46,6 +46,21 @@
   },
   "script": "prep1_1_parc_distmat.py"
  },
+ "fsLR/eigen": {
+  "inputs": {
+   "parcellation/AALCortical/fsLR/parc-AALCortical_space-fsLR_hemi-L.label.gii.gz": "67b36a2effe8c30f601ab1cb19ac497eb3720cabd8f7904f8495058fca6a26ef",
+   "parcellation/AALCortical/fsLR/parc-AALCortical_space-fsLR_hemi-L.label.tsv": "4f84faa52f1e92ccafc644522c625d7997b195cfea2a65bffffc951e76ecedcf",
+   "parcellation/AALCortical/fsLR/parc-AALCortical_space-fsLR_hemi-R.label.gii.gz": "66f70962b483b7d3a4e8825fb1a3e22941cba2b4ad70144b89606499f1df84b0",
+   "parcellation/AALCortical/fsLR/parc-AALCortical_space-fsLR_hemi-R.label.tsv": "200fb20f68145c4224fea4b2317d20f4329880b42a3dc8188dc920514655315c"
+  },
+  "key": "38d26651920034e77a9f33e84c6c1da9acf3e83c70312df718207f3bcd47a841",
+  "params": {
+   "dtype": "float32",
+   "n_modes": 1024,
+   "version": 1
+  },
+  "script": "prep1_3_parc_eigenmat.py"
+ },
  "fsLR/spin": {
   "inputs": {
    "parcellation/AALCortical/fsLR/parc-AALCortical_space-fsLR_hemi-L.label.gii.gz": "67b36a2effe8c30f601ab1cb19ac497eb3720cabd8f7904f8495058fca6a26ef",
@@ -78,6 +93,21 @@
    "version": 1
   },
   "script": "prep1_1_parc_distmat.py"
+ },
+ "fsaverage/eigen": {
+  "inputs": {
+   "parcellation/AALCortical/fsaverage/parc-AALCortical_space-fsaverage_hemi-L.label.gii.gz": "89c647a06b719c8056c795f2f9e1d33945060c0aa00a446bc524842d6e954ca6",
+   "parcellation/AALCortical/fsaverage/parc-AALCortical_space-fsaverage_hemi-L.label.tsv": "4f84faa52f1e92ccafc644522c625d7997b195cfea2a65bffffc951e76ecedcf",
+   "parcellation/AALCortical/fsaverage/parc-AALCortical_space-fsaverage_hemi-R.label.gii.gz": "559ab29cdc78720cc1f8e6203f1431aa1fc61b81cceba5c16132d66e86694e9d",
+   "parcellation/AALCortical/fsaverage/parc-AALCortical_space-fsaverage_hemi-R.label.tsv": "200fb20f68145c4224fea4b2317d20f4329880b42a3dc8188dc920514655315c"
+  },
+  "key": "f2d74ad706d95630246063840229a42e3f9b514c76f51393d4b2c2b6ec3fa914",
+  "params": {
+   "dtype": "float32",
+   "n_modes": 1024,
+   "version": 1
+  },
+  "script": "prep1_3_parc_eigenmat.py"
  },
  "fsaverage/spin": {
   "inputs": {

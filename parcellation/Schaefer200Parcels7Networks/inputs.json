@@ -46,6 +46,21 @@
   },
   "script": "prep1_1_parc_distmat.py"
  },
+ "fsLR/eigen": {
+  "inputs": {
+   "parcellation/Schaefer200Parcels7Networks/fsLR/parc-Schaefer200Parcels7Networks_space-fsLR_hemi-L.label.gii.gz": "f2edef6231b76f32f6ed084378c2513c258cca8a3635e04fbe7e33e7767aa4b9",
+   "parcellation/Schaefer200Parcels7Networks/fsLR/parc-Schaefer200Parcels7Networks_space-fsLR_hemi-L.label.tsv": "16729b534dd302d699e3bdb6923062cd93f18c3aec50345649a8371acbadd03e",
+   "parcellation/Schaefer200Parcels7Networks/fsLR/parc-Schaefer200Parcels7Networks_space-fsLR_hemi-R.label.gii.gz": "b897117c536a16d9bffb931fd9e16b3212d4ebfbf42e8536527d33d0fae08118",
+   "parcellation/Schaefer200Parcels7Networks/fsLR/parc-Schaefer200Parcels7Networks_space-fsLR_hemi-R.label.tsv": "77eba119fb1c8cac07db090aa9845fb629323beccd165834ebe196a57cbab615"
+  },
+  "key": "b93d0e96d0be252ab7072f7c83b22a18a8c9ca82687ba363f82f4d944a4352ff",
+  "params": {
+   "dtype": "float32",
+   "n_modes": 1024,
+   "version": 1
+  },
+  "script": "prep1_3_parc_eigenmat.py"
+ },
  "fsLR/spin": {
   "inputs": {
    "parcellation/Schaefer200Parcels7Networks/fsLR/parc-Schaefer200Parcels7Networks_space-fsLR_hemi-L.label.gii.gz": "f2edef6231b76f32f6ed084378c2513c258cca8a3635e04fbe7e33e7767aa4b9",
@@ -78,6 +93,21 @@
    "version": 1
   },
   "script": "prep1_1_parc_distmat.py"
+ },
+ "fsaverage/eigen": {
+  "inputs": {
+   "parcellation/Schaefer200Parcels7Networks/fsaverage/parc-Schaefer200Parcels7Networks_space-fsaverage_hemi-L.label.gii.gz": "7114581e68744c735630e24aaa72c1c96d85cce68d0e7af80a133108ad098b35",
+   "parcellation/Schaefer200Parcels7Networks/fsaverage/parc-Schaefer200Parcels7Networks_space-fsaverage_hemi-L.label.tsv": "16729b534dd302d699e3bdb6923062cd93f18c3aec50345649a8371acbadd03e",
+   "parcellation/Schaefer200Parcels7Networks/fsaverage/parc-Schaefer200Parcels7Networks_space-fsaverage_hemi-R.label.gii.gz": "5e3349b8dfd264ef6a12e471176a303a4b15706d08d68b493e28832ad6fd63e9",
+   "parcellation/Schaefer200Parcels7Networks/fsaverage/parc-Schaefer200Parcels7Networks_space-fsaverage_hemi-R.label.tsv": "77eba119fb1c8cac07db090aa9845fb629323beccd165834ebe196a57cbab615"
+  },
+  "key": "cac51247c4bc41898c0516c0e44a000203f3e6392e21861f4be4e0d5307d9fab",
+  "params": {
+   "dtype": "float32",
+   "n_modes": 1024,
+   "version": 1
+  },
+  "script": "prep1_3_parc_eigenmat.py"
  },
  "fsaverage/spin": {
   "inputs": {
