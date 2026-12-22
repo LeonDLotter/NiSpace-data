@@ -132,14 +132,9 @@ PLOT_TAB_SELECTION = {
     "mrna": ["PVALB", "SST", "VIP", "SLC17A7", "HTR2A", "MAOA"],
     "magicc": ["PVALB", "SST", "VIP", "SLC17A7", "HTR2A", "MAOA"],
     "neurosynth": ["attention", "memory", "language", "pain", "reward", "motion"],
-    "grf": [
-        "alpha-0.0_seed-0000",
-        "alpha-1.0_seed-0000",
-        "alpha-3.0_seed-0000",
-        "alpha-0.0_seed-0500",
-        "alpha-1.0_seed-0500",
-        "alpha-3.0_seed-0500",
-    ],
+    # low to high smoothness (alpha 0.2 / fwhm 2 mm ... alpha 4.4 / fwhm 57 mm), mostly symmetric
+    "grf": ["grf-38490", "grf-10238", "grf-25843", "grf-30923", "grf-26607", "grf-31103"],
+    "grf-whitenoise": ["grf-00000", "grf-00001", "grf-00002", "grf-00003", "grf-00004", "grf-00005"],
     "enigmaarea": [
         "dx-mdd_age-adult_pub-schmaal2017",
         "dx-adhd_age-allages_pub-hoogman2019",
@@ -174,6 +169,7 @@ PLOT_CMAP = {
     "magicc": "viridis",
     "neurosynth": "crest",
     "grf": "mako",
+    "grf-whitenoise": "mako",
     "enigmaarea": "RdBu_r",
     "enigmathick": "RdBu_r",
     "hcptask": "RdBu_r",
@@ -191,6 +187,7 @@ TAB_PARC = {
     "mrna": "Yan200+TianS3",
     "neurosynth": "Yan1000+TianS3",
     "grf": "Yan1000+TianS3",
+    "grf-whitenoise": "Yan1000+TianS3",
     "magicc": "Yan1000",
     "enigmaarea": "DesikanKilliany",
     "enigmathick": "DesikanKilliany",

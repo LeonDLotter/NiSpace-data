@@ -2,810 +2,432 @@
  "AALCortical": {
   "inputs": {
    "parcellation/AALCortical/MNI152NLin6Asym/parc-AALCortical_space-MNI152NLin6Asym.label.nii.gz": "539b97ff5a297d86f531d34be42a02462ee340b72131ee9253728b16de3d8277",
-   "parcellation/AALCortical/MNI152NLin6Asym/parc-AALCortical_space-MNI152NLin6Asym.label.tsv": "7a0149aedcecbe50798bce7a54e27b49a1e8758ea4b6eb3734f6e4b15cf43dd3"
+   "parcellation/AALCortical/MNI152NLin6Asym/parc-AALCortical_space-MNI152NLin6Asym.label.tsv": "7a0149aedcecbe50798bce7a54e27b49a1e8758ea4b6eb3734f6e4b15cf43dd3",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "f3461b3074baa1b5f7662aec71e78976070d7d91e6f2c43a0c57147c1244bb1b",
+  "key": "c601dbb9634933f9ca66f70420ff310ed4e6361ff40b162db218fb532793247f",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "AALSubcortical": {
   "inputs": {
    "parcellation/AALSubcortical/MNI152NLin6Asym/parc-AALSubcortical_space-MNI152NLin6Asym.label.nii.gz": "0f7e1af0cccd499330405d52ef06279ca66d1f1d640c4fd92e39270aab520623",
-   "parcellation/AALSubcortical/MNI152NLin6Asym/parc-AALSubcortical_space-MNI152NLin6Asym.label.tsv": "c9c480bcf27ec112bf8c584c0032565127afb192fed09fcc99f704ba9e0686ed"
+   "parcellation/AALSubcortical/MNI152NLin6Asym/parc-AALSubcortical_space-MNI152NLin6Asym.label.tsv": "c9c480bcf27ec112bf8c584c0032565127afb192fed09fcc99f704ba9e0686ed",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "dcd34444dab3a2dcce6997eaa023f8bdbdf54f157c28c6736b752304c8e88670",
+  "key": "9476df158959a5c6fa34aa7aff26238424af7a3e11b8421713ca3ef5fd0bb615",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "Aseg": {
   "inputs": {
    "parcellation/Aseg/MNI152NLin6Asym/parc-Aseg_space-MNI152NLin6Asym.label.nii.gz": "5fc1bac02b381fd1c4d3a35184a8d4e9324d8af50ddee99a57698edaa05731f3",
-   "parcellation/Aseg/MNI152NLin6Asym/parc-Aseg_space-MNI152NLin6Asym.label.tsv": "3d36ca30f1c8236b3fcd5856082be4661e36e400f501b6d5c8acb32a7eb52508"
+   "parcellation/Aseg/MNI152NLin6Asym/parc-Aseg_space-MNI152NLin6Asym.label.tsv": "3d36ca30f1c8236b3fcd5856082be4661e36e400f501b6d5c8acb32a7eb52508",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "fa136bbe83062dd22e7c555efc6f03a20018a56ae42039b3003fb9dbada52240",
+  "key": "7285f5a4f13adb41be2fcf434f1b3d5aba61111d7c3016f1942a7a2da2df0f7b",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "BrainnetomeCortical": {
   "inputs": {
    "parcellation/BrainnetomeCortical/MNI152NLin6Asym/parc-BrainnetomeCortical_space-MNI152NLin6Asym.label.nii.gz": "5d4bb05331d18c60b5ec88d88a645535c663db3002769bf0628c118cd7cb7b6e",
-   "parcellation/BrainnetomeCortical/MNI152NLin6Asym/parc-BrainnetomeCortical_space-MNI152NLin6Asym.label.tsv": "d552f69668a27c58bd1b95bf99f6e03a0bea4ba4a5128e6546a6dde68ed0f676"
+   "parcellation/BrainnetomeCortical/MNI152NLin6Asym/parc-BrainnetomeCortical_space-MNI152NLin6Asym.label.tsv": "d552f69668a27c58bd1b95bf99f6e03a0bea4ba4a5128e6546a6dde68ed0f676",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "fb6cb43e84dd45331e251087a836a00d184a639688348b4b6f9fe8f343932267",
+  "key": "7571a31e4d29ca13f71bf0690c0ed2608126433254d887270aa633ba01bb39c7",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "BrainnetomeSubcortical": {
   "inputs": {
    "parcellation/BrainnetomeSubcortical/MNI152NLin6Asym/parc-BrainnetomeSubcortical_space-MNI152NLin6Asym.label.nii.gz": "2b3ed8af1abf1cb728763dab1deb89bedb2d6cdb7daa5062480785a76946d1bd",
-   "parcellation/BrainnetomeSubcortical/MNI152NLin6Asym/parc-BrainnetomeSubcortical_space-MNI152NLin6Asym.label.tsv": "1e1f65500f1bc0690841e681b9f228316ff33ef805a531e24ec86fa6b78c1945"
+   "parcellation/BrainnetomeSubcortical/MNI152NLin6Asym/parc-BrainnetomeSubcortical_space-MNI152NLin6Asym.label.tsv": "1e1f65500f1bc0690841e681b9f228316ff33ef805a531e24ec86fa6b78c1945",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "fafa0d52587cbdc245dcf56226adb7f988377dd549a7e74cd8c09441f8bd6e04",
+  "key": "fac379524123c9ba04231a37e5435f52de894ca949f8f9e9556b8d70629937af",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "DesikanKilliany": {
   "inputs": {
    "parcellation/DesikanKilliany/MNI152NLin6Asym/parc-DesikanKilliany_space-MNI152NLin6Asym.label.nii.gz": "c2059247e177500d1efb401014a12148b3c99b7219e7475cf194940178129cc9",
-   "parcellation/DesikanKilliany/MNI152NLin6Asym/parc-DesikanKilliany_space-MNI152NLin6Asym.label.tsv": "113f2c568ae05b50182e09e1aadfc544943828ec545955b738ef2b3b0e3bb0fe"
+   "parcellation/DesikanKilliany/MNI152NLin6Asym/parc-DesikanKilliany_space-MNI152NLin6Asym.label.tsv": "113f2c568ae05b50182e09e1aadfc544943828ec545955b738ef2b3b0e3bb0fe",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "14429e92669bfdb7b56d272ba08b5da59e793765c019795c668aa6c11da59406",
+  "key": "965434acf0ae7196d9493b22cc04965f8181e6ecf193d7440f59a2e4ca6e3b37",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "DesikanKillianyTourville": {
   "inputs": {
    "parcellation/DesikanKillianyTourville/MNI152NLin6Asym/parc-DesikanKillianyTourville_space-MNI152NLin6Asym.label.nii.gz": "bc8e480e7cc1e076c7773eb677194c7907f088bbe0ef1fcd80627baf7315fb4d",
-   "parcellation/DesikanKillianyTourville/MNI152NLin6Asym/parc-DesikanKillianyTourville_space-MNI152NLin6Asym.label.tsv": "40ff112782d1634e7f563ec1c65fe56dd77a55d789f0294f62b6e0b9c0864d71"
+   "parcellation/DesikanKillianyTourville/MNI152NLin6Asym/parc-DesikanKillianyTourville_space-MNI152NLin6Asym.label.tsv": "40ff112782d1634e7f563ec1c65fe56dd77a55d789f0294f62b6e0b9c0864d71",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "4393e969ee373940f0476986d8c38f826f284a924f6f54e0448628f221124d61",
+  "key": "50d25729f0c458c3a3378049f52d8fb37c7623deab66b78ebfc2275b2e23c80c",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "Destrieux": {
   "inputs": {
    "parcellation/Destrieux/MNI152NLin6Asym/parc-Destrieux_space-MNI152NLin6Asym.label.nii.gz": "8dec262679fd740138cec14dc6f94172c0e953b14429cd5ed80b94351b1896b2",
-   "parcellation/Destrieux/MNI152NLin6Asym/parc-Destrieux_space-MNI152NLin6Asym.label.tsv": "a845e9841c517e359f0d3c2061bc517310cbebea8f010eca4fee4377896bd7ed"
+   "parcellation/Destrieux/MNI152NLin6Asym/parc-Destrieux_space-MNI152NLin6Asym.label.tsv": "a845e9841c517e359f0d3c2061bc517310cbebea8f010eca4fee4377896bd7ed",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "0e7af7f9df1533bfb276492a8501050e94f581db3691fa52f69d0d16c0425942",
+  "key": "6390e0337df1aaeac55e26c40da0491b67f4a31161a3c4afb8133cdcf8789da0",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "Glasser": {
   "inputs": {
    "parcellation/Glasser/MNI152NLin6Asym/parc-Glasser_space-MNI152NLin6Asym.label.nii.gz": "bb362a1301f255f6ce4e5477f31179d5d659116851d8c0960aa67230ce998d2d",
-   "parcellation/Glasser/MNI152NLin6Asym/parc-Glasser_space-MNI152NLin6Asym.label.tsv": "7dba69f93ddea70460d61856422f2a6de5e6a807c625aa5c372eda5f4ed8cea4"
+   "parcellation/Glasser/MNI152NLin6Asym/parc-Glasser_space-MNI152NLin6Asym.label.tsv": "7dba69f93ddea70460d61856422f2a6de5e6a807c625aa5c372eda5f4ed8cea4",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "8e29dbe307fbcc71709e7808ae6a8feba713f91b8d2f11cb81f415557782797d",
+  "key": "02e2eb67d485307982d57dae5855569659a0cd4a3061270ca25949b7b50c8a0e",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "HarvardOxfordCortical": {
   "inputs": {
    "parcellation/HarvardOxfordCortical/MNI152NLin6Asym/parc-HarvardOxfordCortical_space-MNI152NLin6Asym.label.nii.gz": "ebcb126c4d0aaf58cf33b588d376df3435836587cf5fc14005502aa33f062be2",
-   "parcellation/HarvardOxfordCortical/MNI152NLin6Asym/parc-HarvardOxfordCortical_space-MNI152NLin6Asym.label.tsv": "c8c34e32b05d60f9d33b84814569c9dd6743b7cfd2d0d2b7a7913b218bfa4063"
+   "parcellation/HarvardOxfordCortical/MNI152NLin6Asym/parc-HarvardOxfordCortical_space-MNI152NLin6Asym.label.tsv": "c8c34e32b05d60f9d33b84814569c9dd6743b7cfd2d0d2b7a7913b218bfa4063",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "2e145aebc8835fe958019858b57ed85e756dd62acb9f0fdef23b007241daf2d4",
+  "key": "6106403601705e6b859449bfdd0269c079da6ca670817fa8cc3301664e410ac1",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "HarvardOxfordSubcortical": {
   "inputs": {
    "parcellation/HarvardOxfordSubcortical/MNI152NLin6Asym/parc-HarvardOxfordSubcortical_space-MNI152NLin6Asym.label.nii.gz": "1369dfafbe915d6aeea9ee3d431be47023e5895c0a4ebe3741cbb0216c3ed9b6",
-   "parcellation/HarvardOxfordSubcortical/MNI152NLin6Asym/parc-HarvardOxfordSubcortical_space-MNI152NLin6Asym.label.tsv": "c20aee7766081dc3a84eb47402bdaec946e87689d0fb2887038183a61191a662"
+   "parcellation/HarvardOxfordSubcortical/MNI152NLin6Asym/parc-HarvardOxfordSubcortical_space-MNI152NLin6Asym.label.tsv": "c20aee7766081dc3a84eb47402bdaec946e87689d0fb2887038183a61191a662",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "8f4408c0eb65a276fcaba92bb7468e16b5d3ea16f5a02d0ecad29cd37e0c60e5",
+  "key": "545f257301733c7a3bc7eea82126068e43fa9c9bb8adef7570dd5188ed12fcdd",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "Schaefer1000Parcels17Networks": {
   "inputs": {
    "parcellation/Schaefer1000Parcels17Networks/MNI152NLin6Asym/parc-Schaefer1000Parcels17Networks_space-MNI152NLin6Asym.label.nii.gz": "90820b09cae6f8186f28a7156f07685c8cd74ca15e5998c9d4c7446222f714da",
-   "parcellation/Schaefer1000Parcels17Networks/MNI152NLin6Asym/parc-Schaefer1000Parcels17Networks_space-MNI152NLin6Asym.label.tsv": "610763a23b877edd8fb485541a62e8262154eea0b400e9db4b38a9eb662bd975"
+   "parcellation/Schaefer1000Parcels17Networks/MNI152NLin6Asym/parc-Schaefer1000Parcels17Networks_space-MNI152NLin6Asym.label.tsv": "610763a23b877edd8fb485541a62e8262154eea0b400e9db4b38a9eb662bd975",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "2f9cd59db4b4b91ccb3ba9e0f399f1fc3975b814310291bc58dad3e70eba4d6f",
+  "key": "8eca2f194527f1845bb53eaad2da8120738adc9eba8751b9d1c0d08bd1c0a660",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "Schaefer1000Parcels7Networks": {
   "inputs": {
    "parcellation/Schaefer1000Parcels7Networks/MNI152NLin6Asym/parc-Schaefer1000Parcels7Networks_space-MNI152NLin6Asym.label.nii.gz": "90f400612a9c1ede09cdeb361411f65ad04493943c4cb567ac0c3ba30316e7b1",
-   "parcellation/Schaefer1000Parcels7Networks/MNI152NLin6Asym/parc-Schaefer1000Parcels7Networks_space-MNI152NLin6Asym.label.tsv": "fbc9c77c1e9e981ba8a2b0e4682485933d1b113eb92b949a13b9e0b3560c4211"
+   "parcellation/Schaefer1000Parcels7Networks/MNI152NLin6Asym/parc-Schaefer1000Parcels7Networks_space-MNI152NLin6Asym.label.tsv": "fbc9c77c1e9e981ba8a2b0e4682485933d1b113eb92b949a13b9e0b3560c4211",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "283ccb1388197a0333c956ffd20ec9e896eda4cba9806e1b981ce3f094392b68",
+  "key": "2904c9b0be98783d9932f291daaa35d54b52c8a998e1625258d671aeea7975ee",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "Schaefer100Parcels17Networks": {
   "inputs": {
    "parcellation/Schaefer100Parcels17Networks/MNI152NLin6Asym/parc-Schaefer100Parcels17Networks_space-MNI152NLin6Asym.label.nii.gz": "7f2570ff8a480218ce2f7c3703f8667f02f8c5cf7cb077953a1274ee1be2e0d1",
-   "parcellation/Schaefer100Parcels17Networks/MNI152NLin6Asym/parc-Schaefer100Parcels17Networks_space-MNI152NLin6Asym.label.tsv": "0a4c8bc226e2b38b04be0d75338fcd88c4489baca6904c862d7406453a47c2b2"
+   "parcellation/Schaefer100Parcels17Networks/MNI152NLin6Asym/parc-Schaefer100Parcels17Networks_space-MNI152NLin6Asym.label.tsv": "0a4c8bc226e2b38b04be0d75338fcd88c4489baca6904c862d7406453a47c2b2",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "eddaf6b4bce49414ae5a187e9b80d6cde966dbbc5baedb43568b0cb9c15dbbba",
+  "key": "f1d8aa0142ccfd5008976d1973c784f2fbc3ac91a12bc48c654f9e74ba887479",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "Schaefer100Parcels7Networks": {
   "inputs": {
    "parcellation/Schaefer100Parcels7Networks/MNI152NLin6Asym/parc-Schaefer100Parcels7Networks_space-MNI152NLin6Asym.label.nii.gz": "9d176c8923c7afbfa078f7ea53c9350bbdb24b7345dc6c22abc214450c6d0549",
-   "parcellation/Schaefer100Parcels7Networks/MNI152NLin6Asym/parc-Schaefer100Parcels7Networks_space-MNI152NLin6Asym.label.tsv": "9cdd3a797fb4f7dcab6577a89bb04e948c1ae596b79a0ee052455f6dad9734b1"
+   "parcellation/Schaefer100Parcels7Networks/MNI152NLin6Asym/parc-Schaefer100Parcels7Networks_space-MNI152NLin6Asym.label.tsv": "9cdd3a797fb4f7dcab6577a89bb04e948c1ae596b79a0ee052455f6dad9734b1",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "43a831051455e007e07c3da838a658585aac87c3f899c0ecc870d3486f7cc78b",
+  "key": "c5e2eb3ae3c0015939ef9463acd35a5ff2676aa84ab39af4639e8389559afb7c",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "Schaefer200Parcels17Networks": {
   "inputs": {
    "parcellation/Schaefer200Parcels17Networks/MNI152NLin6Asym/parc-Schaefer200Parcels17Networks_space-MNI152NLin6Asym.label.nii.gz": "235a37fc37d58159b220dbfc4e5fa6857746504011d7de0a46b236ec4fc6ad92",
-   "parcellation/Schaefer200Parcels17Networks/MNI152NLin6Asym/parc-Schaefer200Parcels17Networks_space-MNI152NLin6Asym.label.tsv": "94d52fb985aeb727339c60803bded9a762eca4abb891e199aa44c8711c42bd1d"
+   "parcellation/Schaefer200Parcels17Networks/MNI152NLin6Asym/parc-Schaefer200Parcels17Networks_space-MNI152NLin6Asym.label.tsv": "94d52fb985aeb727339c60803bded9a762eca4abb891e199aa44c8711c42bd1d",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "db411eecab5b5dda890c40e77d7b9046419724513bd70dd9575fef801f029ed0",
+  "key": "ff572e5098a5d990e4a0dbbf6aa686f9b326f37b96c1e05ff6093f3de611e11e",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "Schaefer200Parcels7Networks": {
   "inputs": {
    "parcellation/Schaefer200Parcels7Networks/MNI152NLin6Asym/parc-Schaefer200Parcels7Networks_space-MNI152NLin6Asym.label.nii.gz": "5fe2778ebed6e7e6ed8a4f24be17773a02a5e5110c0f996a3b4067a3e8f6ae5f",
-   "parcellation/Schaefer200Parcels7Networks/MNI152NLin6Asym/parc-Schaefer200Parcels7Networks_space-MNI152NLin6Asym.label.tsv": "f3c38348a87bd54381871c6b55b54af6e162811023e1e0c56dbea3172aab9bed"
+   "parcellation/Schaefer200Parcels7Networks/MNI152NLin6Asym/parc-Schaefer200Parcels7Networks_space-MNI152NLin6Asym.label.tsv": "f3c38348a87bd54381871c6b55b54af6e162811023e1e0c56dbea3172aab9bed",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "2cb06f63c9a903732d6a7323efaa8aad68f4df3d32cd7232c37b82dfc83e2594",
+  "key": "d9c332616ccfdebfe6d2bf6057067790ce1ac6754167e59c669ca82dad3e46f4",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "Schaefer400Parcels17Networks": {
   "inputs": {
    "parcellation/Schaefer400Parcels17Networks/MNI152NLin6Asym/parc-Schaefer400Parcels17Networks_space-MNI152NLin6Asym.label.nii.gz": "a5ea60a9744e9f669fa051e761885d604b6404d8d9ded9ff289baec39c00a8c2",
-   "parcellation/Schaefer400Parcels17Networks/MNI152NLin6Asym/parc-Schaefer400Parcels17Networks_space-MNI152NLin6Asym.label.tsv": "21f1f610e0267ce7a42aad46d3152dfe97eb1e7c086ae1f7f20d64dcf272cc36"
+   "parcellation/Schaefer400Parcels17Networks/MNI152NLin6Asym/parc-Schaefer400Parcels17Networks_space-MNI152NLin6Asym.label.tsv": "21f1f610e0267ce7a42aad46d3152dfe97eb1e7c086ae1f7f20d64dcf272cc36",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "411ed5b43b28bb1db9b218bd66c1e89a84f2c0fc490047b8246f9c458bb25cc3",
+  "key": "0dea6eff13fc0dc630348edc7ea139bb25cadddf146d5d4d995f558f183a8587",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "Schaefer400Parcels7Networks": {
   "inputs": {
    "parcellation/Schaefer400Parcels7Networks/MNI152NLin6Asym/parc-Schaefer400Parcels7Networks_space-MNI152NLin6Asym.label.nii.gz": "6b2b967e7512edddef4bf5a172884d772c268c76d8a12a2b15753a82e0ece3bb",
-   "parcellation/Schaefer400Parcels7Networks/MNI152NLin6Asym/parc-Schaefer400Parcels7Networks_space-MNI152NLin6Asym.label.tsv": "a88643fcdbac90209b74fad5300c1b8ebffcd65ca6c09fa25f4c34c3b641b759"
+   "parcellation/Schaefer400Parcels7Networks/MNI152NLin6Asym/parc-Schaefer400Parcels7Networks_space-MNI152NLin6Asym.label.tsv": "a88643fcdbac90209b74fad5300c1b8ebffcd65ca6c09fa25f4c34c3b641b759",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "bfc25e2967a0b1ac88a31353a7ab25135c328d21823375e1018683bc419d73c5",
+  "key": "846d849e36812e66a7362c323f8501f8ac04c3dce8d1cdae740e6f0d5e3dc04a",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "TianS1": {
   "inputs": {
    "parcellation/TianS1/MNI152NLin6Asym/parc-TianS1_space-MNI152NLin6Asym.label.nii.gz": "aa4c98963ed54b3c70e1d725ce40368ae51e20ff05f3a3e2794f821d20557d73",
-   "parcellation/TianS1/MNI152NLin6Asym/parc-TianS1_space-MNI152NLin6Asym.label.tsv": "2fbc08695dedb0ee47e16e471eee7765b292d598b3c9634800d10a3874c1dfed"
+   "parcellation/TianS1/MNI152NLin6Asym/parc-TianS1_space-MNI152NLin6Asym.label.tsv": "2fbc08695dedb0ee47e16e471eee7765b292d598b3c9634800d10a3874c1dfed",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "f5ffae1261e92e110bdc34081b80b4ad9a16ba88387525e24962f31920fcf665",
+  "key": "78b0e5a0efd8377bc2aee16e73289b925f9979eb22c0d1cde8e7697414d5665e",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "TianS2": {
   "inputs": {
    "parcellation/TianS2/MNI152NLin6Asym/parc-TianS2_space-MNI152NLin6Asym.label.nii.gz": "088461600ae071585782c233314cc597f72affeb55010e09d8f0e06d852015eb",
-   "parcellation/TianS2/MNI152NLin6Asym/parc-TianS2_space-MNI152NLin6Asym.label.tsv": "0d8fb3a0d75b5f679ad31f5ceb1cb26e1551da7ff7e09ea7cd77edaea5471283"
+   "parcellation/TianS2/MNI152NLin6Asym/parc-TianS2_space-MNI152NLin6Asym.label.tsv": "0d8fb3a0d75b5f679ad31f5ceb1cb26e1551da7ff7e09ea7cd77edaea5471283",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "e9dd403bb0456b7f752ffad3deaea8d7f69ce09c1fcf0ed8e8a1099b0bfec458",
+  "key": "f5e43d6a2dec37545080f58b350ff7a9a143f189d4ce975c15e86d263f9c3afb",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "TianS3": {
   "inputs": {
    "parcellation/TianS3/MNI152NLin6Asym/parc-TianS3_space-MNI152NLin6Asym.label.nii.gz": "66bb5f1b6f6499859f0e2492a74632a68ccc6c3e276c8da1d505ffd24490dab4",
-   "parcellation/TianS3/MNI152NLin6Asym/parc-TianS3_space-MNI152NLin6Asym.label.tsv": "125cb14a9576603cf72ddcd9eb996aa71ea2794c0096ff4a4359f98fda56c824"
+   "parcellation/TianS3/MNI152NLin6Asym/parc-TianS3_space-MNI152NLin6Asym.label.tsv": "125cb14a9576603cf72ddcd9eb996aa71ea2794c0096ff4a4359f98fda56c824",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "5aec9a3548c023db7b1c9f9683b549863136e91f2f585b17556620ab4092e527",
+  "key": "f301301305f117307ec15d43748e55994b611225620009ee4001f6cbbcbe122e",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "TianS4": {
   "inputs": {
    "parcellation/TianS4/MNI152NLin6Asym/parc-TianS4_space-MNI152NLin6Asym.label.nii.gz": "f51079aa35e05f27e235daf8bb00f59b67d247759bd583e9b5f8e985a5f52723",
-   "parcellation/TianS4/MNI152NLin6Asym/parc-TianS4_space-MNI152NLin6Asym.label.tsv": "0ad0d65a23bb3e8189158ef31fb3828d8bbca551242951ab76bd57e988f28f8c"
+   "parcellation/TianS4/MNI152NLin6Asym/parc-TianS4_space-MNI152NLin6Asym.label.tsv": "0ad0d65a23bb3e8189158ef31fb3828d8bbca551242951ab76bd57e988f28f8c",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "afbb0138b70c05674326caf413b9b347c8d041d0273940ae0ad0338078bf8cf8",
+  "key": "b7167dc76757b4d688b5e04f6e22f25deef8586ac739f1ace63606288b07b127",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "Yan100": {
   "inputs": {
    "parcellation/Yan100/MNI152NLin6Asym/parc-Yan100_space-MNI152NLin6Asym.label.nii.gz": "73491c7626f35a04b0f01adaee9d74e4048a71b9d486dbff59b70362e3de3ffb",
-   "parcellation/Yan100/MNI152NLin6Asym/parc-Yan100_space-MNI152NLin6Asym.label.tsv": "c54d5f00291fa5c30043bfe505c170a6e9361910694719b4e1fcaa82c72bf1f4"
+   "parcellation/Yan100/MNI152NLin6Asym/parc-Yan100_space-MNI152NLin6Asym.label.tsv": "c54d5f00291fa5c30043bfe505c170a6e9361910694719b4e1fcaa82c72bf1f4",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "cdedd6d28caf1bf50e4f21125d28b50ae7dd0a8a2b65f00ee88497c91b380594",
+  "key": "0f43e052bef569f3ae6ba7c59fe315b4f4aa6fc24d033d4a72c27c81cc2e7e7a",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "Yan1000": {
   "inputs": {
    "parcellation/Yan1000/MNI152NLin6Asym/parc-Yan1000_space-MNI152NLin6Asym.label.nii.gz": "93d059e6f7bc5e1eed7b85d317d14675e5f2b1a98ef6aa7eb8da3fbd8c26f426",
-   "parcellation/Yan1000/MNI152NLin6Asym/parc-Yan1000_space-MNI152NLin6Asym.label.tsv": "654ca58e97e87aa89616a386a1355aed207d6bfdd0e40c2dd7a0beef4c9a1f8f"
+   "parcellation/Yan1000/MNI152NLin6Asym/parc-Yan1000_space-MNI152NLin6Asym.label.tsv": "654ca58e97e87aa89616a386a1355aed207d6bfdd0e40c2dd7a0beef4c9a1f8f",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "739af8fc47ea816a3078ca38db6a363e4dc9f4f88194e12be9aa43665b269946",
+  "key": "fd6410be64f0d45d0329207189174c01864011179171a251fd5f58e5339fd3d4",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "Yan200": {
   "inputs": {
    "parcellation/Yan200/MNI152NLin6Asym/parc-Yan200_space-MNI152NLin6Asym.label.nii.gz": "289b29d17a0e5a1f62b2f39cfaab874624bed74ae7b1cdebc6a70e341e901b97",
-   "parcellation/Yan200/MNI152NLin6Asym/parc-Yan200_space-MNI152NLin6Asym.label.tsv": "1fc4b45d9cdde44d03e5530c36ecdf8f3b256e1aa138d7532eea7ba950c05cc3"
+   "parcellation/Yan200/MNI152NLin6Asym/parc-Yan200_space-MNI152NLin6Asym.label.tsv": "1fc4b45d9cdde44d03e5530c36ecdf8f3b256e1aa138d7532eea7ba950c05cc3",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "d44efb34595ae937ef27aaa20e71a1c164635d359f29f3668999241262be7360",
+  "key": "c43a17304e4aaade71d4115b38c6aa764b114991ffc13ebb6f9b9b3836cd8856",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  },
  "Yan400": {
   "inputs": {
    "parcellation/Yan400/MNI152NLin6Asym/parc-Yan400_space-MNI152NLin6Asym.label.nii.gz": "586ba98465effaa2f3887a7849a587b78e6744528b76b019e57fec983bf9abd5",
-   "parcellation/Yan400/MNI152NLin6Asym/parc-Yan400_space-MNI152NLin6Asym.label.tsv": "51abd4121c627cc0e186e0dc8e2b8b0d8042fbb9da1201df9258506e482f5e47"
+   "parcellation/Yan400/MNI152NLin6Asym/parc-Yan400_space-MNI152NLin6Asym.label.tsv": "51abd4121c627cc0e186e0dc8e2b8b0d8042fbb9da1201df9258506e482f5e47",
+   "reference/grf/map_info.csv": "7e7585be41d8460dc5d80aa4668daa91a3c858589ec1efe58abdd3c3f5d96a44",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
   },
-  "key": "0788c04fb451da8b855a3e646e640ddceb12da658cea93fe8693d565c0213f47",
+  "key": "5581e329654c793a26721b9f15e02baff55ff1298cdf9e697dca5cc9acf77376",
   "params": {
-   "alphas": [
-    0.0,
-    1.0,
-    2.0,
-    3.0
-   ],
-   "kwargs": {
-    "background_value": false,
-    "min_fraction_valid_datapoints": null,
-    "min_num_valid_datapoints": null,
-    "report_background_parcels": false
-   },
-   "n_grf": {
-    "0.0": 10000,
-    "1.0": 10000,
-    "2.0": 10000,
-    "3.0": 10000
-   },
+   "chunk": 1000,
+   "n_maps": 40000,
    "space": "MNI152NLin6Asym",
-   "version": 2
+   "version": 3
   },
   "script": "prep3_11_ref_grf.py"
  }

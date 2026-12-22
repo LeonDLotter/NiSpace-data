@@ -1,0 +1,434 @@
+{
+ "AALCortical": {
+  "inputs": {
+   "parcellation/AALCortical/MNI152NLin6Asym/parc-AALCortical_space-MNI152NLin6Asym.label.nii.gz": "539b97ff5a297d86f531d34be42a02462ee340b72131ee9253728b16de3d8277",
+   "parcellation/AALCortical/MNI152NLin6Asym/parc-AALCortical_space-MNI152NLin6Asym.label.tsv": "7a0149aedcecbe50798bce7a54e27b49a1e8758ea4b6eb3734f6e4b15cf43dd3",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "b0c466509a1f2194fcd985a486efc33fffbb1d93c08eb2e9055aa4d267e9b004",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "AALSubcortical": {
+  "inputs": {
+   "parcellation/AALSubcortical/MNI152NLin6Asym/parc-AALSubcortical_space-MNI152NLin6Asym.label.nii.gz": "0f7e1af0cccd499330405d52ef06279ca66d1f1d640c4fd92e39270aab520623",
+   "parcellation/AALSubcortical/MNI152NLin6Asym/parc-AALSubcortical_space-MNI152NLin6Asym.label.tsv": "c9c480bcf27ec112bf8c584c0032565127afb192fed09fcc99f704ba9e0686ed",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "bf139699a1e5de1656f59f6a636486e7ced1f56b235146f29c785cbf5eea68f6",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "Aseg": {
+  "inputs": {
+   "parcellation/Aseg/MNI152NLin6Asym/parc-Aseg_space-MNI152NLin6Asym.label.nii.gz": "5fc1bac02b381fd1c4d3a35184a8d4e9324d8af50ddee99a57698edaa05731f3",
+   "parcellation/Aseg/MNI152NLin6Asym/parc-Aseg_space-MNI152NLin6Asym.label.tsv": "3d36ca30f1c8236b3fcd5856082be4661e36e400f501b6d5c8acb32a7eb52508",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "8ade5492dc2ae415901036fcf2bf0842494b08800093764b078aa5c194e26e53",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "BrainnetomeCortical": {
+  "inputs": {
+   "parcellation/BrainnetomeCortical/MNI152NLin6Asym/parc-BrainnetomeCortical_space-MNI152NLin6Asym.label.nii.gz": "5d4bb05331d18c60b5ec88d88a645535c663db3002769bf0628c118cd7cb7b6e",
+   "parcellation/BrainnetomeCortical/MNI152NLin6Asym/parc-BrainnetomeCortical_space-MNI152NLin6Asym.label.tsv": "d552f69668a27c58bd1b95bf99f6e03a0bea4ba4a5128e6546a6dde68ed0f676",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "3b93de4a08ddd1a84b4f09b9e0737e274ebf751897f3c46a7e3f72f529b3a7ec",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "BrainnetomeSubcortical": {
+  "inputs": {
+   "parcellation/BrainnetomeSubcortical/MNI152NLin6Asym/parc-BrainnetomeSubcortical_space-MNI152NLin6Asym.label.nii.gz": "2b3ed8af1abf1cb728763dab1deb89bedb2d6cdb7daa5062480785a76946d1bd",
+   "parcellation/BrainnetomeSubcortical/MNI152NLin6Asym/parc-BrainnetomeSubcortical_space-MNI152NLin6Asym.label.tsv": "1e1f65500f1bc0690841e681b9f228316ff33ef805a531e24ec86fa6b78c1945",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "a17556fd0be2c38b60f01fc68c5c5bb97a3b993ab3efee4d1e042efde343d850",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "DesikanKilliany": {
+  "inputs": {
+   "parcellation/DesikanKilliany/MNI152NLin6Asym/parc-DesikanKilliany_space-MNI152NLin6Asym.label.nii.gz": "c2059247e177500d1efb401014a12148b3c99b7219e7475cf194940178129cc9",
+   "parcellation/DesikanKilliany/MNI152NLin6Asym/parc-DesikanKilliany_space-MNI152NLin6Asym.label.tsv": "113f2c568ae05b50182e09e1aadfc544943828ec545955b738ef2b3b0e3bb0fe",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "d004f38be60fa33e005af34ca649b23d15f64c1b4ccd49eb714bccd8e0ad4514",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "DesikanKillianyTourville": {
+  "inputs": {
+   "parcellation/DesikanKillianyTourville/MNI152NLin6Asym/parc-DesikanKillianyTourville_space-MNI152NLin6Asym.label.nii.gz": "bc8e480e7cc1e076c7773eb677194c7907f088bbe0ef1fcd80627baf7315fb4d",
+   "parcellation/DesikanKillianyTourville/MNI152NLin6Asym/parc-DesikanKillianyTourville_space-MNI152NLin6Asym.label.tsv": "40ff112782d1634e7f563ec1c65fe56dd77a55d789f0294f62b6e0b9c0864d71",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "13aa1fb23c7cfc7dab044b671958bb79eb3aea8e718acd9ce6473cffea4d0e70",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "Destrieux": {
+  "inputs": {
+   "parcellation/Destrieux/MNI152NLin6Asym/parc-Destrieux_space-MNI152NLin6Asym.label.nii.gz": "8dec262679fd740138cec14dc6f94172c0e953b14429cd5ed80b94351b1896b2",
+   "parcellation/Destrieux/MNI152NLin6Asym/parc-Destrieux_space-MNI152NLin6Asym.label.tsv": "a845e9841c517e359f0d3c2061bc517310cbebea8f010eca4fee4377896bd7ed",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "115b99430fc35facfe384ea207f7ab744392957cce6a1e028c18465389fb8252",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "Glasser": {
+  "inputs": {
+   "parcellation/Glasser/MNI152NLin6Asym/parc-Glasser_space-MNI152NLin6Asym.label.nii.gz": "bb362a1301f255f6ce4e5477f31179d5d659116851d8c0960aa67230ce998d2d",
+   "parcellation/Glasser/MNI152NLin6Asym/parc-Glasser_space-MNI152NLin6Asym.label.tsv": "7dba69f93ddea70460d61856422f2a6de5e6a807c625aa5c372eda5f4ed8cea4",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "73d6b832199a492bf958f407b2fcf1fbfbfaaf1ba3e8e09bd42755cec19040e1",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "HarvardOxfordCortical": {
+  "inputs": {
+   "parcellation/HarvardOxfordCortical/MNI152NLin6Asym/parc-HarvardOxfordCortical_space-MNI152NLin6Asym.label.nii.gz": "ebcb126c4d0aaf58cf33b588d376df3435836587cf5fc14005502aa33f062be2",
+   "parcellation/HarvardOxfordCortical/MNI152NLin6Asym/parc-HarvardOxfordCortical_space-MNI152NLin6Asym.label.tsv": "c8c34e32b05d60f9d33b84814569c9dd6743b7cfd2d0d2b7a7913b218bfa4063",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "cb7229b62735d3e3f11513f485e3f2c1f84588b9d2217f4384f47c63769df074",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "HarvardOxfordSubcortical": {
+  "inputs": {
+   "parcellation/HarvardOxfordSubcortical/MNI152NLin6Asym/parc-HarvardOxfordSubcortical_space-MNI152NLin6Asym.label.nii.gz": "1369dfafbe915d6aeea9ee3d431be47023e5895c0a4ebe3741cbb0216c3ed9b6",
+   "parcellation/HarvardOxfordSubcortical/MNI152NLin6Asym/parc-HarvardOxfordSubcortical_space-MNI152NLin6Asym.label.tsv": "c20aee7766081dc3a84eb47402bdaec946e87689d0fb2887038183a61191a662",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "6764bea05881150a4eae3c2da9fa1fee8ea30b27aaa806a6bbb7f56f785e5f4f",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "Schaefer1000Parcels17Networks": {
+  "inputs": {
+   "parcellation/Schaefer1000Parcels17Networks/MNI152NLin6Asym/parc-Schaefer1000Parcels17Networks_space-MNI152NLin6Asym.label.nii.gz": "90820b09cae6f8186f28a7156f07685c8cd74ca15e5998c9d4c7446222f714da",
+   "parcellation/Schaefer1000Parcels17Networks/MNI152NLin6Asym/parc-Schaefer1000Parcels17Networks_space-MNI152NLin6Asym.label.tsv": "610763a23b877edd8fb485541a62e8262154eea0b400e9db4b38a9eb662bd975",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "51726dfb649d2774927c4ae18e107c42a24a2ef89af92144f4c978e952837ef5",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "Schaefer1000Parcels7Networks": {
+  "inputs": {
+   "parcellation/Schaefer1000Parcels7Networks/MNI152NLin6Asym/parc-Schaefer1000Parcels7Networks_space-MNI152NLin6Asym.label.nii.gz": "90f400612a9c1ede09cdeb361411f65ad04493943c4cb567ac0c3ba30316e7b1",
+   "parcellation/Schaefer1000Parcels7Networks/MNI152NLin6Asym/parc-Schaefer1000Parcels7Networks_space-MNI152NLin6Asym.label.tsv": "fbc9c77c1e9e981ba8a2b0e4682485933d1b113eb92b949a13b9e0b3560c4211",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "7efc4fa41c0d91daa586997c2316298d51875815938d3ddba9f555f25cd5be2a",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "Schaefer100Parcels17Networks": {
+  "inputs": {
+   "parcellation/Schaefer100Parcels17Networks/MNI152NLin6Asym/parc-Schaefer100Parcels17Networks_space-MNI152NLin6Asym.label.nii.gz": "7f2570ff8a480218ce2f7c3703f8667f02f8c5cf7cb077953a1274ee1be2e0d1",
+   "parcellation/Schaefer100Parcels17Networks/MNI152NLin6Asym/parc-Schaefer100Parcels17Networks_space-MNI152NLin6Asym.label.tsv": "0a4c8bc226e2b38b04be0d75338fcd88c4489baca6904c862d7406453a47c2b2",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "ef8c9d39048a8a02937431a44b04f9524c27dbae569cd4969bbd32a2471be231",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "Schaefer100Parcels7Networks": {
+  "inputs": {
+   "parcellation/Schaefer100Parcels7Networks/MNI152NLin6Asym/parc-Schaefer100Parcels7Networks_space-MNI152NLin6Asym.label.nii.gz": "9d176c8923c7afbfa078f7ea53c9350bbdb24b7345dc6c22abc214450c6d0549",
+   "parcellation/Schaefer100Parcels7Networks/MNI152NLin6Asym/parc-Schaefer100Parcels7Networks_space-MNI152NLin6Asym.label.tsv": "9cdd3a797fb4f7dcab6577a89bb04e948c1ae596b79a0ee052455f6dad9734b1",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "9fe86d9cbfb228cbae6f121bedc95cadf7b003e0bf42ca7cc6cf2524a32fc76d",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "Schaefer200Parcels17Networks": {
+  "inputs": {
+   "parcellation/Schaefer200Parcels17Networks/MNI152NLin6Asym/parc-Schaefer200Parcels17Networks_space-MNI152NLin6Asym.label.nii.gz": "235a37fc37d58159b220dbfc4e5fa6857746504011d7de0a46b236ec4fc6ad92",
+   "parcellation/Schaefer200Parcels17Networks/MNI152NLin6Asym/parc-Schaefer200Parcels17Networks_space-MNI152NLin6Asym.label.tsv": "94d52fb985aeb727339c60803bded9a762eca4abb891e199aa44c8711c42bd1d",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "5d9c4245fef811302973b7efae9f22a7780be80452bac047bffa3365ef7a816e",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "Schaefer200Parcels7Networks": {
+  "inputs": {
+   "parcellation/Schaefer200Parcels7Networks/MNI152NLin6Asym/parc-Schaefer200Parcels7Networks_space-MNI152NLin6Asym.label.nii.gz": "5fe2778ebed6e7e6ed8a4f24be17773a02a5e5110c0f996a3b4067a3e8f6ae5f",
+   "parcellation/Schaefer200Parcels7Networks/MNI152NLin6Asym/parc-Schaefer200Parcels7Networks_space-MNI152NLin6Asym.label.tsv": "f3c38348a87bd54381871c6b55b54af6e162811023e1e0c56dbea3172aab9bed",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "eb0f9221773e6c22739a41c3af115f35cfbf3f787285e64c8dd18eaf7fcaa79e",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "Schaefer400Parcels17Networks": {
+  "inputs": {
+   "parcellation/Schaefer400Parcels17Networks/MNI152NLin6Asym/parc-Schaefer400Parcels17Networks_space-MNI152NLin6Asym.label.nii.gz": "a5ea60a9744e9f669fa051e761885d604b6404d8d9ded9ff289baec39c00a8c2",
+   "parcellation/Schaefer400Parcels17Networks/MNI152NLin6Asym/parc-Schaefer400Parcels17Networks_space-MNI152NLin6Asym.label.tsv": "21f1f610e0267ce7a42aad46d3152dfe97eb1e7c086ae1f7f20d64dcf272cc36",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "871b8713ae4008ee3c6d11e2867f2f08201860df04ce4ed0eb6a83d62bc7e311",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "Schaefer400Parcels7Networks": {
+  "inputs": {
+   "parcellation/Schaefer400Parcels7Networks/MNI152NLin6Asym/parc-Schaefer400Parcels7Networks_space-MNI152NLin6Asym.label.nii.gz": "6b2b967e7512edddef4bf5a172884d772c268c76d8a12a2b15753a82e0ece3bb",
+   "parcellation/Schaefer400Parcels7Networks/MNI152NLin6Asym/parc-Schaefer400Parcels7Networks_space-MNI152NLin6Asym.label.tsv": "a88643fcdbac90209b74fad5300c1b8ebffcd65ca6c09fa25f4c34c3b641b759",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "54432ef5dd783c8dfe174aad278c656b88495722535548799157f4d391b8e44d",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "TianS1": {
+  "inputs": {
+   "parcellation/TianS1/MNI152NLin6Asym/parc-TianS1_space-MNI152NLin6Asym.label.nii.gz": "aa4c98963ed54b3c70e1d725ce40368ae51e20ff05f3a3e2794f821d20557d73",
+   "parcellation/TianS1/MNI152NLin6Asym/parc-TianS1_space-MNI152NLin6Asym.label.tsv": "2fbc08695dedb0ee47e16e471eee7765b292d598b3c9634800d10a3874c1dfed",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "239c66e6fad7266ef3f460a4fe68295a2f740e0275fafc2bc91a20cd66076d0e",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "TianS2": {
+  "inputs": {
+   "parcellation/TianS2/MNI152NLin6Asym/parc-TianS2_space-MNI152NLin6Asym.label.nii.gz": "088461600ae071585782c233314cc597f72affeb55010e09d8f0e06d852015eb",
+   "parcellation/TianS2/MNI152NLin6Asym/parc-TianS2_space-MNI152NLin6Asym.label.tsv": "0d8fb3a0d75b5f679ad31f5ceb1cb26e1551da7ff7e09ea7cd77edaea5471283",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "793cdc1fa9369a478a9c70ad6c6718f3d545c21a0f5cc8aa088f903ffb2d67b6",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "TianS3": {
+  "inputs": {
+   "parcellation/TianS3/MNI152NLin6Asym/parc-TianS3_space-MNI152NLin6Asym.label.nii.gz": "66bb5f1b6f6499859f0e2492a74632a68ccc6c3e276c8da1d505ffd24490dab4",
+   "parcellation/TianS3/MNI152NLin6Asym/parc-TianS3_space-MNI152NLin6Asym.label.tsv": "125cb14a9576603cf72ddcd9eb996aa71ea2794c0096ff4a4359f98fda56c824",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "f5cc0818d71ae1f9dd2ea3ca6f309b0793199b7defd12ad0d31bb313fb377aa8",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "TianS4": {
+  "inputs": {
+   "parcellation/TianS4/MNI152NLin6Asym/parc-TianS4_space-MNI152NLin6Asym.label.nii.gz": "f51079aa35e05f27e235daf8bb00f59b67d247759bd583e9b5f8e985a5f52723",
+   "parcellation/TianS4/MNI152NLin6Asym/parc-TianS4_space-MNI152NLin6Asym.label.tsv": "0ad0d65a23bb3e8189158ef31fb3828d8bbca551242951ab76bd57e988f28f8c",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "fd4df2849df528abdc442e333dbe7f93f5e71ddbb149246da6d9df5d311627db",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "Yan100": {
+  "inputs": {
+   "parcellation/Yan100/MNI152NLin6Asym/parc-Yan100_space-MNI152NLin6Asym.label.nii.gz": "73491c7626f35a04b0f01adaee9d74e4048a71b9d486dbff59b70362e3de3ffb",
+   "parcellation/Yan100/MNI152NLin6Asym/parc-Yan100_space-MNI152NLin6Asym.label.tsv": "c54d5f00291fa5c30043bfe505c170a6e9361910694719b4e1fcaa82c72bf1f4",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "000b9e4add6d8e45e35e45a22734ece75bf2bcac182bf4e7749e520bf99f2cae",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "Yan1000": {
+  "inputs": {
+   "parcellation/Yan1000/MNI152NLin6Asym/parc-Yan1000_space-MNI152NLin6Asym.label.nii.gz": "93d059e6f7bc5e1eed7b85d317d14675e5f2b1a98ef6aa7eb8da3fbd8c26f426",
+   "parcellation/Yan1000/MNI152NLin6Asym/parc-Yan1000_space-MNI152NLin6Asym.label.tsv": "654ca58e97e87aa89616a386a1355aed207d6bfdd0e40c2dd7a0beef4c9a1f8f",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "886de45571709fdd80f4a74d8755f050540c0f2825c9c2ca8047abf3511eabef",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "Yan200": {
+  "inputs": {
+   "parcellation/Yan200/MNI152NLin6Asym/parc-Yan200_space-MNI152NLin6Asym.label.nii.gz": "289b29d17a0e5a1f62b2f39cfaab874624bed74ae7b1cdebc6a70e341e901b97",
+   "parcellation/Yan200/MNI152NLin6Asym/parc-Yan200_space-MNI152NLin6Asym.label.tsv": "1fc4b45d9cdde44d03e5530c36ecdf8f3b256e1aa138d7532eea7ba950c05cc3",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "a825a534f5c76fa0540587a84018388e9a67560122c13d9af2d2513d328782ae",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ },
+ "Yan400": {
+  "inputs": {
+   "parcellation/Yan400/MNI152NLin6Asym/parc-Yan400_space-MNI152NLin6Asym.label.nii.gz": "586ba98465effaa2f3887a7849a587b78e6744528b76b019e57fec983bf9abd5",
+   "parcellation/Yan400/MNI152NLin6Asym/parc-Yan400_space-MNI152NLin6Asym.label.tsv": "51abd4121c627cc0e186e0dc8e2b8b0d8042fbb9da1201df9258506e482f5e47",
+   "reference/grf-whitenoise/map_info.csv": "efdeec2bb524058937825fc43b99f6b8ed026288aeb9d34ee84d2e2d04352786",
+   "template/MNI152NLin6Asym/map/gmmask/tpl-MNI152NLin6Asym_desc-gmmask_res-2mm.nii.gz": "e7d49ab1d667dec9bed7d73e947077581fb7038241dfa909a2b21adc10f1fab0"
+  },
+  "key": "2edf119572ce4065688c936a46a0b2773ace87fd6ee6df48529b4a55cf546ec4",
+  "params": {
+   "chunk": 1000,
+   "n_maps": 5000,
+   "space": "MNI152NLin6Asym",
+   "version": 3
+  },
+  "script": "prep3_17_ref_grf-whitenoise.py"
+ }
+}

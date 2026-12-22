@@ -1,27 +1,30 @@
 name: grf
 label: GRF
-description: The NiSpace "GRF" dataset consists of Gaussian Random Field Maps (GRFs) generated with varying spatial smoothness.
-  The parameter "alpha" controls the smoothness of the field and therefore the spatial autocorrelation of the resulting brain
-  maps. The maps are mirrored across hemispheres exactly at MNI coordinate (0,0,0). There are 10,000 maps for each of the
-  four smoothness levels (alpha=0, 1, 2, 3; alpha=0 being spatially unstructured white noise).
-  The fields are generated on a box twice the size of the brain box and cropped, so they do not wrap
-  around at the box edges (since version 2; earlier versions were periodic).
-  The code was adopted from Markello et al., 2021 and Burt et al., 2020.
-default_collection: ByAlpha
+description: The NiSpace "GRF" dataset consists of 40,000 random brain maps for simulations and benchmarks, generated
+  with nispace.simulate (process Gaussian random fields, GRFs). Each map models how a measured brain map gets its
+  spatial autocorrelation - a field smooth along the cortical surface (sampled on the fsLR sphere; the subcortex and
+  cerebellum have their own field) is filled into the MNI152NLin6Asym 2mm gray-matter mask, smoothed in the volume,
+  z-scored within the mask, and parcellated (parcel means of the voxels in the mask). Every map has its own parameters,
+  drawn from a scrambled Sobol sequence - alpha (smoothness along the surface, 4.5 u^2, 0 = white noise), fwhm
+  (smoothness in the volume, 60 u^2 mm), symmetry (left-right correlation; 1 for 15 % of the maps, else uniform 0-1),
+  and smoothness_variation (variation of the smoothness across the brain, uniform 0-1). The ranges cover the
+  smoothness of the parcellated NiSpace reference maps and extend to white noise and to maps smoother than any real
+  map (benchmark notebook bench0-1_random_maps_design). The metadata table holds the parameters and seed of
+  every map; nispace.simulate.generate_grf_maps regenerates any map from them. Regional variance, skew and
+  cortex-subcortex offsets are not part of the maps and can be added on the fly. Up to NiSpace-data from December
+  2026, "grf" held box GRFs at four smoothness levels (alpha 0-3; see the repository history).
 cortex_only: false
 license: CC BY 4.0
 citations:
-- ref: Markello et al., 2021
-  doi: 10.1016/j.neuroimage.2021.118052
 - ref: Burt et al., 2020
   doi: 10.1016/j.neuroimage.2020.117038
+- ref: Markello & Misic, 2021
+  doi: 10.1016/j.neuroimage.2021.118052
+- ref: Wu et al., 2018
+  doi: 10.1002/hbm.24213
+map_info:
+  print: false
 collections:
   All:
-    description: 40000 Gaussian random fields (10k per smoothness level; alpha=0, 1, 2, 3).
-  Alpha0:
-    description: 10000 spatially unstructured (white noise) GRFs (alpha=0).
-  ByAlpha:
-    description: All 40000 GRFs grouped by smoothness parameter (alpha).
-  ByAlpha1000:
-    description: 1000 GRFs for each smoothness level alpha, grouped by alpha.
+    description: All 40,000 random maps (process GRFs with continuous parameters; see the metadata table).
 tabs: auto

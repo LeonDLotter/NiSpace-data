@@ -1,0 +1,19 @@
+name: grf-whitenoise
+label: GRF white noise
+description: The NiSpace "GRF white noise" dataset consists of 5,000 spatially unstructured random brain maps, generated
+  with nispace.simulate like the "grf" dataset but without any spatial autocorrelation (alpha = 0, fwhm = 0,
+  symmetry = 0, smoothness_variation = 0) - independent values at every fsLR vertex (cortex) and voxel (subcortex,
+  cerebellum), filled into the MNI152NLin6Asym 2mm gray-matter mask, z-scored within the mask, and parcellated (parcel
+  means of the voxels in the mask). Parcel values are independent, but their variance depends on parcel size - parcels with fewer
+  vertices or voxels vary more. The metadata table holds the seed of every map.
+cortex_only: false
+license: CC BY 4.0
+citations:
+- ref: Wu et al., 2018
+  doi: 10.1002/hbm.24213
+map_info:
+  print: false
+collections:
+  All:
+    description: All 5,000 white-noise maps.
+tabs: auto
