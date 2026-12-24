@@ -259,7 +259,6 @@ def _resolve_parc_spaces(parc_name: str, parc_dir: Path) -> dict:
                 ("map",     ".label.gii.gz"),
                 ("label",   ".label.tsv"),
                 ("distmat", ".dist.csv.gz"),
-                ("spinmat", ".spin.npz"),
                 ("l2rmap",  ".l2rmap.csv.gz"),
             ]:
                 hemi_entry = {}

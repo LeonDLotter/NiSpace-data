@@ -277,11 +277,11 @@ def split_cifti(cifti, maps=None):
 
 
 # --- Input stamps ---------------------------------------------------------------------------------
-# Expensive outputs (parcellated tables, distance/spin matrices) are only recomputed when the
+# Expensive outputs (parcellated tables, distance matrices, eigen operators) are only recomputed when the
 # content of their inputs changed. Each output records the hashes of its inputs in a committed
 # inputs.json (reference/<dataset>/ or parcellation/<parc>/). Force recomputation with --force
 # (workflows.py or a single script) or NISPACE_FORCE=all|<scope>[,<scope>...], where a scope is a
-# dataset name, "distmat", or "spinmat".
+# dataset name, "distmat", or "eigenmat".
 
 WD = Path(__file__).resolve().parent.parent
 _HASH_CACHE = {}
@@ -317,7 +317,7 @@ def parc_files(wd, parc_name, space, labels=True):
 
 
 def force_requested(scope):
-    """True if recomputation is forced for this scope (dataset name, "distmat", "spinmat", "eigenmat")."""
+    """True if recomputation is forced for this scope (dataset name, "distmat", "eigenmat")."""
     value = os.environ.get("NISPACE_FORCE", "")
     for arg in sys.argv[1:]:
         if arg == "--force":

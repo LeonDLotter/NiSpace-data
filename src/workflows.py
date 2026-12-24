@@ -7,7 +7,7 @@ Usage:
     --from <script>   start at this step (name with or without .py, or a unique prefix, e.g. prep3_12)
     --force           recompute all parcellated tables and distance/spin/eigen matrices, even if their
                       inputs are unchanged (see "input stamps" in src/utils.py)
-    --force=<scopes>  only for these comma-separated scopes: dataset names, distmat, spinmat, eigenmat
+    --force=<scopes>  only for these comma-separated scopes: dataset names, distmat, eigenmat
                       (e.g. --force=mrna,grf). Without --force, only outputs whose inputs changed
                       are recomputed.
 
@@ -88,7 +88,6 @@ WORKFLOWS = {
         "prep0_2_transforms.py",
         "prep1_0_parc.py",
         "prep1_1_parc_distmat.py",
-        "prep1_2_parc_spinmat.py",
         "prep1_3_parc_eigenmat.py",
         *REF_SCRIPTS.values(),
         "prep4_example.py",
@@ -98,7 +97,6 @@ WORKFLOWS = {
     "new_parcellation": [
         "prep1_0_parc.py",
         "prep1_1_parc_distmat.py",
-        "prep1_2_parc_spinmat.py",
         "prep1_3_parc_eigenmat.py",
         *REF_SCRIPTS.values(),
         "prep4_example.py",

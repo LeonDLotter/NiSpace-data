@@ -61,22 +61,6 @@
   },
   "script": "prep1_3_parc_eigenmat.py"
  },
- "fsLR/spin": {
-  "inputs": {
-   "parcellation/Destrieux/fsLR/parc-Destrieux_space-fsLR_hemi-L.label.gii.gz": "161d8ea0d0835763cde69ea8c8ab143c1f89f6dfa6b91c468dab23d2925ae59b",
-   "parcellation/Destrieux/fsLR/parc-Destrieux_space-fsLR_hemi-R.label.gii.gz": "6a937cd01514b438fe66585ec32f0ac36e341b1fb3a7dedf7749614e202446c1"
-  },
-  "key": "6839011afd92ad3d28b39a9a976807133a2867835a2112be860cfe7c39e31354",
-  "params": {
-   "batch_size": 100,
-   "dtype": "float32",
-   "format": "csr",
-   "n_perm": 10000,
-   "seed": 42,
-   "version": 3
-  },
-  "script": "prep1_2_parc_spinmat.py"
- },
  "fsaverage/dist": {
   "inputs": {
    "parcellation/Destrieux/fsaverage/parc-Destrieux_space-fsaverage_hemi-L.label.gii.gz": "44b97d1c8dbea54e8e2c3323a2284c266ebf960f3b27b139c348d9a94b6dd01a",
@@ -108,21 +92,5 @@
    "version": 1
   },
   "script": "prep1_3_parc_eigenmat.py"
- },
- "fsaverage/spin": {
-  "inputs": {
-   "parcellation/Destrieux/fsaverage/parc-Destrieux_space-fsaverage_hemi-L.label.gii.gz": "44b97d1c8dbea54e8e2c3323a2284c266ebf960f3b27b139c348d9a94b6dd01a",
-   "parcellation/Destrieux/fsaverage/parc-Destrieux_space-fsaverage_hemi-R.label.gii.gz": "3eeca35a198dc77960d273c2d4b5a8dbc14fbf3d813805e18fa846878797b3cc"
-  },
-  "key": "d78f0101b68b65517df5d8c0869ddbeb32f9498cafe3c7371a16510890c4a5cf",
-  "params": {
-   "batch_size": 100,
-   "dtype": "float32",
-   "format": "csr",
-   "n_perm": 10000,
-   "seed": 42,
-   "version": 3
-  },
-  "script": "prep1_2_parc_spinmat.py"
  }
 }

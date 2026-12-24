@@ -99,7 +99,7 @@ license: free
 citation:
   ref: "Glasser et al., 2016, Nature"
   doi: "10.1038/nature18933"
-spaces: auto            # scan disk; all file types (map, label, distmat, spinmat, eigenmat, l2rmap) auto-detected
+spaces: auto            # scan disk; all file types (map, label, distmat, eigenmat, l2rmap) auto-detected
 ```
 
 **`spaces: auto`** scans `parcellation/{Name}/{space}/` subdirectories for known file types using the
@@ -221,7 +221,7 @@ registers them all. An explicit dict is also accepted (legacy).
 #### New parcellation
 
 1. Run `prep1_0_parc.py` → generates files + writes `parcellation/{ParcName}/parc.yaml`
-2. Run `prep1_1_parc_distmat.py`, `prep1_2_parc_spinmat.py` and `prep1_3_parc_eigenmat.py` as needed
+2. Run `prep1_1_parc_distmat.py` and `prep1_3_parc_eigenmat.py` as needed
 3. Commit → JSONs updated automatically
 4. Update `DATA_REPO_COMMIT`
 
